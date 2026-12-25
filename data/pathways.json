@@ -124,7 +124,33 @@
     ],
     "academic_year": "2027-28",
     "also": [],
-    "long_odds_exam": true
+    "long_odds_exam": true,
+    "money": {
+      "total": 800000,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": [
+      {
+        "categories": [
+          "sc",
+          "st"
+        ],
+        "max_income_lakh": null,
+        "percent": 100
+      },
+      {
+        "categories": [],
+        "max_income_lakh": 1,
+        "percent": 100
+      },
+      {
+        "categories": [],
+        "max_income_lakh": 5,
+        "percent": 66.67
+      }
+    ]
   },
   {
     "id": "iiser-bsms",
@@ -217,7 +243,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "niser-msc",
@@ -306,7 +339,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 391040,
+      "years": 5,
+      "covers": "tuition_hostel_food",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "isi-bstat",
@@ -393,7 +433,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 0,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "cuet-bsc",
@@ -505,7 +552,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-bsc",
@@ -587,7 +641,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 19500,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iitm-bs-data",
@@ -669,7 +730,33 @@
     "also": [
       "modern"
     ],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 310000,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": [
+      {
+        "categories": [],
+        "max_income_lakh": 1,
+        "percent": 75
+      },
+      {
+        "categories": [
+          "sc",
+          "st"
+        ],
+        "max_income_lakh": null,
+        "percent": 50
+      },
+      {
+        "categories": [],
+        "max_income_lakh": 5,
+        "percent": 50
+      }
+    ]
   },
   {
     "id": "polytechnic-diploma",
@@ -754,7 +841,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nid-design",
@@ -847,7 +941,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 1123840,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nift-bdes",
@@ -947,7 +1048,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "aiims-nursing",
@@ -1036,7 +1144,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 1080,
+      "years": 4,
+      "covers": "tuition_hostel",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "aiims-paramedical",
@@ -1125,7 +1240,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 300,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "neet-mbbs",
@@ -1212,7 +1334,14 @@
     ],
     "academic_year": "2026-27",
     "also": [],
-    "long_odds_exam": true
+    "long_odds_exam": true,
+    "money": {
+      "total": null,
+      "years": 5.5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "icar-bsc-agri",
@@ -1310,7 +1439,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ndri-dairy",
@@ -1393,7 +1529,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "icar-food-engg",
@@ -1480,7 +1623,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "clat-nlu",
@@ -1589,7 +1739,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nda",
@@ -1668,7 +1825,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 0,
+      "years": 4,
+      "covers": "everything",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iti-trade",
@@ -1761,7 +1925,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 1800,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "cipet-dpt",
@@ -1851,7 +2022,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 100200,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nchm-hotel",
@@ -1931,7 +2109,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 500000,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "rie-bed",
@@ -2025,7 +2210,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "cuet-ba-bcom",
@@ -2127,7 +2319,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-ba",
@@ -2206,7 +2405,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 15000,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iisc-bs",
@@ -2288,7 +2494,23 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 320000,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": [
+      {
+        "categories": [
+          "sc",
+          "st"
+        ],
+        "max_income_lakh": null,
+        "percent": 100
+      }
+    ]
   },
   {
     "id": "uceed-bdes",
@@ -2385,7 +2607,14 @@
     "also": [
       "modern"
     ],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iim-ipm",
@@ -2477,7 +2706,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 1800000,
+      "years": 3,
+      "covers": "tuition",
+      "partial": true
+    },
+    "waivers": []
   },
   {
     "id": "ca-foundation",
@@ -2557,7 +2793,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 10500,
+      "years": 1,
+      "covers": "tuition",
+      "partial": true
+    },
+    "waivers": []
   },
   {
     "id": "cs-cseet",
@@ -2637,7 +2880,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 7500,
+      "years": 1,
+      "covers": "tuition",
+      "partial": true
+    },
+    "waivers": []
   },
   {
     "id": "imu-marine",
@@ -2718,7 +2968,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ncet-itep",
@@ -2798,7 +3055,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "jnu-languages",
@@ -2877,7 +3141,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "pgimer-nursing",
@@ -2958,7 +3229,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "svnirtar-physio",
@@ -3044,7 +3322,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4.5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iitm-bs-electronics",
@@ -3127,7 +3412,14 @@
     "also": [
       "modern"
     ],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 4,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-bcom",
@@ -3206,7 +3498,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 15000,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-bba",
@@ -3285,7 +3584,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 31500,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-bca",
@@ -3366,7 +3672,14 @@
     "also": [
       "modern"
     ],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 49800,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-dairy",
@@ -3445,7 +3758,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 15200,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-childcare",
@@ -3524,7 +3844,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 4000,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-nutrition",
@@ -3603,7 +3930,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 4000,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "gnm-nursing",
@@ -3682,7 +4016,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "govt-college-haryana",
@@ -3764,7 +4105,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 3,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nios-12",
@@ -3844,7 +4192,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 2600,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "pmkvy-short",
@@ -3923,7 +4278,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 0,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "agniveer-army",
@@ -4003,7 +4365,14 @@
     "male_only": true,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": 0,
+      "years": 4,
+      "covers": "everything",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "food-craft",
@@ -4097,7 +4466,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 1.5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "hau-agrochem",
@@ -4176,7 +4552,14 @@
     "male_only": false,
     "reality": null,
     "also": [],
-    "long_odds_exam": false
+    "long_odds_exam": false,
+    "money": {
+      "total": null,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "creator-side",
@@ -4264,7 +4647,14 @@
       "hl": "Kamai pakki hone tak degree ya hunar jaari rakhein",
       "hi": "कमाई पक्की होने तक डिग्री या हुनर जारी रखें",
       "en": "Keep the degree or trade going until the income is steady"
-    }
+    },
+    "money": {
+      "total": 0,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "iict-avgc",
@@ -4351,7 +4741,14 @@
       "hl": "Studio mein junior artist, phir specialist",
       "hi": "स्टूडियो में जूनियर आर्टिस्ट, फिर स्पेशलिस्ट",
       "en": "Junior artist in a studio, then specialist"
-    }
+    },
+    "money": {
+      "total": null,
+      "years": 2,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nfsu-cyber",
@@ -4436,7 +4833,14 @@
       "hl": "Security analyst, phir specialist",
       "hi": "सिक्योरिटी एनालिस्ट, फिर स्पेशलिस्ट",
       "en": "Security analyst, then specialist"
-    }
+    },
+    "money": {
+      "total": 750000,
+      "years": 5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nfsu-forensic",
@@ -4532,7 +4936,14 @@
       "hl": "State ya central forensic lab ki bharti",
       "hi": "स्टेट या सेंट्रल फ़ॉरेंसिक लैब की भर्ती",
       "en": "Recruitment to state or central forensic labs"
-    }
+    },
+    "money": {
+      "total": 650000,
+      "years": 5,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nsti-newage",
@@ -4622,7 +5033,14 @@
       "hl": "Apprenticeship, ya polytechnic",
       "hi": "अप्रेंटिसशिप, या पॉलिटेक्निक",
       "en": "An apprenticeship, or a polytechnic"
-    }
+    },
+    "money": {
+      "total": 1800,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "drone-pilot",
@@ -4716,7 +5134,14 @@
       "hl": "Kheti ya survey ki apni drone service",
       "hi": "खेती या सर्वे की अपनी ड्रोन सर्विस",
       "en": "Your own farm or survey drone service"
-    }
+    },
+    "money": {
+      "total": 65000,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "solar-suryamitra",
@@ -4802,7 +5227,14 @@
       "hl": "Supervisor, ya apni solar agency",
       "hi": "सुपरवाइज़र, या अपनी सोलर एजेंसी",
       "en": "Supervisor, or your own solar agency"
-    }
+    },
+    "money": {
+      "total": null,
+      "years": 0.25,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "nielit-olevel",
@@ -4884,7 +5316,14 @@
       "hl": "NIELIT A Level ya BCA",
       "hi": "NIELIT A Level या BCA",
       "en": "NIELIT A Level or a BCA"
-    }
+    },
+    "money": {
+      "total": 28350,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "ignou-event",
@@ -4965,7 +5404,14 @@
       "hl": "Apni event company, ya BBA",
       "hi": "अपनी इवेंट कंपनी, या BBA",
       "en": "Your own event company, or a BBA"
-    }
+    },
+    "money": {
+      "total": 8200,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   },
   {
     "id": "yuva-ai",
@@ -5050,6 +5496,13 @@
       "hl": "NSTI ka AI course, ya IIT Madras BS",
       "hi": "NSTI का AI कोर्स, या IIT मद्रास BS",
       "en": "The NSTI AI course, or the IIT Madras BS"
-    }
+    },
+    "money": {
+      "total": 0,
+      "years": 1,
+      "covers": "tuition",
+      "partial": false
+    },
+    "waivers": []
   }
 ]

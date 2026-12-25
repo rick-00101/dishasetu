@@ -1,0 +1,211 @@
+[
+  {
+    "state": "national",
+    "categories": [],
+    "max_income_lakh": 4.5,
+    "max_age": null,
+    "max_loan": 1000000,
+    "rate": null,
+    "interest_help": "full",
+    "verified_on": "2026-12-25",
+    "id": "csis",
+    "name": {
+      "hl": "PM-USP byaaj sahayata (CSIS)",
+      "hi": "PM-USP ब्याज सहायता (CSIS)",
+      "en": "PM-USP interest subsidy (CSIS)"
+    },
+    "offer": {
+      "hl": "Padhai ke dauraan aur uske 1 saal baad tak loan ka poora byaaj sarkar deti hai, ₹10 lakh tak ke loan par.",
+      "hi": "पढ़ाई के दौरान और उसके 1 साल बाद तक लोन का पूरा ब्याज सरकार देती है, ₹10 लाख तक के लोन पर।",
+      "en": "The government pays all the interest during the course and 1 year after it, on loans up to ₹10 lakh."
+    },
+    "condition": {
+      "hl": "Aay ₹4.5 lakh tak, aur NAAC ya NBA se manya college ka technical ya professional course.",
+      "hi": "आय ₹4.5 लाख तक, और NAAC या NBA से मान्य कॉलेज का टेक्निकल या प्रोफ़ेशनल कोर्स।",
+      "en": "Income up to ₹4.5 lakh, for a technical or professional course at a NAAC or NBA accredited college."
+    },
+    "portal": {
+      "label": "pmvidyalaxmi.co.in",
+      "url": "https://pmvidyalaxmi.co.in/"
+    },
+    "source_urls": [
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026729936401.pdf",
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2071134&reg=48&lang=2"
+    ],
+    "academic_year": "July 2026"
+  },
+  {
+    "state": "national",
+    "categories": [],
+    "max_income_lakh": null,
+    "max_age": null,
+    "max_loan": null,
+    "rate": null,
+    "interest_help": "three",
+    "verified_on": "2026-12-25",
+    "id": "pm-vidyalaxmi",
+    "name": {
+      "hl": "PM-Vidyalaxmi loan",
+      "hi": "PM-विद्यालक्ष्मी लोन",
+      "en": "PM-Vidyalaxmi loan"
+    },
+    "offer": {
+      "hl": "Bina girvi aur bina guarantor ka loan, 15 saal mein chukana. Aay ₹8 lakh tak ho to ₹10 lakh tak ke loan par 3% byaaj sahayata.",
+      "hi": "बिना गिरवी और बिना गारंटर का लोन, 15 साल में चुकाना। आय ₹8 लाख तक हो तो ₹10 लाख तक के लोन पर 3% ब्याज सहायता।",
+      "en": "A loan with no collateral and no guarantor, repaid over 15 years. With income up to ₹8 lakh, there is a 3% interest subsidy on loans up to ₹10 lakh."
+    },
+    "condition": {
+      "hl": "Sirf soochi ke 1,425 sansthanon mein, merit se admission par. Management quota par nahi.",
+      "hi": "सिर्फ़ सूची के 1,425 संस्थानों में, मेरिट से दाख़िले पर। मैनेजमेंट कोटे पर नहीं।",
+      "en": "Only at the 1,425 listed institutions, with admission on merit. Not for management quota."
+    },
+    "portal": {
+      "label": "pmvidyalaxmi.co.in",
+      "url": "https://pmvidyalaxmi.co.in/"
+    },
+    "source_urls": [
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026729936401.pdf",
+      "https://pmvidyalaxmi.co.in/"
+    ],
+    "academic_year": "July 2026"
+  },
+  {
+    "state": "national",
+    "categories": [],
+    "max_income_lakh": null,
+    "max_age": null,
+    "max_loan": null,
+    "rate": null,
+    "interest_help": null,
+    "verified_on": "2026-12-25",
+    "id": "bank-model",
+    "name": {
+      "hl": "Sarkari bank ka education loan",
+      "hi": "सरकारी बैंक का एजुकेशन लोन",
+      "en": "Bank education loan (IBA model scheme)"
+    },
+    "offer": {
+      "hl": "₹4 lakh tak apni jeb se hissa nahi dena padta. ₹7.5 lakh tak girvi nahi, agar loan credit guarantee mein aata ho. Chukana course ke 1 saal baad se, 15 saal tak.",
+      "hi": "₹4 लाख तक अपनी जेब से हिस्सा नहीं देना पड़ता। ₹7.5 लाख तक गिरवी नहीं, अगर लोन क्रेडिट गारंटी में आता हो। चुकाना कोर्स के 1 साल बाद से, 15 साल तक।",
+      "en": "No share from your own pocket up to ₹4 lakh. No collateral up to ₹7.5 lakh if the loan has the credit guarantee. Repayment starts 1 year after the course, over up to 15 years."
+    },
+    "condition": {
+      "hl": "Manya college mein admission. Byaaj dar bank se likhit mein lein, 2 ya 3 bank ki tulna karein.",
+      "hi": "मान्य कॉलेज में दाख़िला। ब्याज दर बैंक से लिखित में लें, 2 या 3 बैंक की तुलना करें।",
+      "en": "Admission to a recognised college. Get the rate in writing and compare 2 or 3 banks."
+    },
+    "portal": {
+      "label": "pmvidyalaxmi.co.in",
+      "url": "https://pmvidyalaxmi.co.in/"
+    },
+    "source_urls": [
+      "https://financialservices.gov.in/sites/default/files/2026-05/DFS-ANNUAL-REPORT-ENGLISH-2025-26.pdf"
+    ],
+    "academic_year": "2025-26"
+  },
+  {
+    "state": "national",
+    "categories": [
+      "obc"
+    ],
+    "max_income_lakh": null,
+    "max_age": null,
+    "max_loan": 2500000,
+    "rate": 8,
+    "interest_help": null,
+    "verified_on": "2026-12-25",
+    "id": "nbcfdc",
+    "name": {
+      "hl": "NBCFDC loan (OBC)",
+      "hi": "NBCFDC लोन (OBC)",
+      "en": "NBCFDC loan (OBC)"
+    },
+    "offer": {
+      "hl": "₹25 lakh tak, 8% saalana byaaj, 10 saal mein chukana.",
+      "hi": "₹25 लाख तक, 8% सालाना ब्याज, 10 साल में चुकाना।",
+      "en": "Up to ₹25 lakh at 8% a year, repaid within 10 years."
+    },
+    "condition": {
+      "hl": "OBC parivaron ke liye. Aay ki seema apne rajya ki channel agency se poochein.",
+      "hi": "OBC परिवारों के लिए। आय की सीमा अपने राज्य की चैनल एजेंसी से पूछें।",
+      "en": "For OBC families. Ask your state's channel agency for the income limit."
+    },
+    "portal": {
+      "label": "nbcfdc.gov.in",
+      "url": "https://nbcfdc.gov.in/"
+    },
+    "source_urls": [
+      "https://nbcfdc.gov.in/nbcfdc/web/sites/default/files/2024-11/FAQ-NBCFDC.pdf",
+      "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2209488&reg=3&lang=1"
+    ],
+    "academic_year": "2025-26"
+  },
+  {
+    "state": "himachal",
+    "categories": [],
+    "max_income_lakh": 12,
+    "max_age": 28,
+    "max_loan": 2000000,
+    "rate": 1,
+    "interest_help": null,
+    "verified_on": "2026-12-25",
+    "id": "hp-parmar",
+    "name": {
+      "hl": "Dr. Y.S. Parmar loan (Himachal)",
+      "hi": "डॉ. वाई.एस. परमार लोन (हिमाचल)",
+      "en": "Dr. Y.S. Parmar loan (Himachal)"
+    },
+    "offer": {
+      "hl": "₹20 lakh tak, sirf 1% byaaj.",
+      "hi": "₹20 लाख तक, सिर्फ़ 1% ब्याज।",
+      "en": "Up to ₹20 lakh at only 1% interest."
+    },
+    "condition": {
+      "hl": "Himachal ke chhatra, aay ₹12 lakh tak, umar 28 saal tak.",
+      "hi": "हिमाचल के छात्र, आय ₹12 लाख तक, उम्र 28 साल तक।",
+      "en": "Himachali students with income up to ₹12 lakh, up to age 28."
+    },
+    "portal": {
+      "label": "education.hp.gov.in",
+      "url": "https://education.hp.gov.in/state-sponsored-schemes/"
+    },
+    "source_urls": [
+      "https://education.hp.gov.in/state-sponsored-schemes/"
+    ],
+    "academic_year": "Current scheme page"
+  },
+  {
+    "state": "bihar",
+    "categories": [],
+    "max_income_lakh": null,
+    "max_age": 25,
+    "max_loan": 400000,
+    "rate": null,
+    "interest_help": null,
+    "verified_on": "2026-12-25",
+    "id": "br-credit-card",
+    "name": {
+      "hl": "Bihar Student Credit Card",
+      "hi": "बिहार स्टूडेंट क्रेडिट कार्ड",
+      "en": "Bihar Student Credit Card"
+    },
+    "offer": {
+      "hl": "₹4 lakh tak ka loan rajya sarkar se.",
+      "hi": "₹4 लाख तक का लोन राज्य सरकार से।",
+      "en": "A loan of up to ₹4 lakh from the state."
+    },
+    "condition": {
+      "hl": "Bihar ke niwasi, umar 25 saal tak. Naya byaaj niyam portal par dekhein.",
+      "hi": "बिहार के निवासी, उम्र 25 साल तक। नया ब्याज नियम पोर्टल पर देखें।",
+      "en": "Bihar residents up to age 25. Check the portal for the new interest rule."
+    },
+    "portal": {
+      "label": "7nishchay-yuvaupmission.bihar.gov.in",
+      "url": "https://www.7nishchay-yuvaupmission.bihar.gov.in/"
+    },
+    "source_urls": [
+      "https://bvm.bihar.gov.in/submission/nc/nishchay-1-aarthik-hal-yuvao-ko-bal/"
+    ],
+    "academic_year": "Current scheme page"
+  }
+]

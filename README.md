@@ -15,6 +15,8 @@ Built for the Sarvam AI Year-End Hackathon, Open Initiative track.
 - **Get four answers for every path:** what to do, what it costs and which scholarship to check, what work it leads to, and whether coaching is needed.
 - **Listen.** Answers and path cards can be played aloud, always with the text beside them.
 - **New-age jobs, honestly.** Animation, gaming, cyber security, AI, drones and solar sit beside older careers. A child who wants to be a YouTuber gets a real plan: build it alongside studies, know that only about 1 in 10 creators earn, and keep a second path.
+- **Care comes first.** If a message suggests someone may be in danger, career advice stops. A fixed screen, written by hand and never by the model, offers one-tap calls to Tele-MANAS (14416), 112 and Child Helpline (1098), and tells parents how to stay with their child. A word list runs on the phone, so it works offline; a model check looks for indirect signs and can only raise concern, never lower it.
+- **Plan the money.** For any path, a family can work out the full cost, fee waivers, scholarships, monthly saving, the gap and a likely EMI, and see government loan schemes that fit. It warns when an EMI is too heavy, and that taking a government scholarship ends the loan interest subsidy. The sums run on the phone and are not sent anywhere.
 - **Return to study later in life.** A marksheet from 2004 does not get advice for an 18-year-old. Paths and scholarships with age or passing-year limits are left out, and courses open to adults come first.
 - **Scan a page.** Photograph a marksheet or brochure, or use one of the two sample documents.
 - **Share a family roadmap card** in the 22 scheduled languages or English: print it, copy it or send it on WhatsApp.
@@ -96,7 +98,7 @@ Built with Next.js, React, TypeScript, Tailwind CSS and Radix UI. There is no da
 
 ## Privacy
 
-- The app saves no questions, recordings or documents. The language choice and finished translations are kept in the browser.
+- The app saves no questions, recordings or documents. The language choice, finished translations and money plan figures are kept in the browser, and the figures can be deleted with one tap.
 - Audio, questions and scanned pages are sent to Sarvam AI for processing. Sarvam's documentation gives an 8-day retention window for Document AI.
 - The scanner does not ask for the student's name, roll number or date of birth, though the page image itself may show them.
 
@@ -104,5 +106,6 @@ Built with Next.js, React, TypeScript, Tailwind CSS and Radix UI. There is no da
 
 - State scholarships cover Haryana, Punjab, Himachal Pradesh, Delhi, Uttar Pradesh, Rajasthan, Bihar and Madhya Pradesh.
 - Data was checked on 25 December 2026. Some state portals could not be opened, so those records rely on search extracts of official pages, and the college lists, career notes and some age rules still need a source check. Where an age rule could not be confirmed, the card says so. Always confirm on the official portal before paying or applying.
+- The care check is not a medical tool and will miss some messages. In our small test of 12 indirect messages it caught 11, almost all through the online check.
 - It does not yet use distance from home when ranking.
 - Audio covers 11 languages. Translations have not been reviewed by native speakers.

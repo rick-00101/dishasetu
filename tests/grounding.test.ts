@@ -38,7 +38,7 @@ test("Devanagari questions parse too", () => {
 test("a nursing brochure points at the biology stream and health", () => {
   const doc = toDocFacts({ document_type: "brochure", courses: [{ name: "B.Sc. Nursing", eligibility: "10+2 with Physics, Chemistry, Biology" }] });
   const p = profileFromDoc(doc);
-  assert.deepEqual([p.class_level, p.stream, p.interests.includes("health")], ["12", "pcb", true]);
+  assert.deepEqual([p.class_level, p.stream, p.interests], ["12", "pcb", ["health"]]);
 });
 
 test("marksheet percent is computed only from a complete table", () => {

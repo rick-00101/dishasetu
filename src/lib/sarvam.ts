@@ -22,7 +22,7 @@ export function fail(code: ErrorCode, status: number): Response {
 /** Safe to log: a status or an error type, never the request or reply. */
 export function reasonOf(err: unknown): string {
   if (err instanceof SarvamAITimeoutError) return "timeout";
-  if (err instanceof SarvamAIError) return `status ${err.statusCode ?? "unknown"}`;
+  if (err instanceof SarvamAIError) return err.statusCode ? `status ${err.statusCode}` : "no response";
   return err instanceof Error ? err.name : "unknown error";
 }
 

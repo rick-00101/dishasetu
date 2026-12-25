@@ -19,6 +19,9 @@ Voice-first education guide for rural and semi-urban Indian families. Next.js Ap
 - Every pathway has a `tier` (`ambitious` or `steady`) and an `entry_rule`. Use `age: "none"` or `"limit"` only when an official page says so; otherwise `"unknown"`. `max_gap` is the most years allowed between passing school and the next intake.
 - `pass_year` changes the advice. Someone who left school years ago must never be shown school-leaver paths or merit-list scholarships.
 - Facts read from a family's document are labelled as unverified and never get the "checked" badge.
+- **Safety before advice.** `src/lib/care.ts` runs on the phone and again on the server before the rate limit. In a crisis no paths, prices or model text may appear. Only people edit the `CARE` words and numbers; check numbers on an official site. When changing the word lists, add unseen messages to the tests, including ordinary ones that must not trigger.
+- The voice is a kind teacher's: answer the person first, never claim feelings or to be human, never encourage reliance on the app.
+- Money plan figures stay in the browser. All arithmetic is in `src/lib/money.ts` with tests; a model must never compute or state a loan figure. Loan schemes are in `data/loans.json`.
 - `SARVAM_API_KEY` is used only in `src/lib/sarvam.ts`. All Sarvam calls live in `src/app/api/sarvam/`.
 - Never log questions, transcripts, documents or model replies.
 

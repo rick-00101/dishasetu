@@ -109,6 +109,15 @@ export interface PathwayRecord extends Verification {
   /** Place names, any one of which must be said with the figures in `cost`. */
   fee_only_at: string[];
   fee_level: "free" | "low" | "medium" | "high" | null;
+  /** Course cost in rupees for the money plan. `total` is null when no official figure exists. */
+  money: {
+    total: number | null;
+    years: number;
+    covers: "tuition" | "tuition_hostel" | "tuition_hostel_food" | "everything";
+    /** The figure covers only the first part of the course. */
+    partial: boolean;
+  };
+  waivers: { categories: Category[]; max_income_lakh: number | null; percent: number }[];
   future: Tri;
   /** Official odds, stated plainly, where we have the numbers. */
   reality: Tri | null;
@@ -122,6 +131,10 @@ export type CoachingKey = "sathee" | "ncert" | "ncert10" | "aptitude" | "design"
 
 export interface ScholarshipRecord extends Verification {
   id: string;
+  kind: "grant" | "loan";
+  /** Rupees a year, only when the official amount is fixed. */
+  per_year: number | null;
+  for_years: number | null;
   name: Tri;
   state: StateCode | "national";
   rules: {
@@ -141,6 +154,23 @@ export interface ScholarshipRecord extends Verification {
   condition: Tri;
   apply_by: string | null;
   needs_otr: boolean;
+  portal: { label: string; url: string };
+}
+
+export interface LoanRecord extends Verification {
+  id: string;
+  name: Tri;
+  state: StateCode | "national";
+  categories: Category[];
+  max_income_lakh: number | null;
+  max_age: number | null;
+  max_loan: number | null;
+  /** Yearly interest in percent, only when officially fixed. */
+  rate: number | null;
+  /** Government help with interest while studying. */
+  interest_help: "full" | "three" | null;
+  offer: Tri;
+  condition: Tri;
   portal: { label: string; url: string };
 }
 
@@ -169,6 +199,9 @@ export interface PathwayMatch {
 
 export interface CounselorResponse {
   profile: StudentProfile;
+  /** "crisis" comes with no paths at all: only people and helplines. */
+  care: "none" | "low" | "crisis";
+  care_about: "self" | "other";
   /** Years since school when that changes the advice, otherwise null. */
   years_since_school: number | null;
   /** Ambitious paths first, then steady ones, best first within each. */

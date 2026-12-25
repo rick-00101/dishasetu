@@ -161,6 +161,8 @@ export function matchPathways(
     if (!streamFits(p, s)) continue;
     if (!entryAllowed(p, s, today)) continue;
     if (p.for_class_10_only && s.class_level === "12") continue;
+    // Being a creator is never our idea: only for a child who has shown the interest.
+    if (p.id === "creator-side" && !goals.includes(p.id) && !s.interests.includes("modern")) continue;
 
     const min = minimumMarks(p, s);
     // Only Class 12 marks can rule out a Class 12 entry requirement.
@@ -170,6 +172,8 @@ export function matchPathways(
     let score = 0;
     const direct = s.interests.includes(p.bucket);
     if (direct || p.also.some((b) => s.interests.includes(b))) { score += direct ? 5 : 4; reasons.push("interest"); }
+    // With no interest named, the stream is the best hint: medical leans to health, commerce to business.
+    if (s.interests.length === 0 && ((s.stream === "pcb" && p.bucket === "health") || (s.stream === "commerce" && p.bucket === "business"))) score += 4;
     if (s.stream !== null && p.streams.length > 0) { score += 2; reasons.push("stream"); }
     // Unknown stream after Class 12: do not lead with something they may not be allowed to take.
     if (s.stream === null && s.class_level !== "10" && p.streams.length > 0 && !s.interests.includes(p.bucket)) score -= 3;

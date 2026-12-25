@@ -69,7 +69,10 @@
       "https://scholarships.gov.in/student-announcements"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": 12000,
+    "for_years": 3
   },
   {
     "id": "inspire-she",
@@ -117,7 +120,10 @@
       "https://myscheme.gov.in/schemes/inspire-she"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "pragati-diploma",
@@ -161,7 +167,10 @@
       "https://scholarships.gov.in/public/All-Scholarships"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": 50000,
+    "for_years": 3
   },
   {
     "id": "post-matric-nsp",
@@ -213,7 +222,10 @@
       "https://harchhatravratti.highereduhry.ac.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "disha-niser",
@@ -256,7 +268,10 @@
       "https://www.nestexam.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": 60000,
+    "for_years": 5
   },
   {
     "id": "icar-nts",
@@ -301,7 +316,10 @@
       "https://icarcounseling.com/Images/Notifications/26.PDF?a=20260727124849"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": 36000,
+    "for_years": 4
   },
   {
     "id": "iitm-fee-support",
@@ -345,7 +363,10 @@
       "https://study.iitm.ac.in/ds/academics.html"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027 January"
+    "academic_year": "2027 January",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "ignou-sc-st",
@@ -398,7 +419,10 @@
       "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027 January"
+    "academic_year": "2027 January",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "hr-state-merit",
@@ -469,7 +493,10 @@
       "https://harchhatravratti.highereduhry.ac.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "hr-merit-girls",
@@ -540,7 +567,10 @@
       "https://harchhatravratti.highereduhry.ac.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "pb-cm-scholarship",
@@ -583,7 +613,10 @@
       "https://schemes.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/schemes-of-punjab/chief-minister-scholarship-scheme?lgn=en"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Older notice"
+    "academic_year": "Older notice",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "hp-indira-gandhi",
@@ -653,7 +686,10 @@
       "https://education.hp.gov.in/state-sponsored-schemes/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Rates from 2022-23"
+    "academic_year": "Rates from 2022-23",
+    "kind": "grant",
+    "per_year": 18000,
+    "for_years": 3
   },
   {
     "id": "hp-parmar-loan",
@@ -702,7 +738,10 @@
       "https://education.hp.gov.in/?q=hi%2Fnode%2F29083"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "loan",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "dl-merit-means",
@@ -747,7 +786,10 @@
       "https://higheredn.delhi.gov.in/sites/default/files/generic_multiple_files/2_2.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Scheme FAQ"
+    "academic_year": "Scheme FAQ",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "up-post-matric",
@@ -796,7 +838,10 @@
       "http://samajkalyan.up.gov.in/en/article/scholarship-scheme"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "rj-cm-higher-ed",
@@ -842,7 +887,10 @@
       "https://hte.rajasthan.gov.in/online-scholarship"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Current scheme page"
+    "academic_year": "Current scheme page",
+    "kind": "grant",
+    "per_year": 5000,
+    "for_years": 5
   },
   {
     "id": "br-student-credit",
@@ -892,7 +940,10 @@
       "https://bvm.bihar.gov.in/submission/nc/nishchay-1-aarthik-hal-yuvao-ko-bal/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Current scheme page"
+    "academic_year": "Current scheme page",
+    "kind": "loan",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "mp-medhavi",
@@ -962,7 +1013,10 @@
       "https://medhavikalyan.mp.gov.in/MedhaviChhatra/Medhavi_New/About.aspx"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   },
   {
     "id": "iict-netflix",
@@ -1005,6 +1059,9 @@
       "https://netflixscholars.iict.org/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "Current page"
+    "academic_year": "Current page",
+    "kind": "grant",
+    "per_year": null,
+    "for_years": null
   }
 ]

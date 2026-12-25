@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, TriangleAlert, UserCheck,
+  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, TriangleAlert, UserCheck, Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { fill, formatDate } from "@/lib/client";
@@ -10,8 +10,10 @@ import { BUCKET_LABEL, COACHING, QUESTIONS, REASON_LABEL } from "@/lib/copy";
 import { UI } from "@/lib/i18n";
 import { cardScript, speechLang } from "@/lib/script";
 import { todayInIndia } from "@/lib/matcher";
-import type { Bucket, MatchedScholarship, PathwayMatch, UiLang } from "@/lib/types";
+import type { Bucket, MatchedScholarship, PathwayMatch, StudentProfile, UiLang } from "@/lib/types";
+import { MONEY } from "@/lib/moneyCopy";
 import { AudioPlayer } from "./AudioPlayer";
+import { MoneyPlanModal } from "./MoneyPlanModal";
 import { RichText } from "./RichText";
 
 const BUCKET_ICON: Record<Bucket, LucideIcon> = {
@@ -103,9 +105,11 @@ function whoCanApply(m: PathwayMatch, ui: UiLang): string {
   return [female_only ? UI.women[ui] : male_only ? UI.men[ui] : "", age, r.max_gap ? fill(UI.gap[ui], { g: r.max_gap }) : ""].filter(Boolean).join(ui === "hi" ? "। " : ". ");
 }
 
-export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
-  match: PathwayMatch; ui: UiLang; stateKnown: boolean; startOpen: boolean;
+export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
+  match: PathwayMatch; ui: UiLang; profile: StudentProfile; others: PathwayMatch[]; startOpen: boolean;
 }) {
+  const [money, setMoney] = useState(false);
+  const stateKnown = profile.state !== null;
   const [open, setOpen] = useState(startOpen);
   const p = m.pathway;
   const BucketIcon = BUCKET_ICON[p.bucket];
@@ -126,6 +130,9 @@ export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
         <button type="button" aria-expanded={open} aria-controls={`d-${p.id}`} onClick={() => setOpen(!open)} className="press btn btn-quiet">
           {open ? UI.less[ui] : UI.more[ui]}<span className="sr-only">: {p.name[ui]}</span>
           <ChevronDown aria-hidden strokeWidth={1.75} className={`size-5 transition-transform duration-200 ease-out ${open ? "rotate-180" : ""}`} />
+        </button>
+        <button type="button" onClick={() => setMoney(true)} className="press btn btn-quiet">
+          <Wallet aria-hidden strokeWidth={1.75} className="size-5" />{MONEY.open[ui]}<span className="sr-only">: {p.name[ui]}</span>
         </button>
         <AudioPlayer key={`${p.id}-${ui}`} text={cardScript(m, ui)} lang={speechLang(ui)} ui={ui} label={p.name[ui]} transcript="when_used" />
       </div>
@@ -179,6 +186,7 @@ export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
         </a>
       </div>
       </div>
+      {money && <MoneyPlanModal match={m} others={others} profile={profile} ui={ui} onClose={() => setMoney(false)} />}
     </article>
   );
 }

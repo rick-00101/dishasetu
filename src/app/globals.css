@@ -65,6 +65,7 @@
     text-align: left;
   }
   button, select, input, textarea, a { touch-action: manipulation; }
+  [hidden] { display: none !important; }
   button:not(:disabled), select, summary { cursor: pointer; }
   h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
   :where(button, a, select, input, textarea, summary, [tabindex]):focus-visible {

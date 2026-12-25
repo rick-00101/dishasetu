@@ -1,18 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import type { PathwayRecord, ScholarshipRecord, Tri } from "../src/lib/types.ts";
+import type { LoanRecord, PathwayRecord, ScholarshipRecord, Tri } from "../src/lib/types.ts";
 import { BUCKETS, STATES } from "../src/lib/types.ts";
 import { normaliseDigits } from "../src/lib/grounding.ts";
 import { COACHING } from "../src/lib/copy.ts";
+import { MONEY } from "../src/lib/moneyCopy.ts";
 import { LANGUAGES, SPEECH_CODES } from "../src/lib/languages.ts";
 
 const load = <T,>(f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8")) as T;
 const pathways = load<PathwayRecord[]>("pathways.json");
 const scholarships = load<ScholarshipRecord[]>("scholarships.json");
+const loans = load<LoanRecord[]>("loans.json");
 
 /** Government, university, institute and exam-body hosts, plus YouTube for its own rules and BCG for its own report. No aggregators. */
-const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icai\.org|indiannursingcouncil\.org|iimidr\.ac\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in|iict\.org|futureskillsprime\.in|nise\.res\.in|nielit\.in|blog\.youtube|support\.google\.com|web-assets\.bcg\.com)$/;
+const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icai\.org|indiannursingcouncil\.org|iimidr\.ac\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in|iict\.org|futureskillsprime\.in|nise\.res\.in|nielit\.in|pmvidyalaxmi\.co\.in|blog\.youtube|support\.google\.com|web-assets\.bcg\.com)$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 test("size, ids and buckets", () => {
@@ -22,7 +24,7 @@ test("size, ids and buckets", () => {
 });
 
 test("every record cites an official source and a check date", () => {
-  for (const r of [...pathways, ...scholarships]) {
+  for (const r of [...pathways, ...scholarships, ...loans]) {
     assert.ok(r.source_urls.length > 0, r.id);
     for (const u of [...r.source_urls, r.portal.url]) assert.match(new URL(u).hostname, OFFICIAL, `${r.id}: ${u}`);
     assert.match(r.verified_on, DATE);
@@ -55,6 +57,8 @@ test("the three languages agree on every figure", () => {
   };
   for (const p of pathways) for (const x of [p.todo, p.cost, p.future, p.duration, p.next, ...(p.reality ? [p.reality] : [])]) check(p.id, x);
   for (const s of scholarships) for (const x of [s.benefit, s.condition]) check(s.id, x);
+  for (const l of loans) for (const x of [l.offer, l.condition]) check(l.id, x);
+  for (const [k, x] of Object.entries(MONEY)) check(k, x);
 });
 
 test("no figure is promised without an official number, and no coaching brand is named", () => {

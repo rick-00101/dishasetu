@@ -37,7 +37,7 @@ export function PathwayLevels({ answer, ui }: { answer: CounselorResponse; ui: U
             <p className="mb-4 max-w-[64ch] text-ink-2">{list.length > 0 ? TIER_HELP[tier][ui] : UI.tier_none[ui]}</p>
             <div className="space-y-5">
               {list.map((m, i) => (
-                <PathwayCard key={m.pathway.id} match={m} ui={ui} stateKnown={answer.profile.state !== null} startOpen={i === 0} />
+                <PathwayCard key={m.pathway.id} match={m} ui={ui} profile={answer.profile} others={answer.matches} startOpen={i === 0} />
               ))}
             </div>
           </section>

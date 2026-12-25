@@ -78,11 +78,11 @@ export function profileFromDoc(d: DocFacts): StudentProfile {
   }
   if (d.kind === "brochure") {
     profile.class_level = "12";
-    const text = d.courses.map((c) => c.name).join(" ");
+    // One field per course, so "B.Sc. Nursing" counts as health and not also as pure science.
     const needs = d.courses.map((c) => c.eligibility ?? "");
     if (needs.length > 0 && needs.every((n) => /biolog|\bPCB\b/i.test(n))) profile.stream = "pcb";
     else if (needs.length > 0 && needs.every((n) => /physics/i.test(n) && /math/i.test(n))) profile.stream = "pcm";
-    profile.interests = COURSE_BUCKETS.filter(([, re]) => re.test(text)).map(([b]) => b);
+    profile.interests = [...new Set(d.courses.flatMap((c) => COURSE_BUCKETS.find(([, re]) => re.test(c.name))?.[0] ?? []))];
   }
   return profile;
 }

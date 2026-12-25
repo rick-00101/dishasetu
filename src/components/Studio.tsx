@@ -7,7 +7,9 @@ import { errorKey, HTML_LANG, postJson, setTab, setUiLang, useTab, useUiLang, ty
 import { UI, type ErrorKey } from "@/lib/i18n";
 import type { Preset } from "@/lib/presets";
 import type { CounselorResponse, DocFacts, StudentProfile, UiLang } from "@/lib/types";
+import { CARE, checkCare, type CareCheck } from "@/lib/care";
 import { AudioPlayer } from "./AudioPlayer";
+import { CareScreen } from "./CareScreen";
 import { DocSummary, DocumentScanner } from "./DocumentScanner";
 import { ErrorBanner } from "./ErrorBanner";
 import { FamilyRoadmapModal } from "./FamilyRoadmapModal";
@@ -29,6 +31,7 @@ export function Studio() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [roadmap, setRoadmap] = useState(false);
+  const [crisis, setCrisis] = useState<CareCheck["about"] | null>(null);
   const request = useRef<AbortController | null>(null);
   const answers = useRef(new Map<string, CounselorResponse>());
   const results = useRef<HTMLElement>(null);
@@ -38,6 +41,10 @@ export function Studio() {
 
   async function counsel(next: Ask, lang: UiLang, reveal = true) {
     request.current?.abort();
+    // Checked on the phone first, so it works offline and nothing is sent anywhere.
+    const care = checkCare(next.question);
+    if (care.care === "crisis") { setBusy(false); setError(null); setAnswer(null); setAsk(null); setCrisis(care.about); return; }
+    setCrisis(null);
     const ctl = new AbortController();
     request.current = ctl;
     setAsk(next);
@@ -53,6 +60,7 @@ export function Studio() {
     try {
       const res = await postJson<CounselorResponse>("/api/sarvam/counsel", { ...next, ui: lang }, ctl.signal);
       if (ctl.signal.aborted) return;
+      if (res.care === "crisis") { setAnswer(null); setAsk(null); setCrisis(res.care_about); return; }
       answers.current.set(key, res);
       setAnswer(res);
       // Remember what was understood, so a language change does not read the question again.
@@ -101,7 +109,8 @@ export function Studio() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-8">
+      {crisis && <main className="px-3 py-6 sm:px-6 sm:py-10"><CareScreen about={crisis} ui={ui} onLater={() => { setCrisis(null); setQuestion(""); }} /></main>}
+      <main hidden={crisis !== null} className="mx-auto grid max-w-7xl gap-6 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-8">
         <div className="space-y-5">
           <Tabs.Content value="ask" forceMount className="data-[state=inactive]:hidden">
             <VoiceBar ui={ui} question={question} onQuestion={setQuestion} busy={busy} onPreset={pickPreset}
@@ -137,6 +146,7 @@ export function Studio() {
               <section aria-labelledby="answer-title">
                 <h2 id="answer-title" className="text-2xl leading-[1.45] font-medium">{answer.matches.length ? UI.answer[ui] : UI.no_match_title[ui]}</h2>
                 <p className="mt-1 max-w-[64ch] text-lg leading-[1.8]">{answer.summary}</p>
+                {answer.care === "low" && <p className="mt-3 max-w-[62ch] rounded-panel bg-brand-soft px-3.5 py-3 leading-[1.8]">{CARE.low[ui].split("14416")[0]}<a href="tel:14416" className="font-semibold underline underline-offset-4">14416</a>{CARE.low[ui].split("14416")[1]}</p>}
                 {answer.source === "template" && answer.matches.length > 0 && <p className="text-[0.9375rem] text-ink-2">{UI.template_note[ui]}</p>}
                 <div className="mt-3">
                   <AudioPlayer key={answer.spoken_script} text={answer.spoken_script} lang={answer.spoken_lang} ui={ui} label={UI.answer[ui]} primary />

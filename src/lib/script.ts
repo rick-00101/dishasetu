@@ -1,4 +1,5 @@
-import { TIERS, type PathwayMatch, type UiLang } from "./types.ts";
+import { TIERS, type PathwayMatch, type StudentProfile, type Tri, type UiLang } from "./types.ts";
+import { ruledOutByFamily } from "./matcher.ts";
 import { COACHING, TIER_LABEL } from "./copy.ts";
 import { cleanForSpeech } from "./grounding.ts";
 
@@ -18,8 +19,37 @@ export function cardScript(m: PathwayMatch, ui: UiLang): string {
   return cleanForSpeech(parts.filter(Boolean).join(" "));
 }
 
+/** A kind first sentence for the template, chosen from what the family told us. */
+export function openingLine(question: string, s: StudentProfile, care: string, returningYears: number | null): Tri {
+  if (care === "low") return {
+    hl: "Yeh waqt mushkil hai, aur aisa lagna galat nahi hai. Aaj kisi apne ke saath baithiye. Raaste abhi khule hain, aaram se dekhte hain.",
+    hi: "यह वक़्त मुश्किल है, और ऐसा लगना ग़लत नहीं है। आज किसी अपने के साथ बैठिए। रास्ते अभी खुले हैं, आराम से देखते हैं।",
+    en: "This is a hard time, and it is all right to feel this way. Sit with someone close to you today. There are still paths open, and we can look at them slowly.",
+  };
+  if (ruledOutByFamily(question).length > 0) return {
+    hl: "Itni mehnat ke baad ek exam ka na ho paana dil dukhaata hai. Par raasta yahin khatam nahi hota.",
+    hi: "इतनी मेहनत के बाद एक परीक्षा का न हो पाना दिल दुखाता है। पर रास्ता यहीं ख़त्म नहीं होता।",
+    en: "It hurts when an exam does not work out after so much effort. But the road does not end here.",
+  };
+  if (returningYears !== null) return {
+    hl: "Itne saal baad phir se padhne ka sochna himmat ki baat hai. Der nahi hui hai.",
+    hi: "इतने साल बाद फिर से पढ़ने का सोचना हिम्मत की बात है। देर नहीं हुई है।",
+    en: "It takes courage to think of studying again after so many years. It is not too late.",
+  };
+  if (s.low_budget) return {
+    hl: "Paise ki chinta ke beech bhi aap padhai ka soch rahe hain, yeh badi baat hai. Kam kharche ke raaste hain.",
+    hi: "पैसे की चिंता के बीच भी आप पढ़ाई का सोच रहे हैं, यह बड़ी बात है। कम ख़र्च के रास्ते हैं।",
+    en: "You are thinking about education even while money is a worry, and that means a lot. There are paths that cost little.",
+  };
+  return {
+    hl: "Achha kiya ki aapne poocha. Chaliye aaram se, ek ek karke dekhte hain.",
+    hi: "अच्छा किया कि आपने पूछा। चलिए आराम से, एक-एक करके देखते हैं।",
+    en: "It is good that you asked. Let us look at this slowly, one step at a time.",
+  };
+}
+
 /** Used when the model is unavailable or its reply fails the grounding check. */
-export function templateReply(matches: PathwayMatch[], ui: UiLang, vague = false): { summary: string; spoken_script: string } {
+export function templateReply(matches: PathwayMatch[], ui: UiLang, vague = false, opening: Tri | null = null): { summary: string; spoken_script: string } {
   if (vague) {
     const more = {
       hl: "Hum 10vi aur 12vi ke baad ke sarkari raaste batate hain. Sahi raasta chunne ke liye class, stream, marks aur rajya batayein. Tab tak kuch aam raaste neeche hain.",
@@ -46,6 +76,8 @@ export function templateReply(matches: PathwayMatch[], ui: UiLang, vague = false
   }[ui];
   const L = ui === "en" ? "en" : "hi";
   const say = top.flatMap((t) => t.slice(0, 1)).map(({ pathway: p }) => `${TIER_LABEL[p.tier][L]}: ${p.name[L]}. ${p.todo[L]} ${p.reality ? p.reality[L] : p.cost[L]}`);
-  const spoken = (L === "en" ? "Namaste. " : "नमस्ते। ") + say.join(" ").replace(L === "en" ? /$^/ : /([^\s।.?!])\. /g, "$1। ");
-  return { summary, spoken_script: cleanForSpeech(spoken) };
+  const spoken = say.join(" ").replace(L === "en" ? /$^/ : /([^\s।.?!])\. /g, "$1। ");
+  const first = opening ? `${opening[ui]} ` : "";
+  const firstSpoken = opening ? `${opening[L]} ` : "";
+  return { summary: first + summary, spoken_script: cleanForSpeech(firstSpoken + spoken) };
 }

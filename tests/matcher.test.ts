@@ -200,3 +200,13 @@ test("the Hindi word hai is not read as an interest in AI", () => {
   assert.ok(!parseProfileLocally("beti 12vi arts mein hai").interests.includes("modern"));
   assert.ok(parseProfileLocally("AI seekhna hai").interests.includes("modern"));
 });
+
+test("a bare marksheet or brochure never leads to the creator path", () => {
+  for (const p of [{ class_level: "10", percent: 67 }, { class_level: "12", stream: "arts", percent: 60 }, {}] as Partial<StudentProfile>[]) assert.ok(!ids(p).includes("creator-side"));
+  assert.equal(ids({ class_level: "12", stream: "pcb", interests: ["health"] })[0], "aiims-nursing");
+});
+
+test("a medical student with no stated interest sees health first", () => {
+  assert.equal(ids({ class_level: "12", stream: "pcb", percent: 68, state: "haryana", gender: "female" })[0], "aiims-nursing");
+  assert.equal(ids({ class_level: "12", stream: "commerce", percent: 70 })[0], "ca-foundation");
+});
