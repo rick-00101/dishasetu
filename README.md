@@ -1,0 +1,105 @@
+# DishaSetu
+
+**A voice-first guide to what comes after Class 10 and 12, for rural and semi-urban Indian families.**
+
+Many families hear only two options: medical or non-medical. DishaSetu (दिशासेतु, "bridge of direction") lets a parent ask in their own words, or show a marksheet or an English college brochure, and hear which low-cost government paths are open.
+
+Built for the Sarvam AI Year-End Hackathon, Open Initiative track.
+
+![The question panel on the left and the spoken answer for a family from Haryana on the right](docs/answer.png)
+
+## What it does
+
+- **Ask by voice or text.** Hindi, Hinglish and English mix freely. Three example families work in one tap.
+- **Get four answers for every path:** what to do, what it costs and which scholarship to check, what work it leads to, and whether coaching is needed.
+- **Listen.** Answers and path cards can be played aloud, always with the text beside them.
+- **Scan a page.** Photograph a marksheet or brochure, or use one of the two sample documents.
+- **Share a family roadmap card** in the 22 scheduled languages or English: print it, copy it or send it on WhatsApp.
+
+![On a phone: a path card in Hindi, a scanned marksheet, and the roadmap card in Tamil](docs/mobile.png)
+
+## How it avoids made-up facts
+
+A wrong fee or exam name can cost a family a year, so the model is not trusted with facts.
+
+1. **Facts come from a dataset.** Fees, exams, dates, scholarships and links are shown directly from `data/pathways.json` (22 paths) and `data/scholarships.json` (18 schemes). Each record has source links and the date it was checked.
+2. **Matching is plain code.** `src/lib/matcher.ts` filters and ranks by class, stream, marks, state, income and interest. The model does not choose which paths appear.
+3. **The model only explains, and is checked.** It writes about each path separately. A reply is rejected if a path mentions a figure or exam code that is not in that path's own record, quotes one campus's fee without naming the place, or promises a job.
+4. **There is a safe fallback.** After one corrected attempt, the app uses an answer built directly from the data.
+5. **Unknowns stay unknown.** If a fee could not be confirmed, the card says to check the official portal. If a scholarship has a condition we cannot test, it says "Check if you qualify".
+6. **Translated figures are compared.** If a number changes in translation, that line stays in English.
+
+Facts read from a family's own document are labelled as unverified.
+
+## Sarvam products used
+
+| Product | Model | Used for |
+|---|---|---|
+| Saaras | `saaras:v4`, codemix | Spoken question to text, with exam names as key terms |
+| Sarvam 105B | `sarvam-105b-conversations` | Reading class, stream, marks and state from the question |
+| Sarvam 105B | `sarvam-105b` | Writing the explanation |
+| Bulbul | `bulbul:v4-flash` | Reading answers, cards and the roadmap aloud |
+| Document AI | `sarvam-vision-v1`, Extract | Reading marksheets and brochures |
+| Sarvam Translate | `sarvam-translate:v1` | The roadmap card in Indian languages |
+
+```mermaid
+flowchart LR
+  V[Voice] --> S[Saaras] --> Q[Question]
+  T[Text] --> Q
+  Q --> P[Sarvam 105B reads the profile]
+  D[Marksheet or brochure] --> A[Document AI] --> M
+  P --> M[Matcher]
+  J[(Checked dataset)] --> M
+  M --> C[Path cards]
+  M --> E[Sarvam 105B explains] --> G{Matches the records?}
+  G -- yes --> O[Answer] --> B[Bulbul]
+  G -- no --> F[Answer built from data] --> B
+  C --> R[Roadmap card] --> X[Sarvam Translate]
+```
+
+## Run it
+
+You need Node.js 22.18 or later and a [Sarvam API key](https://dashboard.sarvam.ai).
+
+```bash
+git clone https://github.com/rick-00101/dishasetu.git
+cd dishasetu
+npm install
+cp .env.example .env.local   # then put your key in .env.local
+npm run dev
+```
+
+Open http://localhost:3000. Without a key, the examples and typed questions still work from the dataset; voice, audio, scanning and translation need one. The microphone needs HTTPS or `localhost`.
+
+```bash
+npm test            # matching, data, grounding and document tests
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `data/` | Pathways, scholarships and the two fictional sample documents |
+| `src/lib/matcher.ts` | Filtering and ranking |
+| `src/lib/grounding.ts` | Checks on the model's wording |
+| `src/app/api/sarvam/` | All Sarvam calls; the API key stays on the server |
+| `src/components/` | Interface |
+| `tests/` | Tests, run with Node's built-in runner |
+
+Built with Next.js, React, TypeScript, Tailwind CSS and Radix UI. There is no database and no login.
+
+## Privacy
+
+- The app saves no questions, recordings or documents. The language choice and finished translations are kept in the browser.
+- Audio, questions and scanned pages are sent to Sarvam AI for processing. Sarvam's documentation gives an 8-day retention window for Document AI.
+- The scanner does not ask for the student's name, roll number or date of birth, though the page image itself may show them.
+
+## Current limits
+
+- State scholarships cover Haryana, Punjab, Himachal Pradesh, Delhi, Uttar Pradesh, Rajasthan, Bihar and Madhya Pradesh.
+- Data was checked on 25 December 2026. Some state portals could not be opened, so those records rely on search extracts of official pages, and the college lists and career notes still need a source check. Always confirm on the official portal before paying or applying.
+- It does not yet use distance from home when ranking.
+- Audio covers 11 languages. Translations have not been reviewed by native speakers.
