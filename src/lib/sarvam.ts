@@ -19,6 +19,13 @@ export function fail(code: ErrorCode, status: number): Response {
   return Response.json({ error: code }, { status });
 }
 
+/** Safe to log: a status or an error type, never the request or reply. */
+export function reasonOf(err: unknown): string {
+  if (err instanceof SarvamAITimeoutError) return "timeout";
+  if (err instanceof SarvamAIError) return `status ${err.statusCode ?? "unknown"}`;
+  return err instanceof Error ? err.name : "unknown error";
+}
+
 /** Maps SDK errors to a code the page can explain. Never forwards raw bodies. */
 export function failFrom(route: string, err: unknown): Response {
   if (err instanceof MissingKeyError) return fail("not_configured", 503);

@@ -86,6 +86,7 @@ export const UI = {
   portal: t("Official portal", "आधिकारिक पोर्टल", "Official portal"),
   where: t("Kahan", "कहाँ", "Where"),
   later: t("12vi ke baad", "12वीं के बाद", "After Class 12"),
+  c_any: t("Kabhi bhi shuru karein", "कभी भी शुरू करें", "Start any time"),
   c_opening: t("Form {d} se khulega", "फ़ॉर्म {d} से खुलेगा", "Form opens {d}"),
   reality: t("Kadvi sachchai", "कड़वी सच्चाई", "The hard truth"),
   c_open: t("Form khula hai", "फ़ॉर्म खुला है", "Form open"),

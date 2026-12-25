@@ -11,8 +11,8 @@ const load = <T,>(f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, 
 const pathways = load<PathwayRecord[]>("pathways.json");
 const scholarships = load<ScholarshipRecord[]>("scholarships.json");
 
-/** Government, university and exam-body hosts. Aggregators are not allowed. */
-const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icai\.org|indiannursingcouncil\.org|iimidr\.ac\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in)$/;
+/** Government, university, institute and exam-body hosts, plus YouTube for its own rules and BCG for its own report. No aggregators. */
+const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icai\.org|indiannursingcouncil\.org|iimidr\.ac\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in|iict\.org|futureskillsprime\.in|nise\.res\.in|nielit\.in|blog\.youtube|support\.google\.com|web-assets\.bcg\.com)$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 test("size, ids and buckets", () => {

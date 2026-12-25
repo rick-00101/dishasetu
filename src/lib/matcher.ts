@@ -62,6 +62,7 @@ function entryAllowed(p: PathwayRecord, s: StudentProfile, today: string): boole
 }
 
 export function cycleStatus(p: PathwayRecord, today: string): CycleStatus {
+  if (p.exam.any_time) return "any_time";
   if (p.exam.apply_from && p.exam.apply_from > today) return "opening";
   if (p.exam.apply_by) return p.exam.apply_by >= today ? "open" : "closed";
   if (p.exam.date) return p.exam.date >= today ? "exam_ahead" : "closed";
@@ -133,6 +134,15 @@ export function namedGoals(question: string): string[] {
   const out: string[] = [];
   if (/\bdoctors?\b|\bMBBS\b|\bNEET\b|डॉक्टर|डाक्टर|एमबीबीएस|नीट/i.test(question)) out.push("neet-mbbs");
   if (/\bengineer(?:ing)?\b|\bJEE\b|\bIITs?\b|\bNITs?\b|\bB\.?\s?Tech\b|इंजीनियर|जेईई|आईआईटी/i.test(question)) out.push("jee-engineering");
+  // A child who watches YouTube all day is a worry, not a goal, so intent is required.
+  const creator = /youtuber|vlogger|influencer|content creator|यूट्यूबर|व्लॉगर|इन्फ्लुएंसर|इंफ्लुएंसर|कंटेंट क्रिएटर/i;
+  const site = "(?:youtube|instagram|social media|reels?|यूट्यूब|इंस्टाग्राम|सोशल मीडिया|रील्स?)";
+  const aim = "(?:career|earn|income|job|kama|channel|naukri|kaam karna|करियर|कमा|चैनल|नौकरी|काम करना)";
+  const platform = new RegExp(`${site}[^.।?!\\n]{0,40}${aim}|${aim}[^.।?!\\n]{0,40}${site}`, "i");
+  if (creator.test(question) || platform.test(question)) out.push("creator-side");
+  if (/\b(?:animation|VFX|gaming|game (?:design|develop\w*|bana\w*))\b|एनिमेशन|गेमिंग|गेम बना/i.test(question)) out.push("iict-avgc");
+  if (/cyber|ethical hack|साइबर|हैकिंग/i.test(question)) out.push("nfsu-cyber");
+  if (/\bdrone|ड्रोन/i.test(question)) out.push("drone-pilot");
   const no = ruledOutByFamily(question);
   return out.filter((id) => !no.includes(id));
 }
@@ -158,7 +168,8 @@ export function matchPathways(
 
     const reasons: MatchReason[] = [];
     let score = 0;
-    if (s.interests.includes(p.bucket)) { score += 5; reasons.push("interest"); }
+    const direct = s.interests.includes(p.bucket);
+    if (direct || p.also.some((b) => s.interests.includes(b))) { score += direct ? 5 : 4; reasons.push("interest"); }
     if (s.stream !== null && p.streams.length > 0) { score += 2; reasons.push("stream"); }
     // Unknown stream after Class 12: do not lead with something they may not be allowed to take.
     if (s.stream === null && s.class_level !== "10" && p.streams.length > 0 && !s.interests.includes(p.bucket)) score -= 3;
@@ -168,7 +179,7 @@ export function matchPathways(
     }
     if (s.class_level === "12" && min !== null && s.percent !== null) { score += 1; reasons.push("marks"); }
     // Exams with long odds: worth raising with strong marks, not worth leading with on weak ones.
-    if (p.reality && s.percent !== null) score += s.percent >= 75 ? 2 : s.percent < 60 ? -3 : 0;
+    if (p.long_odds_exam && s.percent !== null) score += s.percent >= 75 ? 2 : s.percent < 60 ? -3 : 0;
     if (goals.includes(p.id)) { score += 12; if (!reasons.includes("interest")) reasons.push("interest"); }
     if (p.fee_level === "free" || p.fee_level === "low") {
       score += s.low_budget ? 3 : 1;
@@ -217,7 +228,7 @@ export function matchPathways(
     const picked: PathwayMatch[] = [];
     let pool = scored.filter((m) => m.pathway.tier === tier);
     // An adult gets paths known to accept them, if there is a real choice of those.
-    const confirmed = pool.filter((m) => !m.check_age);
+    const confirmed = pool.filter((m) => !m.check_age || goals.includes(m.pathway.id));
     if (confirmed.length >= 2) pool = confirmed;
     for (const m of pool) {
       const bucket = m.pathway.bucket;

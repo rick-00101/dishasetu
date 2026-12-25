@@ -2,7 +2,7 @@ import type { StudentProfile, Tri } from "./types.ts";
 
 export interface Preset { id: string; label: Tri; question: Tri; profile: StudentProfile }
 
-/** Three real-sounding families. They send a profile, so they always match the same way. */
+/** Real-sounding families. They send a profile, so they always match the same way. */
 export const PRESETS: Preset[] = [
   {
     id: "girl-pcb-haryana",
@@ -45,5 +45,19 @@ export const PRESETS: Preset[] = [
       en: "I am a girl in Class 12 arts in Rajasthan with 74%. I want to go into law or defence. We cannot afford coaching.",
     },
     profile: { class_level: "12", stream: "arts", percent: 74, pass_year: null, age: null, state: "rajasthan", annual_income_lakh: null, category: null, gender: "female", interests: ["law_defence"], low_budget: true },
+  },
+  {
+    id: "boy-youtuber-mp",
+    label: {
+      hl: "Beta YouTuber banna chahta hai, kya karein?",
+      hi: "बेटा यूट्यूबर बनना चाहता है, क्या करें?",
+      en: "Our son wants to be a YouTuber. What now?",
+    },
+    question: {
+      hl: "Mera beta MP mein 12vi commerce mein hai, 62% hain. Woh YouTuber banna chahta hai aur kehta hai college nahi jaana. Kya karein?",
+      hi: "मेरा बेटा एमपी में 12वीं कॉमर्स में है, 62% हैं। वह यूट्यूबर बनना चाहता है और कहता है कॉलेज नहीं जाना। क्या करें?",
+      en: "Our son is in Class 12 commerce in MP with 62%. He wants to be a YouTuber and says he will not go to college. What should we do?",
+    },
+    profile: { class_level: "12", stream: "commerce", percent: 62, pass_year: null, age: null, state: "mp", annual_income_lakh: null, category: null, gender: "male", interests: ["modern"], low_budget: false },
   },
 ];

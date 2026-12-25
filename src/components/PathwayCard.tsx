@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, TriangleAlert, UserCheck,
+  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, TriangleAlert, UserCheck,
   type LucideIcon,
 } from "lucide-react";
 import { fill, formatDate } from "@/lib/client";
@@ -15,7 +15,7 @@ import { AudioPlayer } from "./AudioPlayer";
 import { RichText } from "./RichText";
 
 const BUCKET_ICON: Record<Bucket, LucideIcon> = {
-  science: FlaskConical, design_tech: PencilRuler, health: HeartPulse, agriculture: Sprout, law_defence: Scale, business: Calculator, skill: Wrench,
+  science: FlaskConical, design_tech: PencilRuler, health: HeartPulse, agriculture: Sprout, law_defence: Scale, business: Calculator, modern: MonitorPlay, skill: Wrench,
 };
 
 function Question({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
@@ -33,6 +33,7 @@ function Question({ icon: Icon, title, children }: { icon: LucideIcon; title: st
 function CycleTag({ m, ui }: { m: PathwayMatch; ui: UiLang }) {
   const { apply_from, apply_by, date } = m.pathway.exam;
   const text =
+    m.cycle === "any_time" ? UI.c_any[ui] :
     m.cycle === "opening" && apply_from ? fill(UI.c_opening[ui], { d: formatDate(apply_from, ui) }) :
     m.cycle === "open" && apply_by ? (ui === "en" ? `${UI.c_open.en} ${UI.until.en} ${formatDate(apply_by, ui)}` : `${UI.c_open[ui]}, ${formatDate(apply_by, ui)} ${UI.until[ui]}`)
     : m.cycle === "closed" ? UI.c_closed[ui]
@@ -135,7 +136,7 @@ export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
         <Question icon={ListChecks} title={QUESTIONS.todo[ui]}><RichText text={p.todo[ui]} /></Question>
         <Question icon={IndianRupee} title={QUESTIONS.cost[ui]}>
           <RichText text={p.cost[ui]} />
-          <div className="mt-2.5 -ml-9 rounded-panel bg-subtle px-3.5 py-3 sm:ml-0">
+          {(m.scholarships.length > 0 || p.fee_level !== "free") && <div className="mt-2.5 -ml-9 rounded-panel bg-subtle px-3.5 py-3 sm:ml-0">
             {m.scholarships.length > 0
               ? <>
                   <ul className="space-y-2.5">{m.scholarships.slice(0, 1).map((s) => <Scholarship key={s.scholarship.id} s={s} ui={ui} today={today} />)}</ul>
@@ -148,7 +149,7 @@ export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
                 </>
               : <p className="text-ink-2">{UI.s_none[ui]}</p>}
             {!stateKnown && <p className="mt-2 text-[0.9375rem] text-ink-2">{UI.s_state_hint[ui]}</p>}
-          </div>
+          </div>}
         </Question>
         {p.reality && <Question icon={TriangleAlert} title={UI.reality[ui]}><RichText text={p.reality[ui]} /></Question>}
         <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /></Question>

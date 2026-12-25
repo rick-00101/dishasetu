@@ -54,7 +54,7 @@ state: one of ${STATES.map((s) => `"${s}"`).join(", ")}. "up" is Uttar Pradesh a
 annual_income_lakh: yearly family income in lakh rupees. 2 lakh a year is 2. 10,000 a month is 1.2.
 category: "general", "ews", "obc", "sc" or "st", only when stated.
 gender: "female" for beti, बेटी, daughter, लड़की, girl. "male" for beta, बेटा, son, लड़का, boy. Otherwise null.
-interests: a list of fields the family shows interest in, or []. "science" is research and pure science. "design_tech" is design, computers, data or an engineering diploma. "health" is nursing and paramedical. "agriculture" is farming, dairy or food. "law_defence" is law or the armed forces. "business" is commerce, accounts, CA, management or running a shop. "skill" is ITI, a trade, hotel, teaching or a general degree.
+interests: a list of fields the family shows interest in, or []. "science" is research and pure science. "design_tech" is design, computers, data or an engineering diploma. "health" is nursing and paramedical. "agriculture" is farming, dairy or food. "law_defence" is law or the armed forces. "business" is commerce, accounts, CA, management or running a shop. "modern" is YouTube, social media, gaming, animation, AI, cyber security, drones or solar. A child who only watches videos or plays games has not stated an interest. "skill" is ITI, a trade, hotel, teaching or a general degree.
 low_budget: true when they mention little money, low fees or needing a scholarship, otherwise false.
 
 Example question: Meri beti Bhopal se 12vi medical mein hai, 71%, fees kam honi chahiye
@@ -139,6 +139,7 @@ export function parseProfileLocally(raw: string): StudentProfile {
   if (/kheti|खेती|krishi|कृषि|agricultur|dairy|डेयरी/i.test(t)) p.interests.push("agriculture");
   if (/\blaw\b|kanoon|कानून|क़ानून|वकील|fauj|फ़ौज|फौज|army|\bNDA\b|defen[cs]e|सेना/i.test(t)) p.interests.push("law_defence");
   if (/commerce|कॉमर्स|accounts?\b|\bCA\b|business|बिज़नेस|बिजनेस|दुकान|dukaan|management/i.test(t)) p.interests.push("business");
+  if (/influencer|creator|youtuber|gaming|animation|vfx|cyber|drone|solar|\bAI\b|यूट्यूबर|क्रिएटर|गेमिंग|एनिमेशन|साइबर|ड्रोन|सोलर|एआई/i.test(t.replace(/\bai\b/g, ""))) p.interests.push("modern");
   if (/\bITI\b|आईटीआई|skill|hunar|हुनर|hotel|होटल|teacher|टीचर|शिक्षक/i.test(t)) p.interests.push("skill");
 
   p.low_budget = /kam (?:paise|kharch|fees?)|sast[ai]|paise (?:kam|nahi)|कम (?:पैसे|ख़र्च|खर्च|फ़ीस|फीस)|सस्त|पैसे (?:कम|नहीं)|low (?:cost|fee|budget)|afford|gareeb|गरीब|ग़रीब/i.test(t);

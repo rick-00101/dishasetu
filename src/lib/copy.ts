@@ -7,6 +7,7 @@ export const BUCKET_LABEL: Record<Bucket, Tri> = {
   agriculture: { hl: "Krishi", hi: "कृषि", en: "Agriculture" },
   law_defence: { hl: "Law aur defence", hi: "कानून और रक्षा", en: "Law and defence" },
   business: { hl: "Commerce aur business", hi: "कॉमर्स और बिज़नेस", en: "Commerce and business" },
+  modern: { hl: "Naye zamane ke kaam", hi: "नए ज़माने के काम", en: "New-age jobs" },
   skill: { hl: "Skill aur degree", hi: "कौशल और डिग्री", en: "Skills and degrees" },
 };
 

@@ -34,7 +34,15 @@
         "food-craft",
         "hau-agrochem",
         "ca-foundation",
-        "cs-cseet"
+        "cs-cseet",
+        "creator-side",
+        "iict-avgc",
+        "nsti-newage",
+        "drone-pilot",
+        "solar-suryamitra",
+        "nielit-olevel",
+        "ignou-event",
+        "yuva-ai"
       ],
       "needs_check": true,
       "max_gap": 1,
@@ -175,7 +183,10 @@
       "exclude_pathway_ids": [
         "nda",
         "pmkvy-short",
-        "agniveer-army"
+        "agniveer-army",
+        "creator-side",
+        "yuva-ai",
+        "drone-pilot"
       ],
       "needs_check": true,
       "max_gap": null,
@@ -424,7 +435,15 @@
         "food-craft",
         "hau-agrochem",
         "ca-foundation",
-        "cs-cseet"
+        "cs-cseet",
+        "creator-side",
+        "iict-avgc",
+        "nsti-newage",
+        "drone-pilot",
+        "solar-suryamitra",
+        "nielit-olevel",
+        "ignou-event",
+        "yuva-ai"
       ],
       "needs_check": true,
       "max_gap": 2,
@@ -487,7 +506,15 @@
         "food-craft",
         "hau-agrochem",
         "ca-foundation",
-        "cs-cseet"
+        "cs-cseet",
+        "creator-side",
+        "iict-avgc",
+        "nsti-newage",
+        "drone-pilot",
+        "solar-suryamitra",
+        "nielit-olevel",
+        "ignou-event",
+        "yuva-ai"
       ],
       "needs_check": true,
       "max_gap": 2,
@@ -592,7 +619,15 @@
         "food-craft",
         "hau-agrochem",
         "ca-foundation",
-        "cs-cseet"
+        "cs-cseet",
+        "creator-side",
+        "iict-avgc",
+        "nsti-newage",
+        "drone-pilot",
+        "solar-suryamitra",
+        "nielit-olevel",
+        "ignou-event",
+        "yuva-ai"
       ],
       "needs_check": true,
       "max_gap": 1,
@@ -638,7 +673,10 @@
         "nda",
         "pmkvy-short",
         "agniveer-army",
-        "nios-12"
+        "nios-12",
+        "creator-side",
+        "yuva-ai",
+        "drone-pilot"
       ],
       "needs_check": true,
       "max_gap": null,
@@ -728,7 +766,10 @@
       "exclude_pathway_ids": [
         "nda",
         "pmkvy-short",
-        "agniveer-army"
+        "agniveer-army",
+        "creator-side",
+        "yuva-ai",
+        "drone-pilot"
       ],
       "needs_check": true,
       "max_gap": null,
@@ -822,7 +863,10 @@
         "iti-trade",
         "pmkvy-short",
         "agniveer-army",
-        "nios-12"
+        "nios-12",
+        "creator-side",
+        "yuva-ai",
+        "drone-pilot"
       ],
       "needs_check": true,
       "max_gap": null,
@@ -884,7 +928,15 @@
         "food-craft",
         "hau-agrochem",
         "ca-foundation",
-        "cs-cseet"
+        "cs-cseet",
+        "creator-side",
+        "iict-avgc",
+        "nsti-newage",
+        "drone-pilot",
+        "solar-suryamitra",
+        "nielit-olevel",
+        "ignou-event",
+        "yuva-ai"
       ],
       "needs_check": true,
       "max_gap": null,
@@ -911,5 +963,48 @@
     ],
     "verified_on": "2026-12-25",
     "academic_year": "2026-27"
+  },
+  {
+    "id": "iict-netflix",
+    "name": {
+      "hl": "Netflix-IICT scholarship",
+      "hi": "Netflix-IICT छात्रवृत्ति",
+      "en": "Netflix-IICT scholarship"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "max_age": null,
+      "max_gap": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "iict-avgc"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Course ki 50% se 80% fees.",
+      "hi": "कोर्स की 50% से 80% फ़ीस।",
+      "en": "50% to 80% of the course fee."
+    },
+    "condition": {
+      "hl": "Scholarship ki jaanch aur portfolio ke aadhaar par chunaav.",
+      "hi": "छात्रवृत्ति की जाँच और पोर्टफ़ोलियो के आधार पर चुनाव।",
+      "en": "Selection by a scholarship assessment and a portfolio review."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "netflixscholars.iict.org",
+      "url": "https://netflixscholars.iict.org/"
+    },
+    "source_urls": [
+      "https://netflixscholars.iict.org/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current page"
   }
 ]

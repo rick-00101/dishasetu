@@ -58,8 +58,10 @@ export function feesWithoutPlace(output: string, records: { cost: string; fee_on
 export function statesOdds(output: string, reality: string): boolean {
   const said = numbersIn(output);
   if ([...numbersIn(reality)].some((n) => n.length >= 5 && said.has(n))) return true;
+  // Some paths carry a plain warning without odds; there is nothing to check then.
+  if (!/1 in \d+/.test(reality) && ![...numbersIn(reality)].some((n) => n.length >= 5)) return true;
   const ratio = normaliseDigits(reality).match(/1 in (\d+)/)?.[1];
-  return ratio !== undefined && new RegExp(`1 in ${ratio}\\b|\\b${ratio} में से 1`).test(normaliseDigits(output));
+  return ratio !== undefined && new RegExp(`(?:1|one) in ${ratio}\\b|(?<!\\d)${ratio} में से (?:1(?!\\d)|एक|सिर्फ़ 1|केवल 1)`, "i").test(normaliseDigits(output));
 }
 
 /** True when most letters are Devanagari; exam names may stay in Latin. */

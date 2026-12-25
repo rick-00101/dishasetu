@@ -3,7 +3,7 @@ export type UiLang = "hl" | "hi" | "en";
 /** Same sentence in Hinglish (Latin), Hindi (Devanagari) and English. */
 export type Tri = Record<UiLang, string>;
 
-export const BUCKETS = ["science", "design_tech", "health", "agriculture", "law_defence", "business", "skill"] as const;
+export const BUCKETS = ["science", "design_tech", "health", "agriculture", "law_defence", "business", "modern", "skill"] as const;
 export type Bucket = (typeof BUCKETS)[number];
 
 export const STREAMS = ["pcm", "pcb", "pcmb", "commerce", "arts"] as const;
@@ -73,6 +73,8 @@ export interface EntryRule {
 export interface PathwayRecord extends Verification {
   id: string;
   bucket: Bucket;
+  /** Other interests this path also serves. */
+  also: Bucket[];
   name: Tri;
   tier: Tier;
   entry_level: "after_10" | "after_12";
@@ -94,6 +96,8 @@ export interface PathwayRecord extends Verification {
     code: string;
     /** Official exam date, or null when not announced or not confirmed. */
     date: string | null;
+    /** No intake or form: it can be started today. */
+    any_time: boolean;
     apply_from: string | null;
     apply_by: string | null;
   };
@@ -108,6 +112,8 @@ export interface PathwayRecord extends Verification {
   future: Tri;
   /** Official odds, stated plainly, where we have the numbers. */
   reality: Tri | null;
+  /** One national exam with far more candidates than seats, so marks matter for ranking. */
+  long_odds_exam: boolean;
   coaching: CoachingKey;
   portal: { label: string; url: string };
 }
@@ -147,7 +153,7 @@ export interface MatchedScholarship {
   fit: "likely" | "check";
 }
 
-export type CycleStatus = "opening" | "open" | "closed" | "exam_ahead" | "unannounced";
+export type CycleStatus = "any_time" | "opening" | "open" | "closed" | "exam_ahead" | "unannounced";
 
 export interface PathwayMatch {
   pathway: PathwayRecord;

@@ -5,6 +5,7 @@ import type { PathwayRecord, ScholarshipRecord, StudentProfile } from "../src/li
 import { EMPTY_PROFILE } from "../src/lib/types.ts";
 import { cycleStatus, intakeYear, matchPathways, namedGoals, ruledOutByFamily } from "../src/lib/matcher.ts";
 import { PRESETS } from "../src/lib/presets.ts";
+import { parseProfileLocally } from "../src/lib/profile.ts";
 
 const load = <T,>(f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8")) as T;
 const pathways = load<PathwayRecord[]>("pathways.json");
@@ -173,4 +174,29 @@ test("a goal the family names comes first, unless they ruled it out", () => {
   assert.equal(first("engineering karni hai", { class_level: "10", percent: 80, interests: ["design_tech"], low_budget: true }), "jee-engineering");
   assert.deepEqual(namedGoals("NEET nahi nikla, MBBS ke alawa kya?"), []);
   assert.deepEqual(namedGoals("kheti karni hai"), []);
+});
+
+test("a child who wants to be a creator hears the odds and gets a plan beside it", () => {
+  const q = PRESETS.find((p) => p.id === "boy-youtuber-mp")!;
+  for (const text of Object.values(q.question)) assert.deepEqual(namedGoals(text), ["creator-side"], text);
+  const got = matchPathways(q.profile, pathways, scholarships, TODAY, namedGoals(q.question.en));
+  assert.equal(got[0].pathway.id, "creator-side");
+  assert.ok(got[0].pathway.reality!.en.includes("1 in 10"));
+  assert.equal(got[0].scholarships.length, 0);
+  assert.ok(tier(got, "steady").length >= 3);
+  assert.ok(got.filter((m) => m.pathway.bucket === "modern").length >= 3, got.map((m) => m.pathway.id).join());
+});
+
+test("watching YouTube is not the same as wanting it as a career", () => {
+  for (const q of ["Beta din bhar YouTube dekhta hai, padhai nahi karta", "YouTube se padhai karta hai, 12vi mein hai", "बेटा यूट्यूब देखता रहता है"]) assert.deepEqual(namedGoals(q), [], q);
+  assert.ok(!parseProfileLocally("बेटा दिन भर यूट्यूब देखता रहता है").interests.includes("modern"));
+  for (const q of ["YouTube se paise kamana hai", "I run a kirana shop and want to earn from social media"]) assert.deepEqual(namedGoals(q), ["creator-side"], q);
+  const shop = matchPathways({ ...EMPTY_PROFILE, class_level: "12", pass_year: 2006, age: 38 }, pathways, scholarships, TODAY, ["creator-side"]);
+  assert.equal(shop[0].pathway.id, "creator-side");
+  assert.deepEqual(namedGoals("mujhe game banana hai aur animation seekhna hai"), ["iict-avgc"]);
+});
+
+test("the Hindi word hai is not read as an interest in AI", () => {
+  assert.ok(!parseProfileLocally("beti 12vi arts mein hai").interests.includes("modern"));
+  assert.ok(parseProfileLocally("AI seekhna hai").interests.includes("modern"));
 });

@@ -40,7 +40,8 @@
       "code": "JEE Main, JEE Advanced",
       "date": null,
       "apply_from": "2027-01-05",
-      "apply_by": "2027-02-03"
+      "apply_by": "2027-02-03",
+      "any_time": false
     },
     "institutes": [
       {
@@ -121,7 +122,9 @@
       "https://acad.iitb.ac.in/sites/default/files/Fee_Circular_for_UG_New_Entrants_2026-2027.pdf",
       "https://acad.iitb.ac.in/sites/default/files/Remission_of_fees_UGandM.Sc_._students_2026%20Batch.pdf"
     ],
-    "academic_year": "2027-28"
+    "academic_year": "2027-28",
+    "also": [],
+    "long_odds_exam": true
   },
   {
     "id": "iiser-bsms",
@@ -143,7 +146,8 @@
       "apply_from": null,
       "code": "IAT",
       "date": "2027-06-06",
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -211,7 +215,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "niser-msc",
@@ -233,7 +239,8 @@
       "apply_from": null,
       "code": "NEST",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -297,7 +304,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "isi-bstat",
@@ -318,7 +327,8 @@
       "apply_from": null,
       "code": "ISI Admission Test",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -381,7 +391,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "cuet-bsc",
@@ -403,7 +415,8 @@
       "apply_from": null,
       "code": "CUET (UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -490,7 +503,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-bsc",
@@ -512,7 +527,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -569,7 +585,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "iitm-bs-data",
@@ -588,7 +606,8 @@
       "apply_from": null,
       "code": "IITM Qualifier",
       "date": null,
-      "apply_by": "2027-01-29"
+      "apply_by": "2027-01-29",
+      "any_time": false
     },
     "institutes": [
       {
@@ -646,7 +665,11 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [
+      "modern"
+    ],
+    "long_odds_exam": false
   },
   {
     "id": "polytechnic-diploma",
@@ -665,7 +688,8 @@
       "apply_from": null,
       "code": "JEECUP / state counselling",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -728,7 +752,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "nid-design",
@@ -747,7 +773,8 @@
       "apply_from": null,
       "code": "NID DAT",
       "date": null,
-      "apply_by": "2026-11-30"
+      "apply_by": "2026-11-30",
+      "any_time": false
     },
     "institutes": [
       {
@@ -818,7 +845,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "nift-bdes",
@@ -837,7 +866,8 @@
       "apply_from": null,
       "code": "NIFTEE",
       "date": null,
-      "apply_by": "2026-11-21"
+      "apply_by": "2026-11-21",
+      "any_time": false
     },
     "institutes": [
       {
@@ -915,7 +945,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "aiims-nursing",
@@ -936,7 +968,8 @@
       "apply_from": null,
       "code": "AIIMS B.Sc Nursing",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1001,7 +1034,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "aiims-paramedical",
@@ -1022,7 +1057,8 @@
       "apply_from": null,
       "code": "AIIMS B.Sc Paramedical",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1087,7 +1123,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "neet-mbbs",
@@ -1130,7 +1168,8 @@
       "code": "NEET (UG)",
       "date": null,
       "apply_from": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1171,7 +1210,9 @@
       "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296130&reg=22&lang=1",
       "https://www.aiims.edu/aiims/academic/aiims-syllabus/MBBS-schedule.pdf"
     ],
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "also": [],
+    "long_odds_exam": true
   },
   {
     "id": "icar-bsc-agri",
@@ -1193,7 +1234,8 @@
       "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1266,7 +1308,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ndri-dairy",
@@ -1288,7 +1332,8 @@
       "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1346,7 +1391,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "icar-food-engg",
@@ -1367,7 +1414,8 @@
       "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1430,7 +1478,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "clat-nlu",
@@ -1449,7 +1499,8 @@
       "apply_from": null,
       "code": "CLAT",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1536,7 +1587,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "nda",
@@ -1555,7 +1608,8 @@
       "apply_from": null,
       "code": "NDA & NA",
       "date": null,
-      "apply_by": "2026-12-22"
+      "apply_by": "2026-12-22",
+      "any_time": false
     },
     "institutes": [
       {
@@ -1612,7 +1666,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "iti-trade",
@@ -1631,7 +1687,8 @@
       "apply_from": null,
       "code": "Merit based",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1702,7 +1759,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "cipet-dpt",
@@ -1721,7 +1780,8 @@
       "apply_from": null,
       "code": "CIPET JEE",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1789,7 +1849,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "nchm-hotel",
@@ -1808,7 +1870,8 @@
       "apply_from": null,
       "code": "NCHM JEE",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1866,7 +1929,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "rie-bed",
@@ -1889,7 +1954,8 @@
       "apply_from": null,
       "code": "NCERT CEE",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -1957,7 +2023,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "cuet-ba-bcom",
@@ -1979,7 +2047,8 @@
       "apply_from": null,
       "code": "CUET (UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2056,7 +2125,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-ba",
@@ -2075,7 +2146,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2132,7 +2204,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "iisc-bs",
@@ -2153,7 +2227,8 @@
       "apply_from": null,
       "code": "IAT / JEE Advanced",
       "date": "2027-06-06",
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2211,7 +2286,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "uceed-bdes",
@@ -2230,7 +2307,8 @@
       "apply_from": null,
       "code": "UCEED",
       "date": null,
-      "apply_by": "2026-11-10"
+      "apply_by": "2026-11-10",
+      "any_time": false
     },
     "institutes": [
       {
@@ -2303,7 +2381,11 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [
+      "modern"
+    ],
+    "long_odds_exam": false
   },
   {
     "id": "iim-ipm",
@@ -2322,7 +2404,8 @@
       "apply_from": null,
       "code": "IPMAT",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2392,7 +2475,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ca-foundation",
@@ -2411,7 +2496,8 @@
       "apply_from": null,
       "code": "CA Foundation",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2469,7 +2555,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "cs-cseet",
@@ -2488,7 +2576,8 @@
       "apply_from": null,
       "code": "CSEET",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2546,7 +2635,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "imu-marine",
@@ -2567,7 +2658,8 @@
       "apply_from": null,
       "code": "IMU CET",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2624,7 +2716,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ncet-itep",
@@ -2643,7 +2737,8 @@
       "apply_from": null,
       "code": "NCET",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2701,7 +2796,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "jnu-languages",
@@ -2720,7 +2817,8 @@
       "apply_from": null,
       "code": "CUET (UG)",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2777,7 +2875,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "pgimer-nursing",
@@ -2798,7 +2898,8 @@
       "apply_from": null,
       "code": "PGIMER B.Sc Nursing",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2855,7 +2956,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "svnirtar-physio",
@@ -2876,7 +2979,8 @@
       "apply_from": null,
       "code": "SVNIRTAR CET",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -2938,7 +3042,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "iitm-bs-electronics",
@@ -2959,7 +3065,8 @@
       "apply_from": null,
       "code": "IITM Qualifier",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3016,7 +3123,11 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [
+      "modern"
+    ],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-bcom",
@@ -3035,7 +3146,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3092,7 +3204,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-bba",
@@ -3111,7 +3225,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3168,7 +3283,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-bca",
@@ -3187,7 +3304,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3244,7 +3362,11 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [
+      "modern"
+    ],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-dairy",
@@ -3263,7 +3385,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3320,7 +3443,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-childcare",
@@ -3339,7 +3464,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3396,7 +3522,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "ignou-nutrition",
@@ -3415,7 +3543,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3472,7 +3601,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "gnm-nursing",
@@ -3491,7 +3622,8 @@
       "apply_from": null,
       "code": "State admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3548,7 +3680,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "govt-college-haryana",
@@ -3567,7 +3701,8 @@
       "apply_from": null,
       "code": "Merit based",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3627,7 +3762,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "nios-12",
@@ -3646,7 +3783,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3704,7 +3842,9 @@
     },
     "for_class_10_only": true,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "pmkvy-short",
@@ -3723,7 +3863,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3780,7 +3921,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "agniveer-army",
@@ -3799,7 +3942,8 @@
       "apply_from": null,
       "code": "Agniveer CEE",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3857,7 +4001,9 @@
     },
     "for_class_10_only": false,
     "male_only": true,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "food-craft",
@@ -3876,7 +4022,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -3948,7 +4095,9 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
   },
   {
     "id": "hau-agrochem",
@@ -3967,7 +4116,8 @@
       "apply_from": null,
       "code": "Direct admission",
       "date": null,
-      "apply_by": null
+      "apply_by": null,
+      "any_time": false
     },
     "institutes": [
       {
@@ -4024,6 +4174,882 @@
     },
     "for_class_10_only": false,
     "male_only": false,
-    "reality": null
+    "reality": null,
+    "also": [],
+    "long_odds_exam": false
+  },
+  {
+    "id": "creator-side",
+    "bucket": "modern",
+    "also": [
+      "business"
+    ],
+    "name": {
+      "hl": "YouTube ya social media creator, padhai ke saath",
+      "hi": "YouTube या सोशल मीडिया क्रिएटर, पढ़ाई के साथ",
+      "en": "YouTube or social media creator, alongside studies"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "Own channel",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": true
+    },
+    "institutes": [
+      {
+        "name": "YouTube, Instagram",
+        "place": "Online",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Padhai mat chhodiye. Ek vishay chunein jo sach mein aata ho, jaise kheti, khana, padhai ya mobile repair. Har hafte ek video banayein, aur editing, likhna aur awaaz seekhein. 1 saal baad natija dekhkar faisla karein.",
+      "hi": "पढ़ाई मत छोड़िए। एक विषय चुनें जो सच में आता हो, जैसे खेती, खाना, पढ़ाई या मोबाइल रिपेयर। हर हफ़्ते एक वीडियो बनाएँ, और एडिटिंग, लिखना और आवाज़ सीखें। 1 साल बाद नतीजा देखकर फ़ैसला करें।",
+      "en": "Do not leave your studies. Pick a subject you truly know, such as farming, cooking, teaching or phone repair. Make one video a week, and learn editing, writing and voice. Look at the results after 1 year, then decide."
+    },
+    "cost": {
+      "hl": "Channel banana muft hai. Shuruaat phone se karein, mehenga camera ya paid course na lein.",
+      "hi": "चैनल बनाना मुफ़्त है। शुरुआत फ़ोन से करें, महँगा कैमरा या पेड कोर्स न लें।",
+      "en": "Starting a channel is free. Begin with a phone; do not buy a costly camera or a paid course."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "free",
+    "future": {
+      "hl": "Channel na bhi chale to video editor, social media manager ya dukaan ke online prachar ka kaam mil sakta hai.",
+      "hi": "चैनल न भी चले तो वीडियो एडिटर, सोशल मीडिया मैनेजर या दुकान के ऑनलाइन प्रचार का काम मिल सकता है।",
+      "en": "Even if the channel does not grow, the skills can lead to video editing, social media or online marketing work."
+    },
+    "reality": {
+      "hl": "Bharat mein 1,000 se zyada followers wale 20 se 25 lakh creator hain aur unmein sirf 8% se 10% kamaate hain, yaani lagbhag 10 mein se 1. 1 February 2027 se naye YouTube channel ko ad ki kamai ke liye 1,000 subscriber aur saal mein 8,000 ghante dekhe jaana zaroori hoga, pehle 4,000 the.",
+      "hi": "भारत में 1,000 से ज़्यादा फ़ॉलोअर वाले 20 से 25 लाख क्रिएटर हैं और उनमें सिर्फ़ 8% से 10% कमाते हैं, यानी लगभग 10 में से 1। 1 फ़रवरी 2027 से नए YouTube चैनल को विज्ञापन की कमाई के लिए 1,000 सब्सक्राइबर और साल में 8,000 घंटे देखे जाना ज़रूरी होगा, पहले 4,000 थे।",
+      "en": "India has 20 to 25 lakh creators with over 1,000 followers, and only 8% to 10% of them earn from it, about 1 in 10. From 1 February 2027, new YouTube channels need 1,000 subscribers and 8,000 watch hours in a year to earn from ads, up from 4,000."
+    },
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "support.google.com/youtube",
+      "url": "https://support.google.com/youtube/answer/72851?hl=en"
+    },
+    "source_urls": [
+      "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/",
+      "https://support.google.com/youtube/answer/72851?hl=en",
+      "https://web-assets.bcg.com/c8/35/2a008ddf4e049d99a901b17233f0/gift-report.pdf",
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2126106&reg=48&lang=2"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 rules",
+    "tier": "ambitious",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 2 saal lagataar, padhai ke saath",
+      "hi": "1 से 2 साल लगातार, पढ़ाई के साथ",
+      "en": "1 to 2 steady years, alongside studies"
+    },
+    "next": {
+      "hl": "Kamai pakki hone tak degree ya hunar jaari rakhein",
+      "hi": "कमाई पक्की होने तक डिग्री या हुनर जारी रखें",
+      "en": "Keep the degree or trade going until the income is steady"
+    }
+  },
+  {
+    "id": "iict-avgc",
+    "bucket": "modern",
+    "also": [
+      "design_tech"
+    ],
+    "name": {
+      "hl": "IICT Mumbai se animation, gaming aur VFX",
+      "hi": "IICT मुंबई से एनिमेशन, गेमिंग और VFX",
+      "en": "Animation, gaming and VFX at IICT Mumbai"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "IICT portfolio and interview",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "Indian Institute of Creative Technologies",
+        "place": "Mumbai",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Yeh sarkar ka naya sansthan hai. 2 saal ke diploma mein animation film, visual effects aur video gaming hain. 12vi ke saath apne banaye kaam ka portfolio taiyar karein.",
+      "hi": "यह सरकार का नया संस्थान है। 2 साल के डिप्लोमा में एनिमेशन फ़िल्म, विज़ुअल इफ़ेक्ट्स और वीडियो गेमिंग हैं। 12वीं के साथ अपने बनाए काम का पोर्टफ़ोलियो तैयार करें।",
+      "en": "This is a new government-backed institute. Its 2-year diplomas cover animation film, visual effects and video gaming. Along with Class 12, build a portfolio of your own work."
+    },
+    "cost": {
+      "hl": "Fees seedhe IICT se poochein, course ke hisaab se alag hai. Netflix scholarship chune gaye chhatron ki 50% se 80% fees deti hai. Mumbai mein rehne ka kharcha alag hai.",
+      "hi": "फ़ीस सीधे IICT से पूछें, कोर्स के हिसाब से अलग है। Netflix छात्रवृत्ति चुने गए छात्रों की 50% से 80% फ़ीस देती है। मुंबई में रहने का ख़र्च अलग है।",
+      "en": "Ask IICT for the fee, which depends on the course. The Netflix scholarship covers 50% to 80% of the fee for selected students. Living in Mumbai costs extra."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Game studio, film aur OTT ke effects, cartoon aur vigyapan ka kaam.",
+      "hi": "गेम स्टूडियो, फ़िल्म और OTT के इफ़ेक्ट्स, कार्टून और विज्ञापन का काम।",
+      "en": "Game studios, film and OTT effects, cartoons and advertising."
+    },
+    "reality": {
+      "hl": "Sansthan July 2025 mein shuru hua, isliye naukri ka purana record abhi nahi hai. Is kaam mein degree se zyada portfolio dekha jaata hai.",
+      "hi": "संस्थान जुलाई 2025 में शुरू हुआ, इसलिए नौकरी का पुराना रिकॉर्ड अभी नहीं है। इस काम में डिग्री से ज़्यादा पोर्टफ़ोलियो देखा जाता है।",
+      "en": "The institute opened in July 2025, so it has no long placement record yet. In this work, a portfolio counts for more than a degree."
+    },
+    "long_odds_exam": false,
+    "coaching": "design",
+    "portal": {
+      "label": "iict.org",
+      "url": "https://www.iict.org/"
+    },
+    "source_urls": [
+      "https://www.iict.org/",
+      "https://netflixscholars.iict.org/",
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2145785&reg=48&lang=2"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current course pages",
+    "tier": "ambitious",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 mahine se 2 saal",
+      "hi": "3 महीने से 2 साल",
+      "en": "3 months to 2 years"
+    },
+    "next": {
+      "hl": "Studio mein junior artist, phir specialist",
+      "hi": "स्टूडियो में जूनियर आर्टिस्ट, फिर स्पेशलिस्ट",
+      "en": "Junior artist in a studio, then specialist"
+    }
+  },
+  {
+    "id": "nfsu-cyber",
+    "bucket": "modern",
+    "also": [
+      "design_tech"
+    ],
+    "name": {
+      "hl": "NFSU se cyber security (B.Tech-M.Tech)",
+      "hi": "NFSU से साइबर सिक्योरिटी (B.Tech-M.Tech)",
+      "en": "Cyber security (B.Tech-M.Tech) at NFSU"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": 60,
+    "min_percent_sc_st": 55,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "JEE Main",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "National Forensic Sciences University",
+        "place": "Dharwad, Tripura",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein Physics aur Maths ke saath 60% (SC/ST ke liye 55%) layein aur JEE Main dein. Admission JEE Main ke score se hota hai.",
+      "hi": "12वीं में फ़िज़िक्स और गणित के साथ 60% (SC/ST के लिए 55%) लाएँ और JEE Main दें। दाख़िला JEE Main के स्कोर से होता है।",
+      "en": "Score 60% in Class 12 with physics and maths (55% for SC/ST) and sit JEE Main. Admission is by JEE Main score."
+    },
+    "cost": {
+      "hl": "NFSU mein pehle 3 saal ₹65,000 prati semester, aur aakhri 2 saal ₹90,000 prati semester.",
+      "hi": "NFSU में पहले 3 साल ₹65,000 प्रति सेमेस्टर, और आख़िरी 2 साल ₹90,000 प्रति सेमेस्टर।",
+      "en": "NFSU charges ₹65,000 a semester for the first 3 years and ₹90,000 a semester for the last 2."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "NFSU"
+    ],
+    "fee_level": "high",
+    "future": {
+      "hl": "Bank, company aur police ke cyber cell mein suraksha ka kaam.",
+      "hi": "बैंक, कंपनी और पुलिस के साइबर सेल में सुरक्षा का काम।",
+      "en": "Security work in banks, companies and police cyber cells."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "sathee",
+    "portal": {
+      "label": "nfsu.ac.in",
+      "url": "https://www.nfsu.ac.in/"
+    },
+    "source_urls": [
+      "https://beta.nfsu.ac.in/data/pdfs/CSAS_Portal/Programme%20Details%20for%20AY%202026-27.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "Security analyst, phir specialist",
+      "hi": "सिक्योरिटी एनालिस्ट, फिर स्पेशलिस्ट",
+      "en": "Security analyst, then specialist"
+    }
+  },
+  {
+    "id": "nfsu-forensic",
+    "bucket": "modern",
+    "also": [
+      "science"
+    ],
+    "name": {
+      "hl": "NFSU se forensic science (B.Sc-M.Sc)",
+      "hi": "NFSU से फ़ॉरेंसिक साइंस (B.Sc-M.Sc)",
+      "en": "Forensic science (B.Sc-M.Sc) at NFSU"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": 55,
+    "min_percent_sc_st": 50,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "CUET (UG)",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "NFSU Bhopal",
+        "place": "Bhopal",
+        "state": "mp"
+      },
+      {
+        "name": "NFSU Varanasi",
+        "place": "Varanasi",
+        "state": "up"
+      },
+      {
+        "name": "NFSU Dharwad",
+        "place": "Dharwad",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi mein 55% (SC/ST ke liye 50%) layein aur CUET (UG) dein.",
+      "hi": "साइंस से 12वीं में 55% (SC/ST के लिए 50%) लाएँ और CUET (UG) दें।",
+      "en": "Score 55% in Class 12 science (50% for SC/ST) and sit CUET (UG)."
+    },
+    "cost": {
+      "hl": "NFSU mein tuition ₹65,000 prati semester hai.",
+      "hi": "NFSU में ट्यूशन ₹65,000 प्रति सेमेस्टर है।",
+      "en": "NFSU tuition is ₹65,000 a semester."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "NFSU"
+    ],
+    "fee_level": "high",
+    "future": {
+      "hl": "Forensic lab, police jaanch, bank ke fraud ki jaanch.",
+      "hi": "फ़ॉरेंसिक लैब, पुलिस जाँच, बैंक के फ़्रॉड की जाँच।",
+      "en": "Forensic labs, police investigation and bank fraud work."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "ncert",
+    "portal": {
+      "label": "nfsu.ac.in",
+      "url": "https://www.nfsu.ac.in/"
+    },
+    "source_urls": [
+      "https://beta.nfsu.ac.in/data/pdfs/CSAS_Portal/Programme%20Details%20for%20AY%202026-27.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "State ya central forensic lab ki bharti",
+      "hi": "स्टेट या सेंट्रल फ़ॉरेंसिक लैब की भर्ती",
+      "en": "Recruitment to state or central forensic labs"
+    }
+  },
+  {
+    "id": "nsti-newage",
+    "bucket": "modern",
+    "also": [
+      "skill",
+      "design_tech"
+    ],
+    "name": {
+      "hl": "Naye zamane ki ITI: AI, drone, 3D printing",
+      "hi": "नए ज़माने की ITI: AI, ड्रोन, 3D प्रिंटिंग",
+      "en": "New-age ITI: AI, drones, 3D printing"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "Merit based",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "NSTI Ludhiana",
+        "place": "Ludhiana",
+        "state": "punjab"
+      },
+      {
+        "name": "Other NSTIs",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "10vi mein Science aur Maths ke saath pass hona chahiye. AI Programming Assistant aur 3D Printing 1 saal ke, Drone Technician 6 mahine ka hai. Session 1 August se shuru hota hai aur seat kam hain.",
+      "hi": "10वीं में साइंस और गणित के साथ पास होना चाहिए। AI Programming Assistant और 3D Printing 1 साल के, Drone Technician 6 महीने का है। सत्र 1 अगस्त से शुरू होता है और सीट कम हैं।",
+      "en": "You need a Class 10 pass with science and maths. AI Programming Assistant and 3D Printing take 1 year; Drone Technician takes 6 months. Sessions start on 1 August and seats are few."
+    },
+    "cost": {
+      "hl": "NSTI Ludhiana mein ladkiyon ki tuition nahi lagti. General ladkon ki ₹1,800 aur SC/ST ki ₹600 hai.",
+      "hi": "NSTI लुधियाना में लड़कियों की ट्यूशन नहीं लगती। सामान्य लड़कों की ₹1,800 और SC/ST की ₹600 है।",
+      "en": "NSTI Ludhiana charges girls no tuition; general category boys pay ₹1,800 and SC/ST boys ₹600."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Ludhiana",
+      "लुधियाना"
+    ],
+    "fee_level": "low",
+    "future": {
+      "hl": "Drone service, 3D printing unit aur data ka shuruaati kaam.",
+      "hi": "ड्रोन सर्विस, 3D प्रिंटिंग यूनिट और डेटा का शुरुआती काम।",
+      "en": "Drone servicing, 3D printing units and entry-level data work."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "nstiludhiana.dgt.gov.in",
+      "url": "https://nstiludhiana.dgt.gov.in/"
+    },
+    "source_urls": [
+      "https://nstiludhiana.dgt.gov.in/en/node/683"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "none",
+      "min_age": 14,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "6 mahine se 1 saal",
+      "hi": "6 महीने से 1 साल",
+      "en": "6 months to 1 year"
+    },
+    "next": {
+      "hl": "Apprenticeship, ya polytechnic",
+      "hi": "अप्रेंटिसशिप, या पॉलिटेक्निक",
+      "en": "An apprenticeship, or a polytechnic"
+    }
+  },
+  {
+    "id": "drone-pilot",
+    "bucket": "modern",
+    "also": [
+      "agriculture",
+      "skill"
+    ],
+    "name": {
+      "hl": "Drone pilot ka licence",
+      "hi": "ड्रोन पायलट का लाइसेंस",
+      "en": "Drone pilot certificate"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "DGCA-approved training",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "IGRUA",
+        "place": "Raebareli",
+        "state": "up"
+      },
+      {
+        "name": "DGCA-approved schools",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "10vi pass aur umar 18 se 65 saal. DGCA se manya school se training lekar Remote Pilot Certificate milta hai. School ka naam Digital Sky portal par zaroor jaanchein.",
+      "hi": "10वीं पास और उम्र 18 से 65 साल। DGCA से मान्य स्कूल से ट्रेनिंग लेकर Remote Pilot Certificate मिलता है। स्कूल का नाम Digital Sky पोर्टल पर ज़रूर जाँचें।",
+      "en": "For Class 10 passes aged 18 to 65. Training at a DGCA-approved school leads to a Remote Pilot Certificate. Check the school on the Digital Sky portal first."
+    },
+    "cost": {
+      "hl": "IGRUA ke 2024 brochure mein chhote drone ki training ₹55,000 aur medium drone ki ₹65,000 hai, GST alag. Certificate ki sarkari fees ₹100 hai.",
+      "hi": "IGRUA के 2024 ब्रोशर में छोटे ड्रोन की ट्रेनिंग ₹55,000 और मीडियम ड्रोन की ₹65,000 है, GST अलग। सर्टिफ़िकेट की सरकारी फ़ीस ₹100 है।",
+      "en": "IGRUA’s 2024 brochure lists ₹55,000 for small drones and ₹65,000 for medium drones, plus GST. The government certificate fee is ₹100."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "IGRUA"
+    ],
+    "fee_level": "medium",
+    "future": {
+      "hl": "Khet mein dawa ka chhidkaav, zameen ki naap, shaadi aur film ki shooting.",
+      "hi": "खेत में दवा का छिड़काव, ज़मीन की नाप, शादी और फ़िल्म की शूटिंग।",
+      "en": "Crop spraying, land surveys, and wedding or film shoots."
+    },
+    "reality": {
+      "hl": "Certificate naukri nahi hai. Kaam aksar tukdon mein milta hai aur apna drone kharidna mehenga hai. Paise dene se pehle apne ilaake ke 2 ya 3 drone walon se unki kamai poochein.",
+      "hi": "सर्टिफ़िकेट नौकरी नहीं है। काम अक्सर टुकड़ों में मिलता है और अपना ड्रोन ख़रीदना महँगा है। पैसे देने से पहले अपने इलाक़े के 2 या 3 ड्रोन वालों से उनकी कमाई पूछें।",
+      "en": "A certificate is not a job. Work often comes in bits, and buying a drone is costly. Before paying, ask 2 or 3 drone operators near you what they earn."
+    },
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "digitalsky.dgca.gov.in",
+      "url": "https://digitalsky.dgca.gov.in/"
+    },
+    "source_urls": [
+      "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202232932501.pdf",
+      "https://igrua.gov.in/sites/default/files/2024-01/BrochureDroneTraining.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2024 brochure",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 18,
+      "max_age": 65,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "Kuch din ki training",
+      "hi": "कुछ दिन की ट्रेनिंग",
+      "en": "A few days of training"
+    },
+    "next": {
+      "hl": "Kheti ya survey ki apni drone service",
+      "hi": "खेती या सर्वे की अपनी ड्रोन सर्विस",
+      "en": "Your own farm or survey drone service"
+    }
+  },
+  {
+    "id": "solar-suryamitra",
+    "bucket": "modern",
+    "also": [
+      "skill"
+    ],
+    "name": {
+      "hl": "Solar technician (Suryamitra)",
+      "hi": "सोलर टेक्नीशियन (सूर्यमित्र)",
+      "en": "Solar technician (Suryamitra)"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "ITI or diploma first",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "National Institute of Solar Energy",
+        "place": "Gurugram",
+        "state": "haryana"
+      },
+      {
+        "name": "Suryamitra centres",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Pehle Electrical, Fitter ya Welder jaisi ITI ya diploma karein, phir 600 ghante ki Suryamitra training lein. Umar kam se kam 18 saal. Degree wale isme nahi le sakte.",
+      "hi": "पहले इलेक्ट्रिकल, फ़िटर या वेल्डर जैसी ITI या डिप्लोमा करें, फिर 600 घंटे की सूर्यमित्र ट्रेनिंग लें। उम्र कम से कम 18 साल। डिग्री वाले इसमें नहीं ले सकते।",
+      "en": "First finish an ITI or diploma such as electrical, fitter or welder, then take the 600-hour Suryamitra training. The minimum age is 18. Degree holders cannot join."
+    },
+    "cost": {
+      "hl": "Training ke dauraan rehne aur khane ki vyavastha centre karta hai. Fees centre se poochein.",
+      "hi": "ट्रेनिंग के दौरान रहने और खाने की व्यवस्था सेंटर करता है। फ़ीस सेंटर से पूछें।",
+      "en": "The centre provides food and stay during training. Ask the centre about fees."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Ghar ki chhat par solar lagana, solar plant ki dekhbhaal, ya apna kaam.",
+      "hi": "घर की छत पर सोलर लगाना, सोलर प्लांट की देखभाल, या अपना काम।",
+      "en": "Rooftop solar installation, solar plant upkeep, or your own business."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "suryamitra.nise.res.in",
+      "url": "https://suryamitra.nise.res.in/"
+    },
+    "source_urls": [
+      "https://suryamitra.nise.res.in/info/About-Suryamitra.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current scheme page",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 18,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "ITI ke baad 3 mahine",
+      "hi": "ITI के बाद 3 महीने",
+      "en": "3 months after an ITI"
+    },
+    "next": {
+      "hl": "Supervisor, ya apni solar agency",
+      "hi": "सुपरवाइज़र, या अपनी सोलर एजेंसी",
+      "en": "Supervisor, or your own solar agency"
+    }
+  },
+  {
+    "id": "nielit-olevel",
+    "bucket": "modern",
+    "also": [
+      "design_tech"
+    ],
+    "name": {
+      "hl": "NIELIT O Level (computer)",
+      "hi": "NIELIT O Level (कंप्यूटर)",
+      "en": "NIELIT O Level (computing)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "Direct admission",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "NIELIT centres",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi ya ITI ke baad sarkari computer certificate. Ismein programming, web aur office ka kaam sikhate hain. Paas ke NIELIT centre mein form bharein.",
+      "hi": "12वीं या ITI के बाद सरकारी कंप्यूटर सर्टिफ़िकेट। इसमें प्रोग्रामिंग, वेब और ऑफ़िस का काम सिखाते हैं। पास के NIELIT सेंटर में फ़ॉर्म भरें।",
+      "en": "A government computing certificate after Class 12 or an ITI. It teaches programming, web and office work. Apply at a nearby NIELIT centre."
+    },
+    "cost": {
+      "hl": "2026 mein centre ke hisaab se lagbhag ₹18,000 se ₹28,350. Exam fees alag hai.",
+      "hi": "2026 में सेंटर के हिसाब से लगभग ₹18,000 से ₹28,350। परीक्षा फ़ीस अलग है।",
+      "en": "About ₹18,000 to ₹28,350 in 2026, depending on the centre. Exam fees are extra."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Computer operator, web aur data entry, sarkari bharti mein computer certificate.",
+      "hi": "कंप्यूटर ऑपरेटर, वेब और डेटा एंट्री, सरकारी भर्ती में कंप्यूटर सर्टिफ़िकेट।",
+      "en": "Computer operator, web and data entry work, and a certificate for government recruitment."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "nielit.gov.in",
+      "url": "https://www.nielit.gov.in/"
+    },
+    "source_urls": [
+      "https://www.nielit.in/content/o%E2%80%99-level-it",
+      "https://www.nielit.in/pilibhit/content/campus-courses-2026"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026 centre lists",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 saal",
+      "hi": "1 साल",
+      "en": "1 year"
+    },
+    "next": {
+      "hl": "NIELIT A Level ya BCA",
+      "hi": "NIELIT A Level या BCA",
+      "en": "NIELIT A Level or a BCA"
+    }
+  },
+  {
+    "id": "ignou-event",
+    "bucket": "modern",
+    "also": [
+      "business"
+    ],
+    "name": {
+      "hl": "Event management diploma (IGNOU)",
+      "hi": "इवेंट मैनेजमेंट डिप्लोमा (IGNOU)",
+      "en": "Event management diploma (IGNOU)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "Direct admission",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": false
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass. Padhai English mein hai. Entrance exam nahi, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास। पढ़ाई अंग्रेज़ी में है। प्रवेश परीक्षा नहीं, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream. It is taught in English. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Poore diploma ki fees ₹8,200 hai.",
+      "hi": "पूरे डिप्लोमा की फ़ीस ₹8,200 है।",
+      "en": "The whole diploma costs ₹8,200."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Shaadi, mela, company ke karyakram aur stage show ka intezaam.",
+      "hi": "शादी, मेला, कंपनी के कार्यक्रम और स्टेज शो का इंतज़ाम।",
+      "en": "Weddings, fairs, company events and stage shows."
+    },
+    "reality": null,
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 3 saal, apni raftaar se",
+      "hi": "1 से 3 साल, अपनी रफ़्तार से",
+      "en": "1 to 3 years, at your own pace"
+    },
+    "next": {
+      "hl": "Apni event company, ya BBA",
+      "hi": "अपनी इवेंट कंपनी, या BBA",
+      "en": "Your own event company, or a BBA"
+    }
+  },
+  {
+    "id": "yuva-ai",
+    "bucket": "modern",
+    "also": [
+      "skill"
+    ],
+    "name": {
+      "hl": "AI ki muft shuruaat (YUVA AI for ALL)",
+      "hi": "AI की मुफ़्त शुरुआत (YUVA AI for ALL)",
+      "en": "A free start in AI (YUVA AI for ALL)"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "exam": {
+      "code": "No exam",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null,
+      "any_time": true
+    },
+    "institutes": [
+      {
+        "name": "FutureSkills Prime",
+        "place": "Online",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Bharat sarkar ka chhota online course. Phone par khud ki raftaar se karein, poora karne par sarkari certificate milta hai.",
+      "hi": "भारत सरकार का छोटा ऑनलाइन कोर्स। फ़ोन पर ख़ुद की रफ़्तार से करें, पूरा करने पर सरकारी सर्टिफ़िकेट मिलता है।",
+      "en": "A short online course from the Government of India. Do it at your own pace on a phone and get a government certificate."
+    },
+    "cost": {
+      "hl": "Bilkul muft hai.",
+      "hi": "बिल्कुल मुफ़्त है।",
+      "en": "It is completely free."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "free",
+    "future": {
+      "hl": "Kisi bhi kaam mein AI ka sahi istemal samajhna.",
+      "hi": "किसी भी काम में AI का सही इस्तेमाल समझना।",
+      "en": "Knowing how to use AI well in any line of work."
+    },
+    "reality": {
+      "hl": "Yeh sirf pehla kadam hai, isse naukri nahi milti. Pasand aaye to aage computer ki padhai karein.",
+      "hi": "यह सिर्फ़ पहला क़दम है, इससे नौकरी नहीं मिलती। पसंद आए तो आगे कंप्यूटर की पढ़ाई करें।",
+      "en": "This is only a first step and does not bring a job. If you like it, go on to study computing."
+    },
+    "long_odds_exam": false,
+    "coaching": "none_needed",
+    "portal": {
+      "label": "futureskillsprime.in",
+      "url": "https://www.futureskillsprime.in/"
+    },
+    "source_urls": [
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2191334&reg=48&lang=2"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Launched November 2025",
+    "tier": "steady",
+    "for_class_10_only": false,
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4.5 ghante",
+      "hi": "4.5 घंटे",
+      "en": "4.5 hours"
+    },
+    "next": {
+      "hl": "NSTI ka AI course, ya IIT Madras BS",
+      "hi": "NSTI का AI कोर्स, या IIT मद्रास BS",
+      "en": "The NSTI AI course, or the IIT Madras BS"
+    }
   }
 ]

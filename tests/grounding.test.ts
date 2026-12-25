@@ -90,5 +90,8 @@ test("the spoken text must actually state the odds", () => {
   const reality = "In 2025, 1,80,422 students sat JEE Advanced for 18,160 IIT seats, about 1 in 10.";
   assert.ok(statesOdds("IIT में 18,160 सीट थीं", reality));
   assert.ok(statesOdds("लगभग 10 में से 1 को सीट मिली", reality));
+  assert.ok(statesOdds("10 में से एक को सीट मिलती है", reality));
+  assert.ok(!statesOdds("110 में से 1", reality));
+  assert.ok(statesOdds("कुछ भी", "A certificate is not a job."));
   assert.ok(!statesOdds("2025 में प्रतियोगिता बहुत कड़ी थी", reality));
 });
