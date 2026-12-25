@@ -1,0 +1,151 @@
+import {
+  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen,
+  type LucideIcon,
+} from "lucide-react";
+import { formatDate } from "@/lib/client";
+import { BUCKET_LABEL, COACHING, QUESTIONS, REASON_LABEL } from "@/lib/copy";
+import { UI } from "@/lib/i18n";
+import { cardScript, speechLang } from "@/lib/script";
+import { todayInIndia } from "@/lib/matcher";
+import type { Bucket, MatchedScholarship, PathwayMatch, UiLang } from "@/lib/types";
+import { AudioPlayer } from "./AudioPlayer";
+import { RichText } from "./RichText";
+
+const BUCKET_ICON: Record<Bucket, LucideIcon> = {
+  science: FlaskConical, design_tech: PencilRuler, health: HeartPulse, agriculture: Sprout, law_defence: Scale, skill: Wrench,
+};
+
+function Question({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3">
+      <dt className="contents">
+        <Icon aria-hidden strokeWidth={1.75} className="mt-1 size-5 text-ink-2" />
+        <span className="font-semibold">{title}</span>
+      </dt>
+      <dd className="col-start-2 max-w-[64ch]">{children}</dd>
+    </div>
+  );
+}
+
+function CycleTag({ m, ui }: { m: PathwayMatch; ui: UiLang }) {
+  const { apply_by, date } = m.pathway.exam;
+  const text =
+    m.cycle === "open" && apply_by ? (ui === "en" ? `${UI.c_open.en} ${UI.until.en} ${formatDate(apply_by, ui)}` : `${UI.c_open[ui]}, ${formatDate(apply_by, ui)} ${UI.until[ui]}`)
+    : m.cycle === "closed" ? UI.c_closed[ui]
+    : m.cycle === "exam_ahead" && date ? `${UI.c_exam[ui]}: ${formatDate(date, ui)}`
+    : UI.c_unknown[ui];
+  return (
+    <span className={`inline-flex items-center gap-1.5 ${m.cycle === "open" ? "font-semibold text-brand" : "text-ink-2"}`}>
+      <CalendarClock aria-hidden strokeWidth={1.75} className="size-4" />{text}
+    </span>
+  );
+}
+
+function Scholarship({ s, ui, today }: { s: MatchedScholarship; ui: UiLang; today: string }) {
+  const { scholarship: x, fit } = s;
+  const over = x.apply_by !== null && x.apply_by < today;
+  return (
+    <li className="border-t border-line pt-2.5 first:border-0 first:pt-0">
+      <p className="leading-[1.65]">
+        <a href={x.portal.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+          <RichText text={x.name[ui]} />
+        </a>
+        <span className={`ml-2 text-[0.9375rem] ${fit === "likely" ? "font-medium text-brand" : "text-warm"}`}>{fit === "likely" ? UI.s_likely[ui] : UI.s_check[ui]}</span>
+      </p>
+      <p className="leading-[1.7]"><RichText text={x.benefit[ui]} /></p>
+      <p className="text-[0.9375rem] leading-[1.7] text-ink-2">
+        <RichText text={x.condition[ui]} />{x.needs_otr && <> <RichText text={UI.s_otr[ui]} /></>}
+      </p>
+      {x.apply_by && (
+        <p className={`text-[0.9375rem] font-medium ${over ? "text-ink-2" : "text-warm"}`}>
+          {over ? UI.s_closed[ui] : <>{UI.s_last[ui]}: <span className="num">{formatDate(x.apply_by, ui)}</span></>}
+        </p>
+      )}
+    </li>
+  );
+}
+
+export function PathwayCard({ match: m, ui, stateKnown }: { match: PathwayMatch; ui: UiLang; stateKnown: boolean }) {
+  const p = m.pathway;
+  const BucketIcon = BUCKET_ICON[p.bucket];
+  const today = todayInIndia();
+  return (
+    <article aria-labelledby={`p-${p.id}`} className="card p-4 sm:p-6">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem]">
+        <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: `var(--bucket-${p.bucket})` }}>
+          <BucketIcon aria-hidden strokeWidth={1.75} className="size-4" />{BUCKET_LABEL[p.bucket][ui]}
+        </span>
+        {m.later && <span className="font-medium text-warm">{UI.later[ui]}</span>}
+        <CycleTag m={m} ui={ui} />
+      </div>
+      <h3 id={`p-${p.id}`} className="mt-1 text-[1.4375rem] leading-[1.45] font-medium"><RichText text={p.name[ui]} /></h3>
+      {m.reasons.length > 0 && <p className="text-[0.9375rem] text-ink-2">{m.reasons.map((r, i) => (i ? REASON_LABEL[r][ui].replace(/^[A-Z]/, (c) => c.toLowerCase()) : REASON_LABEL[r][ui])).join(", ")}</p>}
+      <div className="mt-3">
+        <AudioPlayer key={`${p.id}-${ui}`} text={cardScript(m, ui)} lang={speechLang(ui)} ui={ui} label={p.name[ui]} transcript="when_used" />
+      </div>
+
+      <dl className="mt-4 space-y-4">
+        <Question icon={ListChecks} title={QUESTIONS.todo[ui]}><RichText text={p.todo[ui]} /></Question>
+        <Question icon={IndianRupee} title={QUESTIONS.cost[ui]}>
+          <RichText text={p.cost[ui]} />
+          <div className="mt-2.5 -ml-9 rounded-panel bg-subtle px-3.5 py-3 sm:ml-0">
+            {m.scholarships.length > 0
+              ? <>
+                  <ul className="space-y-2.5">{m.scholarships.slice(0, 1).map((s) => <Scholarship key={s.scholarship.id} s={s} ui={ui} today={today} />)}</ul>
+                  {m.scholarships.length > 1 && (
+                    <details className="mt-2 border-t border-line pt-1">
+                      <summary className="min-h-11 py-2 font-semibold text-brand">{UI.s_more[ui]} <span className="num">({m.scholarships.length - 1})</span></summary>
+                      <ul className="space-y-2.5">{m.scholarships.slice(1).map((s) => <Scholarship key={s.scholarship.id} s={s} ui={ui} today={today} />)}</ul>
+                    </details>
+                  )}
+                </>
+              : <p className="text-ink-2">{UI.s_none[ui]}</p>}
+            {!stateKnown && <p className="mt-2 text-[0.9375rem] text-ink-2">{UI.s_state_hint[ui]}</p>}
+          </div>
+        </Question>
+        <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /></Question>
+        <Question icon={BookOpen} title={QUESTIONS.coaching[ui]}><RichText text={COACHING[p.coaching][ui]} /></Question>
+        <Question icon={GraduationCap} title={UI.where[ui]}>
+          <span translate="no">{p.institutes.map((i) => `${i.name} (${i.place})`).join(", ")}</span>
+        </Question>
+      </dl>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3.5">
+        <div className="text-[0.9375rem] leading-[1.6]">
+          <p className="inline-flex items-center gap-1.5 rounded-control bg-brand-soft px-2 py-0.5 font-semibold text-brand-hover">
+            <BadgeCheck aria-hidden strokeWidth={1.75} className="size-4" />{UI.verified[ui]}
+          </p>
+          <details className="mt-1 text-ink-2">
+            <summary className="min-h-7">{UI.checked_on[ui]} <span className="num">{formatDate(p.verified_on, ui)}</span>, {UI.session[ui].toLowerCase()} <span className="num">{p.academic_year}</span>. {UI.sources[ui]}</summary>
+            <ul className="mt-1 space-y-1">
+              {p.source_urls.map((u) => (
+                <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" translate="no" className="break-all underline underline-offset-4">{new URL(u).hostname + decodeURIComponent(new URL(u).pathname)}</a></li>
+              ))}
+            </ul>
+          </details>
+        </div>
+        <a href={p.portal.url} target="_blank" rel="noopener noreferrer" className="press btn btn-quiet max-w-full">
+          <span className="min-w-0 break-words">{UI.portal[ui]}: <span translate="no">{p.portal.label}</span></span>
+          <ExternalLink aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+export function PathwaySkeleton() {
+  return (
+    <div aria-hidden className="card p-4 sm:p-6">
+      <div className="bone h-5 w-40" />
+      <div className="bone mt-3 h-8 w-4/5" />
+      <div className="bone mt-3 h-11 w-28" />
+      {[3, 5, 2, 2].map((lines, i) => (
+        <div key={i} className="mt-5 pl-9">
+          <div className="bone h-5 w-48" />
+          {Array.from({ length: lines }, (_, j) => <div key={j} className={`bone mt-2.5 h-4 ${j === lines - 1 ? "w-2/3" : "w-full"}`} />)}
+        </div>
+      ))}
+      <div className="bone mt-6 h-11 w-full" />
+    </div>
+  );
+}

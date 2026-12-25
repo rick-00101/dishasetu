@@ -1,0 +1,789 @@
+[
+  {
+    "id": "pm-usp-csss",
+    "name": {
+      "hl": "PM-USP scholarship",
+      "hi": "PM-USP छात्रवृत्ति",
+      "en": "PM-USP Central Sector Scholarship"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 4.5,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "polytechnic-diploma",
+        "cipet-dpt",
+        "iti-trade",
+        "ignou-ba",
+        "ignou-bsc",
+        "iitm-bs-data",
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Degree ke pehle 3 saal ₹12,000 saalana, phir PG mein ₹20,000 saalana.",
+      "hi": "डिग्री के पहले 3 साल ₹12,000 सालाना, फिर PG में ₹20,000 सालाना।",
+      "en": "₹12,000 a year for the first 3 years of a degree, then ₹20,000 a year for postgraduate study."
+    },
+    "condition": {
+      "hl": "12vi mein apne board ke top 20 percentile mein hon aur parivar ki aay ₹4.5 lakh tak ho. Diploma par nahi milti.",
+      "hi": "12वीं में अपने बोर्ड के शीर्ष 20 पर्सेंटाइल में हों और परिवार की आय ₹4.5 लाख तक हो। डिप्लोमा पर नहीं मिलती।",
+      "en": "Be above the 80th percentile of your board in Class 12, with family income up to ₹4.5 lakh. Not for diplomas."
+    },
+    "apply_by": "2026-12-31",
+    "needs_otr": true,
+    "portal": {
+      "label": "scholarships.gov.in",
+      "url": "https://scholarships.gov.in/"
+    },
+    "source_urls": [
+      "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_DOHE_CSSS.pdf",
+      "https://scholarships.gov.in/student-announcements"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "inspire-she",
+    "name": {
+      "hl": "INSPIRE scholarship (SHE)",
+      "hi": "INSPIRE छात्रवृत्ति (SHE)",
+      "en": "INSPIRE Scholarship (SHE)"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "iiser-bsms",
+        "niser-msc",
+        "isi-bstat",
+        "cuet-bsc"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Science ki degree ke liye. Rashi aur aavedan ki tareekh portal par dekhein.",
+      "hi": "साइंस की डिग्री के लिए। राशि और आवेदन की तारीख़ पोर्टल पर देखें।",
+      "en": "For natural science degrees. Check the portal for the amount and dates."
+    },
+    "condition": {
+      "hl": "12vi mein apne board ke top 1% mein aane wale chhatron ke liye.",
+      "hi": "12वीं में अपने बोर्ड के शीर्ष 1% में आने वाले छात्रों के लिए।",
+      "en": "For students in the top 1% of their board in Class 12."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "online-inspire.gov.in",
+      "url": "https://online-inspire.gov.in/"
+    },
+    "source_urls": [
+      "https://online-inspire.gov.in/readwritedata/template/SHETemplate/guidelineforSHE_Online.pdf",
+      "https://myscheme.gov.in/schemes/inspire-she"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "pragati-diploma",
+    "name": {
+      "hl": "AICTE Pragati (diploma)",
+      "hi": "AICTE प्रगति (डिप्लोमा)",
+      "en": "AICTE Pragati (diploma)"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 8,
+      "female_only": true,
+      "categories": [],
+      "pathway_ids": [
+        "polytechnic-diploma"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": false
+    },
+    "benefit": {
+      "hl": "Betiyon ko ₹50,000 saalana.",
+      "hi": "बेटियों को ₹50,000 सालाना।",
+      "en": "₹50,000 a year for girls."
+    },
+    "condition": {
+      "hl": "AICTE se manya college mein pehle saal ka admission aur parivar ki aay ₹8 lakh tak. Ek parivar ki do betiyon tak.",
+      "hi": "AICTE से मान्य कॉलेज में पहले साल का दाख़िला और परिवार की आय ₹8 लाख तक। एक परिवार की दो बेटियों तक।",
+      "en": "First-year admission at an AICTE-approved college, with family income up to ₹8 lakh. Up to two girls per family."
+    },
+    "apply_by": "2026-12-31",
+    "needs_otr": true,
+    "portal": {
+      "label": "scholarships.gov.in",
+      "url": "https://scholarships.gov.in/"
+    },
+    "source_urls": [
+      "https://www.aicte.gov.in/sites/default/files/stdc/Pragati/AICTE%20Pragati%20Scheme%20Guidelines_Degree.pdf",
+      "https://scholarships.gov.in/public/All-Scholarships"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "post-matric-nsp",
+    "name": {
+      "hl": "Post Matric scholarship (SC, OBC)",
+      "hi": "पोस्ट मैट्रिक छात्रवृत्ति (SC, OBC)",
+      "en": "Post Matric Scholarship (SC, OBC)"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [
+        "sc",
+        "obc"
+      ],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "10vi ke baad ki padhai mein fees aur bhatte ki madad. Rashi course ke hisaab se badalti hai.",
+      "hi": "10वीं के बाद की पढ़ाई में फ़ीस और भत्ते की मदद। राशि कोर्स के हिसाब से बदलती है।",
+      "en": "Help with fees and an allowance for study after Class 10. The amount depends on the course."
+    },
+    "condition": {
+      "hl": "Aay ki seema aur aakhri tareekh apne rajya ke hisaab se NSP par dekhein.",
+      "hi": "आय की सीमा और आख़िरी तारीख़ अपने राज्य के हिसाब से NSP पर देखें।",
+      "en": "Check NSP for your state's income limit and last date."
+    },
+    "apply_by": null,
+    "needs_otr": true,
+    "portal": {
+      "label": "scholarships.gov.in",
+      "url": "https://scholarships.gov.in/"
+    },
+    "source_urls": [
+      "https://scholarships.gov.in/public/All-Scholarships",
+      "https://harchhatravratti.highereduhry.ac.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "disha-niser",
+    "name": {
+      "hl": "DISHA scholarship (NISER)",
+      "hi": "DISHA छात्रवृत्ति (NISER)",
+      "en": "DISHA scholarship (NISER)"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "niser-msc"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": false
+    },
+    "benefit": {
+      "hl": "₹60,000 saalana, aur garmi ki internship ke liye ₹20,000 saalana.",
+      "hi": "₹60,000 सालाना, और गर्मी की इंटर्नशिप के लिए ₹20,000 सालाना।",
+      "en": "₹60,000 a year, plus ₹20,000 a year for summer internships."
+    },
+    "condition": {
+      "hl": "NISER ya CEBS mein admission ke baad.",
+      "hi": "NISER या CEBS में दाख़िले के बाद।",
+      "en": "After admission to NISER or CEBS."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "nestexam.in",
+      "url": "https://www.nestexam.in/"
+    },
+    "source_urls": [
+      "https://www.nestexam.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "icar-nts",
+    "name": {
+      "hl": "ICAR National Talent Scholarship",
+      "hi": "ICAR नेशनल टैलेंट स्कॉलरशिप",
+      "en": "ICAR National Talent Scholarship"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "icar-bsc-agri",
+        "ndri-dairy",
+        "icar-food-engg"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "₹3,000 mahina.",
+      "hi": "₹3,000 महीना।",
+      "en": "₹3,000 a month."
+    },
+    "condition": {
+      "hl": "ICAR quota ki seat par apne rajya se bahar ki krishi university mein admission.",
+      "hi": "ICAR कोटे की सीट पर अपने राज्य से बाहर की कृषि विश्वविद्यालय में दाख़िला।",
+      "en": "Admission on an ICAR quota seat at an agricultural university outside your home state."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "icarcounseling.com",
+      "url": "https://icarcounseling.com/"
+    },
+    "source_urls": [
+      "https://icarcounseling.com/Images/Notifications/26.PDF?a=20260727124849"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "iitm-fee-support",
+    "name": {
+      "hl": "IIT Madras fees mein chhoot",
+      "hi": "IIT मद्रास फ़ीस में छूट",
+      "en": "IIT Madras fee support"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 5,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "iitm-bs-data"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": false
+    },
+    "benefit": {
+      "hl": "50% se 75% tak fees maaf.",
+      "hi": "50% से 75% तक फ़ीस माफ़।",
+      "en": "50% to 75% off the fee."
+    },
+    "condition": {
+      "hl": "Parivar ki aay ₹5 lakh se kam. EWS, OBC-NCL ya SC/ST praman patra lag sakta hai.",
+      "hi": "परिवार की आय ₹5 लाख से कम। EWS, OBC-NCL या SC/ST प्रमाण पत्र लग सकता है।",
+      "en": "Family income under ₹5 lakh. An EWS, OBC-NCL or SC/ST certificate may be needed."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "study.iitm.ac.in/ds",
+      "url": "https://study.iitm.ac.in/ds/"
+    },
+    "source_urls": [
+      "https://study.iitm.ac.in/ds/academics.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January"
+  },
+  {
+    "id": "ignou-sc-st",
+    "name": {
+      "hl": "IGNOU SC/ST fees maafi",
+      "hi": "IGNOU SC/ST फ़ीस माफ़ी",
+      "en": "IGNOU SC/ST fee exemption"
+    },
+    "state": "national",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 2.5,
+      "female_only": false,
+      "categories": [
+        "sc",
+        "st"
+      ],
+      "pathway_ids": [
+        "ignou-ba",
+        "ignou-bsc"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Ek course ki programme fees maaf ho sakti hai.",
+      "hi": "एक कोर्स की प्रोग्राम फ़ीस माफ़ हो सकती है।",
+      "en": "The programme fee can be waived for one course."
+    },
+    "condition": {
+      "hl": "Parivar ki aay ₹2.5 lakh tak. Niyam har session mein badal sakte hain.",
+      "hi": "परिवार की आय ₹2.5 लाख तक। नियम हर सत्र में बदल सकते हैं।",
+      "en": "Family income up to ₹2.5 lakh. Rules can change each session."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January"
+  },
+  {
+    "id": "hr-state-merit",
+    "name": {
+      "hl": "Haryana State Merit Scholarship",
+      "hi": "हरियाणा राज्य मेरिट छात्रवृत्ति",
+      "en": "Haryana State Merit Scholarship"
+    },
+    "state": "haryana",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "polytechnic-diploma",
+        "cipet-dpt",
+        "iti-trade",
+        "ignou-ba",
+        "ignou-bsc",
+        "iitm-bs-data",
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "College ki degree ke liye merit par madad. Rashi portal ki guideline mein dekhein.",
+      "hi": "कॉलेज की डिग्री के लिए मेरिट पर मदद। राशि पोर्टल की गाइडलाइन में देखें।",
+      "en": "Merit-based help for a college degree. See the portal guideline for the amount."
+    },
+    "condition": {
+      "hl": "Parivar Pehchan Patra zaroori hai. Haryana ke bahar padhne wale bhi aavedan kar sakte hain.",
+      "hi": "परिवार पहचान पत्र ज़रूरी है। हरियाणा के बाहर पढ़ने वाले भी आवेदन कर सकते हैं।",
+      "en": "A Parivar Pehchan Patra is required. Students studying outside Haryana can apply too."
+    },
+    "apply_by": "2026-12-31",
+    "needs_otr": false,
+    "portal": {
+      "label": "harchhatravratti.highereduhry.ac.in",
+      "url": "https://harchhatravratti.highereduhry.ac.in/"
+    },
+    "source_urls": [
+      "https://harchhatravratti.highereduhry.ac.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "hr-merit-girls",
+    "name": {
+      "hl": "Haryana Merit Scholarship (UG chhatraayein)",
+      "hi": "हरियाणा मेरिट छात्रवृत्ति (UG छात्राएँ)",
+      "en": "Haryana Merit Scholarship for undergraduate girls"
+    },
+    "state": "haryana",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": true,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "polytechnic-diploma",
+        "cipet-dpt",
+        "iti-trade",
+        "ignou-ba",
+        "ignou-bsc",
+        "iitm-bs-data",
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Degree kar rahi betiyon ke liye merit par madad. Rashi portal par dekhein.",
+      "hi": "डिग्री कर रही बेटियों के लिए मेरिट पर मदद। राशि पोर्टल पर देखें।",
+      "en": "Merit-based help for girls doing a degree. Check the portal for the amount."
+    },
+    "condition": {
+      "hl": "Parivar Pehchan Patra zaroori hai.",
+      "hi": "परिवार पहचान पत्र ज़रूरी है।",
+      "en": "A Parivar Pehchan Patra is required."
+    },
+    "apply_by": "2026-12-31",
+    "needs_otr": false,
+    "portal": {
+      "label": "harchhatravratti.highereduhry.ac.in",
+      "url": "https://harchhatravratti.highereduhry.ac.in/"
+    },
+    "source_urls": [
+      "https://harchhatravratti.highereduhry.ac.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "pb-cm-scholarship",
+    "name": {
+      "hl": "Punjab CM Scholarship",
+      "hi": "पंजाब मुख्यमंत्री छात्रवृत्ति",
+      "en": "Punjab Chief Minister Scholarship"
+    },
+    "state": "punjab",
+    "rules": {
+      "min_percent": 60,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "polytechnic-diploma"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Marks ke hisaab se tuition fees mein chhoot. 60-70% par 70% chhoot, 90% se upar poori.",
+      "hi": "अंकों के हिसाब से ट्यूशन फ़ीस में छूट। 60-70% पर 70% छूट, 90% से ऊपर पूरी।",
+      "en": "Tuition concession by marks: 70% off for 60-70% marks, and the full fee above 90%."
+    },
+    "condition": {
+      "hl": "Punjab ke sarkari college mein. Jaankari purani hai, is saal ki sthiti vibhag se poochein.",
+      "hi": "पंजाब के सरकारी कॉलेज में। जानकारी पुरानी है, इस साल की स्थिति विभाग से पूछें।",
+      "en": "At government colleges in Punjab. This notice is older, so ask the department about this year."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "scholarships.punjab.gov.in",
+      "url": "https://scholarships.punjab.gov.in/"
+    },
+    "source_urls": [
+      "https://schemes.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/schemes-of-punjab/chief-minister-scholarship-scheme?lgn=en"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Older notice"
+  },
+  {
+    "id": "hp-indira-gandhi",
+    "name": {
+      "hl": "Indira Gandhi Utkrisht Chhatravritti",
+      "hi": "इंदिरा गांधी उत्कृष्ट छात्रवृत्ति",
+      "en": "Indira Gandhi Utkrisht Scholarship"
+    },
+    "state": "himachal",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "polytechnic-diploma",
+        "cipet-dpt",
+        "iti-trade",
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "₹18,000 saalana. Aay ki koi seema nahi.",
+      "hi": "₹18,000 सालाना। आय की कोई सीमा नहीं।",
+      "en": "₹18,000 a year, with no income limit."
+    },
+    "condition": {
+      "hl": "HP Board ki 12vi ki Arts, Science aur Commerce merit list ke 10-10 toppers ke liye.",
+      "hi": "HP बोर्ड की 12वीं की आर्ट्स, साइंस और कॉमर्स मेरिट लिस्ट के 10-10 टॉपर्स के लिए।",
+      "en": "For the top 10 in each of the HP Board Class 12 arts, science and commerce merit lists."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "education.hp.gov.in",
+      "url": "https://education.hp.gov.in/state-sponsored-schemes/"
+    },
+    "source_urls": [
+      "https://education.hp.gov.in/state-sponsored-schemes/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Rates from 2022-23"
+  },
+  {
+    "id": "hp-parmar-loan",
+    "name": {
+      "hl": "Dr. Y.S. Parmar Vidyarthi Rin Yojna (loan)",
+      "hi": "डॉ. वाई.एस. परमार विद्यार्थी ऋण योजना (लोन)",
+      "en": "Dr. Y.S. Parmar student loan scheme"
+    },
+    "state": "himachal",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "₹20 lakh tak ka padhai loan 1% byaaj par. Yeh loan hai, wapas karna hoga.",
+      "hi": "₹20 लाख तक का पढ़ाई लोन 1% ब्याज पर। यह लोन है, वापस करना होगा।",
+      "en": "An education loan of up to ₹20 lakh at 1% interest. It is a loan and must be repaid."
+    },
+    "condition": {
+      "hl": "Himachal ke patra chhatron ke liye. Aay ki seema nayi guideline mein dekhein.",
+      "hi": "हिमाचल के पात्र छात्रों के लिए। आय की सीमा नई गाइडलाइन में देखें।",
+      "en": "For eligible Himachali students. See the revised guidelines for the income limit."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "education.hp.gov.in",
+      "url": "https://education.hp.gov.in/"
+    },
+    "source_urls": [
+      "https://education.hp.gov.in/?q=hi%2Fnode%2F29083"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "dl-merit-means",
+    "name": {
+      "hl": "Delhi Merit-cum-Means sahayata",
+      "hi": "दिल्ली मेरिट-कम-मीन्स सहायता",
+      "en": "Delhi Merit-cum-Means assistance"
+    },
+    "state": "delhi",
+    "rules": {
+      "min_percent": 60,
+      "max_income_lakh": 6,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "cuet-ba-bcom",
+        "cuet-bsc",
+        "clat-nlu"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Tuition fees ka 100%, 50% ya 25% wapas, aay ke hisaab se.",
+      "hi": "ट्यूशन फ़ीस का 100%, 50% या 25% वापस, आय के हिसाब से।",
+      "en": "100%, 50% or 25% of the tuition fee back, depending on income."
+    },
+    "condition": {
+      "hl": "Sirf Delhi sarkar ki state university mein, 60% marks ke saath. Ration card walon ko 100%, ₹2.5 lakh tak 50%, ₹6 lakh tak 25%.",
+      "hi": "सिर्फ़ दिल्ली सरकार की स्टेट यूनिवर्सिटी में, 60% अंकों के साथ। राशन कार्ड वालों को 100%, ₹2.5 लाख तक 50%, ₹6 लाख तक 25%।",
+      "en": "Only at Delhi government state universities, with 60% marks. Food security card holders get 100%, income up to ₹2.5 lakh gets 50%, up to ₹6 lakh gets 25%."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "higheredn.delhi.gov.in",
+      "url": "https://higheredn.delhi.gov.in/"
+    },
+    "source_urls": [
+      "https://higheredn.delhi.gov.in/sites/default/files/generic_multiple_files/2_2.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Scheme FAQ"
+  },
+  {
+    "id": "up-post-matric",
+    "name": {
+      "hl": "UP Dashmottar chhatravritti",
+      "hi": "यूपी दशमोत्तर छात्रवृत्ति",
+      "en": "UP Post Matric Scholarship"
+    },
+    "state": "up",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 2.5,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "nda"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "10vi ke baad ki padhai mein fees wapsi aur chhatravritti.",
+      "hi": "10वीं के बाद की पढ़ाई में फ़ीस वापसी और छात्रवृत्ति।",
+      "en": "Fee reimbursement and a scholarship for study after Class 10."
+    },
+    "condition": {
+      "hl": "General category ki aay seema ₹2 lakh hai. Baaki varg aur aakhri tareekh portal par dekhein.",
+      "hi": "सामान्य वर्ग की आय सीमा ₹2 लाख है। बाक़ी वर्ग और आख़िरी तारीख़ पोर्टल पर देखें।",
+      "en": "The income limit for the general category is ₹2 lakh. Check the portal for other categories and the last date."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "scholarship.up.gov.in",
+      "url": "https://scholarship.up.gov.in/"
+    },
+    "source_urls": [
+      "https://scholarship.up.gov.in/index.aspx",
+      "http://samajkalyan.up.gov.in/en/article/scholarship-scheme"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "rj-cm-higher-ed",
+    "name": {
+      "hl": "Rajasthan Mukhyamantri Uchch Shiksha Chhatravritti",
+      "hi": "राजस्थान मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति",
+      "en": "Rajasthan CM Higher Education Scholarship"
+    },
+    "state": "rajasthan",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": 2.5,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [
+        "cuet-bsc",
+        "cuet-ba-bcom",
+        "rie-bed"
+      ],
+      "exclude_pathway_ids": [],
+      "needs_check": false
+    },
+    "benefit": {
+      "hl": "₹500 mahina, saal mein ₹5,000 tak. Zyada se zyada 5 saal.",
+      "hi": "₹500 महीना, साल में ₹5,000 तक। ज़्यादा से ज़्यादा 5 साल।",
+      "en": "₹500 a month, up to ₹5,000 a year, for at most 5 years."
+    },
+    "condition": {
+      "hl": "Rajasthan ke niwasi, Rajasthan ke college mein regular padhai aur aay ₹2.5 lakh tak.",
+      "hi": "राजस्थान के निवासी, राजस्थान के कॉलेज में नियमित पढ़ाई और आय ₹2.5 लाख तक।",
+      "en": "Rajasthan residents studying full time at a college in Rajasthan, with income up to ₹2.5 lakh."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "hte.rajasthan.gov.in",
+      "url": "https://hte.rajasthan.gov.in/online-scholarship"
+    },
+    "source_urls": [
+      "https://hte.rajasthan.gov.in/80563",
+      "https://hte.rajasthan.gov.in/online-scholarship"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current scheme page"
+  },
+  {
+    "id": "br-student-credit",
+    "name": {
+      "hl": "Bihar Student Credit Card (loan)",
+      "hi": "बिहार स्टूडेंट क्रेडिट कार्ड (लोन)",
+      "en": "Bihar Student Credit Card (loan)"
+    },
+    "state": "bihar",
+    "rules": {
+      "min_percent": null,
+      "max_income_lakh": null,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "nda",
+        "iti-trade"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "₹4 lakh tak ka padhai loan. Yeh loan hai, wapas karna hoga.",
+      "hi": "₹4 लाख तक का पढ़ाई लोन। यह लोन है, वापस करना होगा।",
+      "en": "An education loan of up to ₹4 lakh. It is a loan and must be repaid."
+    },
+    "condition": {
+      "hl": "Bihar ke niwasi, umar 25 saal tak. Byaaj dar badli hai, aavedan se pehle portal par dekhein.",
+      "hi": "बिहार के निवासी, उम्र 25 साल तक। ब्याज दर बदली है, आवेदन से पहले पोर्टल पर देखें।",
+      "en": "Bihar residents up to age 25. The interest rate has changed, so check the portal before applying."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "7nishchay-yuvaupmission.bihar.gov.in",
+      "url": "https://www.7nishchay-yuvaupmission.bihar.gov.in/"
+    },
+    "source_urls": [
+      "https://bvm.bihar.gov.in/submission/nc/nishchay-1-aarthik-hal-yuvao-ko-bal/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current scheme page"
+  },
+  {
+    "id": "mp-medhavi",
+    "name": {
+      "hl": "MP Mukhyamantri Medhavi Vidyarthi Yojana",
+      "hi": "एमपी मुख्यमंत्री मेधावी विद्यार्थी योजना",
+      "en": "MP Medhavi Vidyarthi Yojana"
+    },
+    "state": "mp",
+    "rules": {
+      "min_percent": 70,
+      "max_income_lakh": 8,
+      "female_only": false,
+      "categories": [],
+      "pathway_ids": [],
+      "exclude_pathway_ids": [
+        "polytechnic-diploma",
+        "cipet-dpt",
+        "iti-trade",
+        "nda",
+        "ignou-ba",
+        "ignou-bsc"
+      ],
+      "needs_check": true
+    },
+    "benefit": {
+      "hl": "Yojana ke patra course mein admission aur tuition fees sarkar bharti hai.",
+      "hi": "योजना के पात्र कोर्स में प्रवेश और शिक्षण शुल्क सरकार भरती है।",
+      "en": "The state pays admission and tuition fees for courses the scheme covers."
+    },
+    "condition": {
+      "hl": "MP Board mein 70% ya CBSE/ICSE mein 85%, aur aay ₹8 lakh se kam. Course soochi mein hai ya nahi, portal par dekhein.",
+      "hi": "MP बोर्ड में 70% या CBSE/ICSE में 85%, और आय ₹8 लाख से कम। कोर्स सूची में है या नहीं, पोर्टल पर देखें।",
+      "en": "70% in MP Board or 85% in CBSE/ICSE, with income under ₹8 lakh. Check the portal to see if your course is covered."
+    },
+    "apply_by": null,
+    "needs_otr": false,
+    "portal": {
+      "label": "medhavikalyan.mp.gov.in",
+      "url": "https://medhavikalyan.mp.gov.in/"
+    },
+    "source_urls": [
+      "https://medhavikalyan.mp.gov.in/MedhaviChhatra/Medhavi_New/About.aspx"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  }
+]

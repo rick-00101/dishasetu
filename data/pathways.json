@@ -1,0 +1,1445 @@
+[
+  {
+    "id": "iiser-bsms",
+    "bucket": "science",
+    "name": {
+      "hl": "IISER mein 5 saal ka BS-MS",
+      "hi": "IISER में 5 साल का BS-MS",
+      "en": "Five-year BS-MS at an IISER"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "IAT",
+      "date": "2027-06-06",
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IISER Mohali",
+        "place": "Mohali",
+        "state": "punjab"
+      },
+      {
+        "name": "IISER Bhopal",
+        "place": "Bhopal",
+        "state": "mp"
+      },
+      {
+        "name": "IISER Pune",
+        "place": "Pune",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi karein aur IISER ka entrance exam IAT dein. IAT 2027, 6 June 2027 ko hai. Desh ke 7 IISER mein 2,343 seat hain.",
+      "hi": "साइंस से 12वीं करें और IISER की प्रवेश परीक्षा IAT दें। IAT 2027, 6 जून 2027 को है। देश के 7 IISER में 2,343 सीट हैं।",
+      "en": "Take science in Class 12 and sit the IISER entrance exam, IAT. IAT 2027 is on 6 June 2027. The 7 IISERs have 2,343 seats."
+    },
+    "cost": {
+      "hl": "2027 ki fees abhi portal par nahi aayi hai. Form khulne par official portal par dekhein.",
+      "hi": "2027 की फ़ीस अभी पोर्टल पर नहीं आई है। फ़ॉर्म खुलने पर आधिकारिक पोर्टल पर देखें।",
+      "en": "The 2027 fees are not published yet. Check the official portal when the form opens."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Research, PhD, data aur science se judi naukriyan, aur college mein padhana.",
+      "hi": "रिसर्च, PhD, डेटा और विज्ञान से जुड़ी नौकरियाँ, और कॉलेज में पढ़ाना।",
+      "en": "Research, a PhD, data and science jobs, and college teaching."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "iiseradmission.in",
+      "url": "https://iiseradmission.in/"
+    },
+    "source_urls": [
+      "https://iiseradmission.in/",
+      "https://iiseradmission.in/fees"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027-28"
+  },
+  {
+    "id": "niser-msc",
+    "bucket": "science",
+    "name": {
+      "hl": "NISER mein 5 saal ka Integrated MSc",
+      "hi": "NISER में 5 साल का इंटीग्रेटेड MSc",
+      "en": "Five-year Integrated MSc at NISER"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": 60,
+    "min_percent_sc_st": 55,
+    "female_only": false,
+    "exam": {
+      "code": "NEST",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "NISER",
+        "place": "Bhubaneswar",
+        "state": "other"
+      },
+      {
+        "name": "UM-DAE CEBS",
+        "place": "Mumbai",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi mein kam se kam 60% (SC/ST ke liye 55%) layein aur NEST exam dein. Agli tareekh portal par dekhein.",
+      "hi": "साइंस से 12वीं में कम से कम 60% (SC/ST के लिए 55%) लाएँ और NEST परीक्षा दें। अगली तारीख़ पोर्टल पर देखें।",
+      "en": "Score at least 60% in Class 12 science (55% for SC/ST) and sit the NEST exam. Check the portal for the next date."
+    },
+    "cost": {
+      "hl": "2025 mein tuition ₹6,000 prati semester thi. Hostel aur mess ke saath kul ₹39,104 prati semester. Chune gaye chhatra ₹60,000 saalana DISHA scholarship ke patra hote hain.",
+      "hi": "2025 में ट्यूशन ₹6,000 प्रति सेमेस्टर थी। हॉस्टल और मेस के साथ कुल ₹39,104 प्रति सेमेस्टर। चुने गए छात्र ₹60,000 सालाना DISHA छात्रवृत्ति के पात्र होते हैं।",
+      "en": "In 2025 tuition was ₹6,000 a semester, or ₹39,104 in all with hostel and mess. Admitted students are eligible for the ₹60,000 a year DISHA scholarship."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Research, parmanu urja aur science sansthan, PhD aur padhana.",
+      "hi": "रिसर्च, परमाणु ऊर्जा और विज्ञान संस्थान, PhD और पढ़ाना।",
+      "en": "Research, atomic energy and science institutes, a PhD, and teaching."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "nestexam.in",
+      "url": "https://www.nestexam.in/"
+    },
+    "source_urls": [
+      "https://www.nestexam.in/",
+      "https://www.nestexam.in/docs/26/NEST2026_Brochure_Syllabus_Updated_12Jan2026.pdf",
+      "https://www.niser.ac.in/25admissions/fee_structure.php"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2025-26"
+  },
+  {
+    "id": "isi-bstat",
+    "bucket": "science",
+    "name": {
+      "hl": "ISI mein B.Stat ya B.Math",
+      "hi": "ISI में B.Stat या B.Math",
+      "en": "B.Stat or B.Math at ISI"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "ISI Admission Test",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Indian Statistical Institute",
+        "place": "Kolkata",
+        "state": "other"
+      },
+      {
+        "name": "Indian Statistical Institute",
+        "place": "Bengaluru",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein Maths pakki karein aur ISI Admission Test dein. Patrata aur tareekh admission portal par dekhein.",
+      "hi": "12वीं में गणित पक्का करें और ISI Admission Test दें। पात्रता और तारीख़ प्रवेश पोर्टल पर देखें।",
+      "en": "Get strong in Class 12 maths and sit the ISI Admission Test. Check eligibility and dates on the admission portal."
+    },
+    "cost": {
+      "hl": "Is course ki koi fees nahi hai. Library ke liye ₹2,000 aur hostel ke liye ₹5,000 jama hote hain, jo wapas milte hain. Mess ka kharcha alag hai.",
+      "hi": "इस कोर्स की कोई फ़ीस नहीं है। लाइब्रेरी के लिए ₹2,000 और हॉस्टल के लिए ₹5,000 जमा होते हैं, जो वापस मिलते हैं। मेस का ख़र्च अलग है।",
+      "en": "There is no fee for this course. Refundable deposits are ₹2,000 for the library and ₹5,000 for the hostel. Mess costs are extra."
+    },
+    "fee_level": "free",
+    "future": {
+      "hl": "Data, bank, beema, sarkari statistics aur research ka kaam.",
+      "hi": "डेटा, बैंक, बीमा, सरकारी सांख्यिकी और रिसर्च का काम।",
+      "en": "Work in data, banking, insurance, government statistics and research."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "maths",
+    "portal": {
+      "label": "admission.isical.ac.in",
+      "url": "https://admission.isical.ac.in/"
+    },
+    "source_urls": [
+      "https://www.isical.ac.in/isical_web/static/academics/miscellaneous/fees.php",
+      "https://admission.isical.ac.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "cuet-bsc",
+    "bucket": "science",
+    "name": {
+      "hl": "Central university se B.Sc",
+      "hi": "केंद्रीय विश्वविद्यालय से B.Sc",
+      "en": "B.Sc at a central university"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CUET (UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Central University of Haryana",
+        "place": "Mahendragarh",
+        "state": "haryana"
+      },
+      {
+        "name": "Banaras Hindu University",
+        "place": "Varanasi",
+        "state": "up"
+      },
+      {
+        "name": "University of Delhi",
+        "place": "Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "Central University of Rajasthan",
+        "place": "Ajmer",
+        "state": "rajasthan"
+      },
+      {
+        "name": "Central University of Punjab",
+        "place": "Bathinda",
+        "state": "punjab"
+      },
+      {
+        "name": "Central University of Himachal Pradesh",
+        "place": "Dharamshala",
+        "state": "himachal"
+      },
+      {
+        "name": "Central University of South Bihar",
+        "place": "Gaya",
+        "state": "bihar"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi karein aur CUET (UG) dein. Ek hi exam se kai university mein form bhar sakte hain. 2027 ki tareekh portal par dekhein.",
+      "hi": "साइंस से 12वीं करें और CUET (UG) दें। एक ही परीक्षा से कई विश्वविद्यालयों में फ़ॉर्म भर सकते हैं। 2027 की तारीख़ पोर्टल पर देखें।",
+      "en": "Take science in Class 12 and sit CUET (UG). One exam lets you apply to many universities. Check the portal for 2027 dates."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai. Form bharne se pehle us university ke portal par dekhein.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है। फ़ॉर्म भरने से पहले उस विश्वविद्यालय के पोर्टल पर देखें।",
+      "en": "Fees differ by university. Check that university's portal before you apply."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "MSc, B.Ed, sarkari pariksha, lab aur research ka kaam.",
+      "hi": "MSc, B.Ed, सरकारी परीक्षा, लैब और रिसर्च का काम।",
+      "en": "An MSc, a B.Ed, government exams, and lab or research work."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "cuet.nta.nic.in",
+      "url": "https://cuet.nta.nic.in/"
+    },
+    "source_urls": [
+      "https://cuet.nta.nic.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "ignou-bsc",
+    "bucket": "science",
+    "name": {
+      "hl": "IGNOU se ghar baithe B.Sc",
+      "hi": "IGNOU से घर बैठे B.Sc",
+      "en": "B.Sc from home with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi pass hona zaroori hai. Entrance exam nahi hai, online form bharein. Course 3 se 6 saal mein poora kar sakte hain.",
+      "hi": "साइंस से 12वीं पास होना ज़रूरी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें। कोर्स 3 से 6 साल में पूरा कर सकते हैं।",
+      "en": "You need a Class 12 pass with science. There is no entrance exam; apply online. You can finish in 3 to 6 years."
+    },
+    "cost": {
+      "hl": "Fees ₹6,500 prati saal hai. Registration ka kharcha alag ho sakta hai.",
+      "hi": "फ़ीस ₹6,500 प्रति साल है। पंजीकरण का ख़र्च अलग हो सकता है।",
+      "en": "The fee is ₹6,500 a year. Registration charges may be extra."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Kaam ke saath degree, phir B.Ed, MSc ya sarkari pariksha.",
+      "hi": "काम के साथ डिग्री, फिर B.Ed, MSc या सरकारी परीक्षा।",
+      "en": "A degree alongside work, then a B.Ed, an MSc or government exams."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January"
+  },
+  {
+    "id": "iitm-bs-data",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "IIT Madras ka online BS Data Science",
+      "hi": "IIT मद्रास का ऑनलाइन BS डेटा साइंस",
+      "en": "IIT Madras online BS in Data Science"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "IITM Qualifier",
+      "date": null,
+      "apply_by": "2027-01-29"
+    },
+    "institutes": [
+      {
+        "name": "IIT Madras",
+        "place": "Online",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass chalega, par 10vi mein Maths aur English padhi ho. JEE zaroori nahi. 4 hafte ki padhai ke baad qualifier exam hota hai. Form 29 January 2027 tak khula hai.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास चलेगा, पर 10वीं में गणित और अंग्रेज़ी पढ़ी हो। JEE ज़रूरी नहीं। 4 हफ़्ते की पढ़ाई के बाद क्वालिफ़ायर परीक्षा होती है। फ़ॉर्म 29 जनवरी 2027 तक खुला है।",
+      "en": "Any Class 12 stream works, with maths and English in Class 10. JEE is not needed. After 4 weeks of study you sit a qualifier exam. The form is open until 29 January 2027."
+    },
+    "cost": {
+      "hl": "Foundation level ki kul fees ₹48,000 aur 3 saal ki BSc degree ₹2,86,000 se ₹3,10,000 hai. Parivar ki aay ₹5 lakh se kam ho to 75% tak fees maaf ho sakti hai.",
+      "hi": "फ़ाउंडेशन लेवल की कुल फ़ीस ₹48,000 और 3 साल की BSc डिग्री ₹2,86,000 से ₹3,10,000 है। परिवार की आय ₹5 लाख से कम हो तो 75% तक फ़ीस माफ़ हो सकती है।",
+      "en": "The foundation level costs ₹48,000 in all, and the BSc degree ₹2,86,000 to ₹3,10,000. Families earning under ₹5 lakh can get up to 75% off."
+    },
+    "fee_level": "medium",
+    "future": {
+      "hl": "Data analyst, programming aur software ka kaam. Ghar se padhai, exam centre par.",
+      "hi": "डेटा एनालिस्ट, प्रोग्रामिंग और सॉफ़्टवेयर का काम। पढ़ाई घर से, परीक्षा सेंटर पर।",
+      "en": "Data analyst, programming and software work. Study from home and sit exams at a centre."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "maths",
+    "portal": {
+      "label": "study.iitm.ac.in/ds",
+      "url": "https://study.iitm.ac.in/ds/"
+    },
+    "source_urls": [
+      "https://study.iitm.ac.in/ds/admissions.html",
+      "https://study.iitm.ac.in/ds/academics.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January"
+  },
+  {
+    "id": "polytechnic-diploma",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "Sarkari polytechnic se diploma",
+      "hi": "सरकारी पॉलिटेक्निक से डिप्लोमा",
+      "en": "Diploma at a government polytechnic"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": 35,
+    "min_percent_sc_st": 35,
+    "female_only": false,
+    "exam": {
+      "code": "JEECUP / state counselling",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Government polytechnics (HSTES)",
+        "place": "Haryana",
+        "state": "haryana"
+      },
+      {
+        "name": "Government polytechnics (JEECUP)",
+        "place": "Uttar Pradesh",
+        "state": "up"
+      }
+    ],
+    "todo": {
+      "hl": "10vi ke baad 3 saal ka engineering diploma. UP mein 10vi mein kam se kam 35% aur JEECUP exam chahiye. Haryana mein HSTES counselling se admission hota hai.",
+      "hi": "10वीं के बाद 3 साल का इंजीनियरिंग डिप्लोमा। यूपी में 10वीं में कम से कम 35% और JEECUP परीक्षा चाहिए। हरियाणा में HSTES काउंसलिंग से दाख़िला होता है।",
+      "en": "A 3-year engineering diploma after Class 10. UP asks for at least 35% in Class 10 and the JEECUP exam. Haryana admits through HSTES counselling."
+    },
+    "cost": {
+      "hl": "Haryana ke sarkari aur aided polytechnic mein ladkiyon se tuition fees nahi li jaati. Baaki fees apne rajya ke portal par dekhein.",
+      "hi": "हरियाणा के सरकारी और सहायता-प्राप्त पॉलिटेक्निक में लड़कियों से ट्यूशन फ़ीस नहीं ली जाती। बाक़ी फ़ीस अपने राज्य के पोर्टल पर देखें।",
+      "en": "Government and aided polytechnics in Haryana charge girls no tuition fee. Check your state portal for other fees."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Junior engineer, technician, ya seedhe B.Tech ke doosre saal mein admission.",
+      "hi": "जूनियर इंजीनियर, टेक्नीशियन, या सीधे B.Tech के दूसरे साल में दाख़िला।",
+      "en": "Junior engineer or technician jobs, or direct entry to the second year of a B.Tech."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert10",
+    "portal": {
+      "label": "jeecup.admissions.nic.in",
+      "url": "https://jeecup.admissions.nic.in/"
+    },
+    "source_urls": [
+      "https://jeecup.admissions.nic.in/document/final-information-brochure-2027/",
+      "https://hstes.org.in/Documents/2026/Prospectus/Diploma-Prospectus-2026.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "nid-design",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "NID mein design ki padhai",
+      "hi": "NID में डिज़ाइन की पढ़ाई",
+      "en": "Design at a National Institute of Design"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "NID DAT",
+      "date": null,
+      "apply_by": "2026-11-30"
+    },
+    "institutes": [
+      {
+        "name": "NID Haryana",
+        "place": "Kurukshetra",
+        "state": "haryana"
+      },
+      {
+        "name": "NID Madhya Pradesh",
+        "place": "Bhopal",
+        "state": "mp"
+      },
+      {
+        "name": "NID Ahmedabad",
+        "place": "Ahmedabad",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi karke NID DAT exam dein. 2027 ka form 30 November 2026 ko band ho chuka hai, ab agle saal ki taiyari karein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं करके NID DAT परीक्षा दें। 2027 का फ़ॉर्म 30 नवंबर 2026 को बंद हो चुका है, अब अगले साल की तैयारी करें।",
+      "en": "Any Class 12 stream can sit the NID DAT. The 2027 form closed on 30 November 2026, so prepare for next year."
+    },
+    "cost": {
+      "hl": "Yeh mehenga hai. NID Assam mein 2027-28 ki tuition ₹2,80,960 saalana aur hostel ₹65,260 hai. Doosre NID ki fees unke portal par dekhein.",
+      "hi": "यह महँगा है। NID असम में 2027-28 की ट्यूशन ₹2,80,960 सालाना और हॉस्टल ₹65,260 है। दूसरे NID की फ़ीस उनके पोर्टल पर देखें।",
+      "en": "This is costly. NID Assam charges ₹2,80,960 a year in tuition and ₹65,260 for the hostel in 2027-28. Check the portal for other campuses."
+    },
+    "fee_level": "high",
+    "future": {
+      "hl": "Product, kapda, animation, app aur packaging design ka kaam.",
+      "hi": "प्रोडक्ट, कपड़ा, एनिमेशन, ऐप और पैकेजिंग डिज़ाइन का काम।",
+      "en": "Product, textile, animation, app and packaging design work."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Assam",
+      "असम"
+    ],
+    "coaching": "design",
+    "portal": {
+      "label": "admissions.nid.edu",
+      "url": "https://admissions.nid.edu/NIDA2027/"
+    },
+    "source_urls": [
+      "https://admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf",
+      "https://admissions.nid.edu/NIDA2027/download/Fee_Structure_2027-28_Assam.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027-28"
+  },
+  {
+    "id": "nift-bdes",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "NIFT se fashion aur textile design",
+      "hi": "NIFT से फ़ैशन और टेक्सटाइल डिज़ाइन",
+      "en": "Fashion and textile design at NIFT"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "NIFTEE",
+      "date": null,
+      "apply_by": "2026-11-21"
+    },
+    "institutes": [
+      {
+        "name": "NIFT Panchkula",
+        "place": "Panchkula",
+        "state": "haryana"
+      },
+      {
+        "name": "NIFT Jodhpur",
+        "place": "Jodhpur",
+        "state": "rajasthan"
+      },
+      {
+        "name": "NIFT Patna",
+        "place": "Patna",
+        "state": "bihar"
+      },
+      {
+        "name": "NIFT Bhopal",
+        "place": "Bhopal",
+        "state": "mp"
+      },
+      {
+        "name": "NIFT Delhi",
+        "place": "New Delhi",
+        "state": "delhi"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi karke NIFTEE exam dein. 2027 ka form band ho chuka hai aur exam 10 January 2027 ko hai. Nahi bhara to agle saal ki taiyari karein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं करके NIFTEE परीक्षा दें। 2027 का फ़ॉर्म बंद हो चुका है और परीक्षा 10 जनवरी 2027 को है। नहीं भरा तो अगले साल की तैयारी करें।",
+      "en": "Any Class 12 stream can sit the NIFTEE. The 2027 form has closed and the exam is on 10 January 2027. If you missed it, prepare for next year."
+    },
+    "cost": {
+      "hl": "Yeh mehenga hai. Fees har saal badalti hai, isliye NIFT ka fee circular dekhein. Kam aay wale parivar SARTHAK sahayata ke liye aavedan kar sakte hain.",
+      "hi": "यह महँगा है। फ़ीस हर साल बदलती है, इसलिए NIFT का फ़ीस सर्कुलर देखें। कम आय वाले परिवार SARTHAK सहायता के लिए आवेदन कर सकते हैं।",
+      "en": "This is costly, and fees change each year, so check the NIFT fee circular. Lower-income families can apply for SARTHAK aid."
+    },
+    "fee_level": "high",
+    "future": {
+      "hl": "Kapda udyog, fashion brand, handloom aur apna kaam.",
+      "hi": "कपड़ा उद्योग, फ़ैशन ब्रांड, हैंडलूम और अपना काम।",
+      "en": "The textile industry, fashion brands, handloom, or your own business."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "design",
+    "portal": {
+      "label": "exams.nta.nic.in/niftee",
+      "url": "https://exams.nta.nic.in/niftee/"
+    },
+    "source_urls": [
+      "https://www.nift.ac.in/sites/default/files/2026-10/Information%20Bulletin%20-NIFTEE%202027%20-16.10.2026.pdf",
+      "https://www.nift.ac.in/financial-aid"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027-28"
+  },
+  {
+    "id": "aiims-nursing",
+    "bucket": "health",
+    "name": {
+      "hl": "AIIMS se B.Sc (Hons) Nursing",
+      "hi": "AIIMS से B.Sc (Hons) नर्सिंग",
+      "en": "B.Sc (Hons) Nursing at AIIMS"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcb"
+    ],
+    "min_percent": 55,
+    "min_percent_sc_st": 50,
+    "female_only": true,
+    "exam": {
+      "code": "AIIMS B.Sc Nursing",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "AIIMS New Delhi",
+        "place": "New Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "Other participating AIIMS",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Yeh 4 saal ka course sirf ladkiyon ke liye hai. 12vi mein Physics, Chemistry, Biology aur English mein 55% (SC/ST ke liye 50%) chahiye, phir AIIMS ka entrance exam.",
+      "hi": "यह 4 साल का कोर्स सिर्फ़ लड़कियों के लिए है। 12वीं में फ़िज़िक्स, केमिस्ट्री, बायोलॉजी और अंग्रेज़ी में 55% (SC/ST के लिए 50%) चाहिए, फिर AIIMS की प्रवेश परीक्षा।",
+      "en": "This 4-year course is for women only. You need 55% in physics, chemistry, biology and English (50% for SC/ST), then the AIIMS entrance exam."
+    },
+    "cost": {
+      "hl": "2025 ke prospectus mein AIIMS Delhi ki tuition fees sirf ₹600 likhi hai. Hostel rent ₹480 hai. Khane ka kharcha alag hai.",
+      "hi": "2025 के प्रॉस्पेक्टस में AIIMS दिल्ली की ट्यूशन फ़ीस सिर्फ़ ₹600 लिखी है। हॉस्टल किराया ₹480 है। खाने का ख़र्च अलग है।",
+      "en": "The 2025 prospectus lists tuition at AIIMS Delhi as just ₹600, and hostel rent as ₹480. Food is extra."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Sarkari aur private aspatal mein nursing officer, ya aage MSc Nursing.",
+      "hi": "सरकारी और निजी अस्पताल में नर्सिंग ऑफ़िसर, या आगे MSc नर्सिंग।",
+      "en": "Nursing officer in government or private hospitals, or an MSc in Nursing."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Delhi",
+      "दिल्ली"
+    ],
+    "coaching": "ncert",
+    "portal": {
+      "label": "aiimsexams.ac.in",
+      "url": "https://aiimsexams.ac.in/"
+    },
+    "source_urls": [
+      "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2025-26"
+  },
+  {
+    "id": "aiims-paramedical",
+    "bucket": "health",
+    "name": {
+      "hl": "AIIMS se paramedical degree",
+      "hi": "AIIMS से पैरामेडिकल डिग्री",
+      "en": "Paramedical degree at AIIMS"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcb"
+    ],
+    "min_percent": 50,
+    "min_percent_sc_st": 45,
+    "female_only": false,
+    "exam": {
+      "code": "AIIMS B.Sc Paramedical",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "AIIMS New Delhi",
+        "place": "New Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "AIIMS Rishikesh",
+        "place": "Rishikesh",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Radiology, operation theatre, dental hygiene jaise course. 12vi mein Physics, Chemistry, Biology aur English mein 50% (SC/ST ke liye 45%) chahiye, phir AIIMS ka entrance exam.",
+      "hi": "रेडियोलॉजी, ऑपरेशन थिएटर, डेंटल हाइजीन जैसे कोर्स। 12वीं में फ़िज़िक्स, केमिस्ट्री, बायोलॉजी और अंग्रेज़ी में 50% (SC/ST के लिए 45%) चाहिए, फिर AIIMS की प्रवेश परीक्षा।",
+      "en": "Courses such as radiology, operation theatre and dental hygiene. You need 50% in physics, chemistry, biology and English (45% for SC/ST), then the AIIMS entrance exam."
+    },
+    "cost": {
+      "hl": "2025 ke prospectus mein AIIMS Delhi ki tuition fees ₹300 likhi hai. Rehne aur khane ka kharcha alag hai.",
+      "hi": "2025 के प्रॉस्पेक्टस में AIIMS दिल्ली की ट्यूशन फ़ीस ₹300 लिखी है। रहने और खाने का ख़र्च अलग है।",
+      "en": "The 2025 prospectus lists tuition at AIIMS Delhi as ₹300. Living costs and food are extra."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Aspatal mein X-ray, operation theatre aur lab technologist ka kaam.",
+      "hi": "अस्पताल में एक्स-रे, ऑपरेशन थिएटर और लैब टेक्नोलॉजिस्ट का काम।",
+      "en": "Hospital work as an X-ray, operation theatre or lab technologist."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Delhi",
+      "दिल्ली"
+    ],
+    "coaching": "ncert",
+    "portal": {
+      "label": "aiimsexams.ac.in",
+      "url": "https://aiimsexams.ac.in/"
+    },
+    "source_urls": [
+      "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2025-26"
+  },
+  {
+    "id": "icar-bsc-agri",
+    "bucket": "agriculture",
+    "name": {
+      "hl": "B.Sc (Hons) Agriculture",
+      "hi": "B.Sc (Hons) कृषि",
+      "en": "B.Sc (Hons) Agriculture"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcb",
+      "pcm"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CUET (ICAR-UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Punjab Agricultural University",
+        "place": "Ludhiana",
+        "state": "punjab"
+      },
+      {
+        "name": "ICAR-IARI",
+        "place": "New Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "Dr. RPCAU Pusa",
+        "place": "Samastipur",
+        "state": "bihar"
+      },
+      {
+        "name": "RLBCAU",
+        "place": "Jhansi",
+        "state": "up"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi karke CUET mein ICAR-UG ke vishay dein. Krishi university ki 20% seat, aur IARI, Pusa aur Jhansi ki 100% seat isi se bharti hain.",
+      "hi": "साइंस से 12वीं करके CUET में ICAR-UG के विषय दें। कृषि विश्वविद्यालयों की 20% सीट, और IARI, पूसा और झाँसी की 100% सीट इसी से भरती हैं।",
+      "en": "Take science in Class 12, then the ICAR-UG subjects in CUET. This fills 20% of seats at agricultural universities, and 100% at IARI, Pusa and Jhansi."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai. ICAR quota se doosre rajya mein padhne par ₹3,000 mahina National Talent Scholarship milti hai.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है। ICAR कोटे से दूसरे राज्य में पढ़ने पर ₹3,000 महीना नेशनल टैलेंट स्कॉलरशिप मिलती है।",
+      "en": "Fees differ by university. Studying in another state on an ICAR quota seat brings a ₹3,000 a month National Talent Scholarship."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Krishi adhikari ki pariksha, beej aur khaad company, bank ka krishi vibhag, ya apni aadhunik kheti.",
+      "hi": "कृषि अधिकारी की परीक्षा, बीज और खाद कंपनी, बैंक का कृषि विभाग, या अपनी आधुनिक खेती।",
+      "en": "Agriculture officer exams, seed and fertiliser firms, farm banking, or modern farming of your own."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "icarcounseling.com",
+      "url": "https://icarcounseling.com/"
+    },
+    "source_urls": [
+      "https://icarcounseling.com/Images/Notifications/26.PDF?a=20260727124849",
+      "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "ndri-dairy",
+    "bucket": "agriculture",
+    "name": {
+      "hl": "NDRI Karnal se B.Tech Dairy Technology",
+      "hi": "NDRI करनाल से B.Tech डेयरी टेक्नोलॉजी",
+      "en": "B.Tech Dairy Technology at NDRI Karnal"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CUET (ICAR-UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "ICAR-National Dairy Research Institute",
+        "place": "Karnal",
+        "state": "haryana"
+      }
+    ],
+    "todo": {
+      "hl": "Science se 12vi karke CUET mein ICAR-UG ke vishay dein. NDRI ki 100% seat ICAR counselling se bharti hain.",
+      "hi": "साइंस से 12वीं करके CUET में ICAR-UG के विषय दें। NDRI की 100% सीट ICAR काउंसलिंग से भरती हैं।",
+      "en": "Take science in Class 12, then the ICAR-UG subjects in CUET. NDRI fills 100% of its seats through ICAR counselling."
+    },
+    "cost": {
+      "hl": "Is saal ki fees NDRI ke portal par dekhein. Doosre rajya ke chhatron ko ICAR quota par ₹3,000 mahina National Talent Scholarship milti hai.",
+      "hi": "इस साल की फ़ीस NDRI के पोर्टल पर देखें। दूसरे राज्य के छात्रों को ICAR कोटे पर ₹3,000 महीना नेशनल टैलेंट स्कॉलरशिप मिलती है।",
+      "en": "Check the NDRI portal for this year's fee. Students from another state on an ICAR quota seat get a ₹3,000 a month National Talent Scholarship."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Doodh plant, food company, quality control aur apna dairy udyog.",
+      "hi": "दूध प्लांट, फ़ूड कंपनी, क्वालिटी कंट्रोल और अपना डेयरी उद्योग।",
+      "en": "Milk plants, food companies, quality control, or a dairy business of your own."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "icarcounseling.com",
+      "url": "https://icarcounseling.com/"
+    },
+    "source_urls": [
+      "https://icarcounseling.com/Images/Notifications/26.PDF?a=20260727124849",
+      "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "icar-food-engg",
+    "bucket": "agriculture",
+    "name": {
+      "hl": "B.Tech Food Technology ya Agricultural Engineering",
+      "hi": "B.Tech फ़ूड टेक्नोलॉजी या कृषि इंजीनियरिंग",
+      "en": "B.Tech in Food Technology or Agricultural Engineering"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CUET (ICAR-UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Punjab Agricultural University",
+        "place": "Ludhiana",
+        "state": "punjab"
+      },
+      {
+        "name": "Other agricultural universities",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Maths ke saath science se 12vi karein aur CUET mein ICAR-UG ke vishay dein. Yeh engineering JEE ke bina ho sakti hai.",
+      "hi": "गणित के साथ साइंस से 12वीं करें और CUET में ICAR-UG के विषय दें। यह इंजीनियरिंग JEE के बिना हो सकती है।",
+      "en": "Take science with maths in Class 12, then the ICAR-UG subjects in CUET. This is engineering without JEE."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai. Counselling se pehle us university ke portal par dekhein.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है। काउंसलिंग से पहले उस विश्वविद्यालय के पोर्टल पर देखें।",
+      "en": "Fees differ by university. Check that university's portal before counselling."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Food factory, cold storage, tractor aur sinchai company ka kaam.",
+      "hi": "फ़ूड फ़ैक्टरी, कोल्ड स्टोरेज, ट्रैक्टर और सिंचाई कंपनी का काम।",
+      "en": "Work in food factories, cold storage, and tractor or irrigation firms."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "icarcounseling.com",
+      "url": "https://icarcounseling.com/"
+    },
+    "source_urls": [
+      "https://icarcounseling.com/Images/Notifications/26.PDF?a=20260727124849",
+      "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "clat-nlu",
+    "bucket": "law_defence",
+    "name": {
+      "hl": "National Law University se 5 saal ki law degree",
+      "hi": "राष्ट्रीय विधि विश्वविद्यालय से 5 साल की लॉ डिग्री",
+      "en": "Five-year law degree at a National Law University"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": 45,
+    "min_percent_sc_st": 40,
+    "female_only": false,
+    "exam": {
+      "code": "CLAT",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Dr. B.R. Ambedkar NLU",
+        "place": "Sonipat",
+        "state": "haryana"
+      },
+      {
+        "name": "RGNUL",
+        "place": "Patiala",
+        "state": "punjab"
+      },
+      {
+        "name": "HPNLU",
+        "place": "Shimla",
+        "state": "himachal"
+      },
+      {
+        "name": "RMLNLU",
+        "place": "Lucknow",
+        "state": "up"
+      },
+      {
+        "name": "NLU Jodhpur",
+        "place": "Jodhpur",
+        "state": "rajasthan"
+      },
+      {
+        "name": "CNLU",
+        "place": "Patna",
+        "state": "bihar"
+      },
+      {
+        "name": "NLIU",
+        "place": "Bhopal",
+        "state": "mp"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi mein 45% (SC/ST ke liye 40%) layein aur CLAT dein. Umar ki upari seema nahi hai. Agle form ki tareekh portal par dekhein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं में 45% (SC/ST के लिए 40%) लाएँ और CLAT दें। उम्र की ऊपरी सीमा नहीं है। अगले फ़ॉर्म की तारीख़ पोर्टल पर देखें।",
+      "en": "Score 45% in any Class 12 stream (40% for SC/ST) and sit CLAT. There is no upper age limit. Check the portal for the next form."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai aur kai jagah zyada hai. Form se pehle fees aur chhoot us university ke portal par dekhein.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है और कई जगह ज़्यादा है। फ़ॉर्म से पहले फ़ीस और छूट उस विश्वविद्यालय के पोर्टल पर देखें।",
+      "en": "Fees differ by university and can be high. Check the fee and concessions on that university's portal first."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Vakalat, judge ki pariksha, company aur sarkari vibhag mein legal kaam.",
+      "hi": "वकालत, जज की परीक्षा, कंपनी और सरकारी विभाग में क़ानूनी काम।",
+      "en": "Practice as a lawyer, judicial exams, and legal work in companies or government."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "aptitude",
+    "portal": {
+      "label": "consortiumofnlus.ac.in",
+      "url": "https://consortiumofnlus.ac.in/"
+    },
+    "source_urls": [
+      "https://consortiumofnlus.ac.in/clat-2027/ug-eligibility.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027-28"
+  },
+  {
+    "id": "nda",
+    "bucket": "law_defence",
+    "name": {
+      "hl": "NDA se sena mein afsar",
+      "hi": "NDA से सेना में अफ़सर",
+      "en": "Officer training through NDA"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "NDA & NA",
+      "date": null,
+      "apply_by": "2026-12-22"
+    },
+    "institutes": [
+      {
+        "name": "National Defence Academy",
+        "place": "Khadakwasla, Pune",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Avivahit ladke aur ladkiyan UPSC ka NDA exam de sakte hain. Army ke liye kisi bhi stream ki 12vi, Air Force aur Navy ke liye Physics, Chemistry aur Maths chahiye. NDA-I 2027 ka form band ho gaya hai, agla mauka UPSC portal par dekhein.",
+      "hi": "अविवाहित लड़के और लड़कियाँ UPSC की NDA परीक्षा दे सकते हैं। थल सेना के लिए किसी भी स्ट्रीम की 12वीं, वायु सेना और नौसेना के लिए फ़िज़िक्स, केमिस्ट्री और गणित चाहिए। NDA-I 2027 का फ़ॉर्म बंद हो गया है, अगला मौका UPSC पोर्टल पर देखें।",
+      "en": "Unmarried boys and girls can sit the UPSC NDA exam. The Army takes any Class 12 stream; the Air Force and Navy need physics, chemistry and maths. The NDA-I 2027 form has closed, so watch the UPSC portal for the next one."
+    },
+    "cost": {
+      "hl": "Training, rehna, khana, kitabein aur vardi ka kharcha sarkar uthati hai. Exam fees ₹100 hai, jo ladkiyon aur SC/ST ke liye maaf hai.",
+      "hi": "ट्रेनिंग, रहना, खाना, किताबें और वर्दी का ख़र्च सरकार उठाती है। परीक्षा फ़ीस ₹100 है, जो लड़कियों और SC/ST के लिए माफ़ है।",
+      "en": "The government pays for training, stay, food, books and uniform. The exam fee is ₹100, waived for girls and SC/ST."
+    },
+    "fee_level": "free",
+    "future": {
+      "hl": "Army, Navy ya Air Force mein commissioned officer.",
+      "hi": "थल सेना, नौसेना या वायु सेना में कमीशंड ऑफ़िसर।",
+      "en": "A commissioned officer in the Army, Navy or Air Force."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "aptitude",
+    "portal": {
+      "label": "upsc.gov.in",
+      "url": "https://upsc.gov.in/"
+    },
+    "source_urls": [
+      "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027"
+  },
+  {
+    "id": "iti-trade",
+    "bucket": "skill",
+    "name": {
+      "hl": "Sarkari ITI se trade certificate",
+      "hi": "सरकारी ITI से ट्रेड सर्टिफ़िकेट",
+      "en": "Trade certificate at a government ITI"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "Merit based",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "NSTI Ludhiana",
+        "place": "Ludhiana",
+        "state": "punjab"
+      },
+      {
+        "name": "NSTI (Women) Noida",
+        "place": "Noida",
+        "state": "up"
+      },
+      {
+        "name": "Government ITIs",
+        "place": "Every district",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "10vi pass karke 6 mahine se 2 saal ka course karein, jaise turner, drone technician ya AI programming assistant. Kam se kam umar 14 saal hai. Session 1 August se shuru hota hai.",
+      "hi": "10वीं पास करके 6 महीने से 2 साल का कोर्स करें, जैसे टर्नर, ड्रोन टेक्नीशियन या AI प्रोग्रामिंग असिस्टेंट। कम से कम उम्र 14 साल है। सत्र 1 अगस्त से शुरू होता है।",
+      "en": "After Class 10, take a course of 6 months to 2 years, such as turner, drone technician or AI programming assistant. The minimum age is 14. Sessions start on 1 August."
+    },
+    "cost": {
+      "hl": "NSTI Ludhiana mein ladkiyon ki tuition fees nahi hai. General ladkon ki ₹1,800 aur SC/ST ki ₹600 hai. Apne ITI ki fees wahan pata karein.",
+      "hi": "NSTI लुधियाना में लड़कियों की ट्यूशन फ़ीस नहीं है। सामान्य लड़कों की ₹1,800 और SC/ST की ₹600 है। अपने ITI की फ़ीस वहाँ पता करें।",
+      "en": "NSTI Ludhiana charges girls no tuition; general category boys pay ₹1,800 and SC/ST boys ₹600. Ask your own ITI for its fee."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Factory, railway aur bijli vibhag ki technician bharti, apprenticeship, ya apni dukaan.",
+      "hi": "फ़ैक्टरी, रेलवे और बिजली विभाग की टेक्नीशियन भर्ती, अप्रेंटिसशिप, या अपनी दुकान।",
+      "en": "Technician jobs in factories, railways and power, an apprenticeship, or your own workshop."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Ludhiana",
+      "लुधियाना"
+    ],
+    "coaching": "none_needed",
+    "portal": {
+      "label": "dgt.gov.in",
+      "url": "https://dgt.gov.in/"
+    },
+    "source_urls": [
+      "https://nstiludhiana.dgt.gov.in/en/node/683",
+      "https://dgt.gov.in/en"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "cipet-dpt",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "CIPET se plastics technology diploma",
+      "hi": "CIPET से प्लास्टिक टेक्नोलॉजी डिप्लोमा",
+      "en": "Plastics technology diploma at CIPET"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CIPET JEE",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "CIPET Murthal",
+        "place": "Sonipat",
+        "state": "haryana"
+      },
+      {
+        "name": "CIPET Lucknow",
+        "place": "Lucknow",
+        "state": "up"
+      },
+      {
+        "name": "CIPET Jaipur",
+        "place": "Jaipur",
+        "state": "rajasthan"
+      }
+    ],
+    "todo": {
+      "hl": "10vi ke baad 3 saal ka diploma. Admission CIPET JEE se hota hai. Suchna March-April mein aati hai aur padhai August se shuru hoti hai.",
+      "hi": "10वीं के बाद 3 साल का डिप्लोमा। दाख़िला CIPET JEE से होता है। सूचना मार्च-अप्रैल में आती है और पढ़ाई अगस्त से शुरू होती है।",
+      "en": "A 3-year diploma after Class 10, with admission through CIPET JEE. The notice comes in March or April and classes start in August."
+    },
+    "cost": {
+      "hl": "CIPET ke portal par fees ₹16,700 prati semester likhi hai. Naye saal ki fees form ke samay dobara dekhein.",
+      "hi": "CIPET के पोर्टल पर फ़ीस ₹16,700 प्रति सेमेस्टर लिखी है। नए साल की फ़ीस फ़ॉर्म के समय दोबारा देखें।",
+      "en": "The CIPET portal lists the fee as ₹16,700 a semester. Check again for the new year when you apply."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Plastic, packaging aur auto parts factory mein production aur quality ka kaam.",
+      "hi": "प्लास्टिक, पैकेजिंग और ऑटो पार्ट्स फ़ैक्टरी में प्रोडक्शन और क्वालिटी का काम।",
+      "en": "Production and quality work in plastics, packaging and auto parts factories."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert10",
+    "portal": {
+      "label": "cipet.gov.in",
+      "url": "https://www.cipet.gov.in/"
+    },
+    "source_urls": [
+      "https://www.cipet.gov.in/academics/admissions_faq_diploma_programs.php",
+      "https://www.cipet.gov.in/academics/diplomaprograms_dpt.php"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2025-26"
+  },
+  {
+    "id": "nchm-hotel",
+    "bucket": "skill",
+    "name": {
+      "hl": "Sarkari IHM se hotel management",
+      "hi": "सरकारी IHM से होटल मैनेजमेंट",
+      "en": "Hotel management at a government IHM"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "NCHM JEE",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Institutes of Hotel Management",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "English ke saath 12vi pass hona chahiye, umar ki seema nahi hai. NCHM JEE dein, phir counselling se college milta hai. Course 3 saal ka hai.",
+      "hi": "अंग्रेज़ी के साथ 12वीं पास होना चाहिए, उम्र की सीमा नहीं है। NCHM JEE दें, फिर काउंसलिंग से कॉलेज मिलता है। कोर्स 3 साल का है।",
+      "en": "You need a Class 12 pass with English, and there is no age bar. Sit NCHM JEE, then get a college through counselling. The course is 3 years."
+    },
+    "cost": {
+      "hl": "Poore 3 saal ki tuition aam taur par ₹3 lakh se ₹5 lakh hai, college ke hisaab se.",
+      "hi": "पूरे 3 साल की ट्यूशन आम तौर पर ₹3 लाख से ₹5 लाख है, कॉलेज के हिसाब से।",
+      "en": "Tuition for the full 3 years is usually ₹3 lakh to ₹5 lakh, depending on the college."
+    },
+    "fee_level": "medium",
+    "future": {
+      "hl": "Hotel, railway catering, airline, aspatal ki rasoi, ya apna khane ka kaam.",
+      "hi": "होटल, रेलवे कैटरिंग, एयरलाइन, अस्पताल की रसोई, या अपना खाने का काम।",
+      "en": "Hotels, railway catering, airlines, hospital kitchens, or your own food business."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "aptitude",
+    "portal": {
+      "label": "nchm.gov.in",
+      "url": "https://nchm.gov.in/"
+    },
+    "source_urls": [
+      "https://nchm.gov.in/admission/bsc-hospitality-and-hotel-administration-generic",
+      "https://nchm.gov.in/sites/default/files/2025-12/NCHM-JEE%202026%20Brochure.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "rie-bed",
+    "bucket": "skill",
+    "name": {
+      "hl": "NCERT ke RIE se degree aur B.Ed ek saath",
+      "hi": "NCERT के RIE से डिग्री और B.Ed एक साथ",
+      "en": "Degree and B.Ed together at an NCERT RIE"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm",
+      "pcb",
+      "arts"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "NCERT CEE",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "RIE Ajmer",
+        "place": "Ajmer",
+        "state": "rajasthan"
+      },
+      {
+        "name": "RIE Bhopal",
+        "place": "Bhopal",
+        "state": "mp"
+      },
+      {
+        "name": "RIE Bhubaneswar",
+        "place": "Bhubaneswar",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi ke baad B.Sc B.Ed ya B.A B.Ed ke liye NCERT ka CEE exam dein. Rank mein 60% exam aur 40% board ke marks jude hote hain.",
+      "hi": "12वीं के बाद B.Sc B.Ed या B.A B.Ed के लिए NCERT की CEE परीक्षा दें। रैंक में 60% परीक्षा और 40% बोर्ड के अंक जुड़ते हैं।",
+      "en": "After Class 12, sit the NCERT CEE for a B.Sc B.Ed or B.A B.Ed. Rank is 60% exam and 40% board marks."
+    },
+    "cost": {
+      "hl": "CEE 2026 ki exam fees ₹1,400 thi, SC/ST ke liye ₹800. Course ki fees RIE ke portal par dekhein.",
+      "hi": "CEE 2026 की परीक्षा फ़ीस ₹1,400 थी, SC/ST के लिए ₹800। कोर्स की फ़ीस RIE के पोर्टल पर देखें।",
+      "en": "The CEE 2026 exam fee was ₹1,400, or ₹800 for SC/ST. Check the RIE portal for the course fee."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "School teacher ki bharti pariksha, aur aage M.Ed ya MSc.",
+      "hi": "स्कूल शिक्षक की भर्ती परीक्षा, और आगे M.Ed या MSc।",
+      "en": "School teacher recruitment exams, then an M.Ed or MSc."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "cee.ncert.gov.in",
+      "url": "https://cee.ncert.gov.in/"
+    },
+    "source_urls": [
+      "https://cee.ncert.gov.in/",
+      "https://cee.ncert.gov.in/upload/info/FAQs.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "cuet-ba-bcom",
+    "bucket": "skill",
+    "name": {
+      "hl": "Central university se BA ya B.Com",
+      "hi": "केंद्रीय विश्वविद्यालय से BA या B.Com",
+      "en": "BA or B.Com at a central university"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "arts",
+      "commerce"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "CUET (UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "University of Delhi",
+        "place": "Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "Banaras Hindu University",
+        "place": "Varanasi",
+        "state": "up"
+      },
+      {
+        "name": "Central University of Haryana",
+        "place": "Mahendragarh",
+        "state": "haryana"
+      },
+      {
+        "name": "Central University of Rajasthan",
+        "place": "Ajmer",
+        "state": "rajasthan"
+      },
+      {
+        "name": "Central University of South Bihar",
+        "place": "Gaya",
+        "state": "bihar"
+      }
+    ],
+    "todo": {
+      "hl": "12vi ke vishayon ke hisaab se CUET (UG) dein. Ek hi exam se kai university mein form bhar sakte hain. 2027 ki tareekh portal par dekhein.",
+      "hi": "12वीं के विषयों के हिसाब से CUET (UG) दें। एक ही परीक्षा से कई विश्वविद्यालयों में फ़ॉर्म भर सकते हैं। 2027 की तारीख़ पोर्टल पर देखें।",
+      "en": "Sit CUET (UG) in your Class 12 subjects. One exam lets you apply to many universities. Check the portal for 2027 dates."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai. Form bharne se pehle us university ke portal par dekhein.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है। फ़ॉर्म भरने से पहले उस विश्वविद्यालय के पोर्टल पर देखें।",
+      "en": "Fees differ by university. Check that university's portal before you apply."
+    },
+    "fee_level": null,
+    "future": {
+      "hl": "Bank aur sarkari pariksha, accounts, media, padhana, ya aage MA, M.Com aur law.",
+      "hi": "बैंक और सरकारी परीक्षा, अकाउंट्स, मीडिया, पढ़ाना, या आगे MA, M.Com और लॉ।",
+      "en": "Bank and government exams, accounts, media, teaching, or an MA, M.Com or law degree."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "coaching": "ncert",
+    "portal": {
+      "label": "cuet.nta.nic.in",
+      "url": "https://cuet.nta.nic.in/"
+    },
+    "source_urls": [
+      "https://cuet.nta.nic.in/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27"
+  },
+  {
+    "id": "ignou-ba",
+    "bucket": "skill",
+    "name": {
+      "hl": "IGNOU se ghar baithe BA",
+      "hi": "IGNOU से घर बैठे BA",
+      "en": "BA from home with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein. Course 3 se 6 saal mein poora kar sakte hain.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें। कोर्स 3 से 6 साल में पूरा कर सकते हैं।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online. You can finish in 3 to 6 years."
+    },
+    "cost": {
+      "hl": "Fees ₹5,000 prati saal hai. Registration ka kharcha alag ho sakta hai.",
+      "hi": "फ़ीस ₹5,000 प्रति साल है। पंजीकरण का ख़र्च अलग हो सकता है।",
+      "en": "The fee is ₹5,000 a year. Registration charges may be extra."
+    },
+    "fee_level": "low",
+    "future": {
+      "hl": "Kaam ya ghar ki zimmedari ke saath degree, phir sarkari pariksha, B.Ed ya MA.",
+      "hi": "काम या घर की ज़िम्मेदारी के साथ डिग्री, फिर सरकारी परीक्षा, B.Ed या MA।",
+      "en": "A degree alongside work or family duties, then government exams, a B.Ed or an MA."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January"
+  }
+]

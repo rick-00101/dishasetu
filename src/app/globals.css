@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2efe9;
+  --border-subtle: rgba(28, 25, 23, 0.1);
+  --border-strong: rgba(28, 25, 23, 0.22);
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --brand-primary: #166534;
+  --brand-primary-hover: #14532d;
+  --brand-soft: #dcfce7;
+  --accent-warm: #b45309;
+  --accent-warm-soft: #fef3c7;
+  --danger: #b91c1c;
+  --bucket-science: #0f766e;
+  --bucket-design_tech: #1d4ed8;
+  --bucket-health: #047857;
+  --bucket-agriculture: #4d7c0f;
+  --bucket-law_defence: #9a3412;
+  --bucket-skill: #6d28d9;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-warm: var(--accent-warm);
+  --color-warm-soft: var(--accent-warm-soft);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-newsreader), var(--font-tiro), Georgia, serif;
+  --font-mono: var(--font-jetbrains), var(--font-mukta), ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-panel: 10px;
+  --radius-control: 8px;
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.05), 0 8px 24px -12px rgba(28, 25, 23, 0.08);
+}
+
+@layer base {
+  html {
+    background: var(--bg-canvas);
+    -webkit-tap-highlight-color: rgba(22, 101, 52, 0.12);
+    scroll-padding-top: 72px;
+  }
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    text-align: left;
+  }
+  button, select, input, textarea, a { touch-action: manipulation; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  :where(button, a, select, input, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+  input[type="range"] { accent-color: var(--accent-warm); }
+  input[type="checkbox"] { accent-color: var(--brand-primary); }
+}
+
+@utility card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 8px 24px -12px rgba(28, 25, 23, 0.08);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+  white-space: nowrap;
+  /* Keeps the rupee sign on the left inside Urdu, Kashmiri and Sindhi. */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility press {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  &:active:not(:disabled) { transform: scale(0.98); }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.875rem;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.5;
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+@utility btn-primary {
+  background: var(--brand-primary);
+  color: #fff;
+  &:hover:not(:disabled) { background: var(--brand-primary-hover); }
+}
+
+@utility btn-quiet {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  &:hover:not(:disabled) { background: var(--bg-subtle); }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@utility bone {
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  animation: bone 1.4s ease-in-out infinite;
+}
+
+.record-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid var(--accent-warm);
+  animation: ring 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring {
+  from { transform: scale(1); opacity: 0.75; }
+  to { transform: scale(1.06, 1.28); opacity: 0; }
+}
+@keyframes bone { 50% { opacity: 0.55; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+.sheet { animation: sheet-in 200ms ease-out; }
+.scrim { animation: fade-in 150ms ease-out; }
+
+/* Any of the 22 languages: the browser fetches only the script it meets. */
+.any-script {
+  font-family: var(--font-mukta), var(--f-bn), var(--f-gu), var(--f-pa), var(--f-kn), var(--f-ml), var(--f-or),
+    var(--f-ta), var(--f-te), var(--f-ur), var(--f-sat), var(--f-mni), system-ui, sans-serif;
+}
+.any-script[dir="rtl"] { line-height: 2.3; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .record-ring::before { opacity: 1; transform: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body > *:not([data-print-root]) { display: none !important; }
+  [data-print-hide] { display: none !important; }
+  [data-print-root], [data-print-root] * {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  [data-print-card] { break-inside: avoid; }
+}

@@ -1,0 +1,62 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import type { PathwayRecord, ScholarshipRecord, Tri } from "../src/lib/types.ts";
+import { BUCKETS, STATES } from "../src/lib/types.ts";
+import { normaliseDigits } from "../src/lib/grounding.ts";
+import { COACHING } from "../src/lib/copy.ts";
+import { LANGUAGES, SPEECH_CODES } from "../src/lib/languages.ts";
+
+const load = <T,>(f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8")) as T;
+const pathways = load<PathwayRecord[]>("pathways.json");
+const scholarships = load<ScholarshipRecord[]>("scholarships.json");
+
+/** Government, university and exam-body hosts. Aggregators are not allowed. */
+const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in)$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+test("size, ids and buckets", () => {
+  assert.ok(pathways.length >= 20 && pathways.length <= 25);
+  for (const list of [pathways, scholarships]) assert.equal(new Set(list.map((r) => r.id)).size, list.length);
+  assert.deepEqual([...new Set(pathways.map((p) => p.bucket))].sort(), [...BUCKETS].sort());
+});
+
+test("every record cites an official source and a check date", () => {
+  for (const r of [...pathways, ...scholarships]) {
+    assert.ok(r.source_urls.length > 0, r.id);
+    for (const u of [...r.source_urls, r.portal.url]) assert.match(new URL(u).hostname, OFFICIAL, `${r.id}: ${u}`);
+    assert.match(r.verified_on, DATE);
+  }
+});
+
+test("scholarship rules point at real pathways", () => {
+  const known = new Set(pathways.map((p) => p.id));
+  for (const s of scholarships) for (const id of [...s.rules.pathway_ids, ...s.rules.exclude_pathway_ids]) assert.ok(known.has(id), `${s.id} -> ${id}`);
+});
+
+test("all eight states have a scheme", () => {
+  for (const st of STATES) if (st !== "other") assert.ok(scholarships.some((s) => s.state === st), st);
+});
+
+test("the three languages agree on every figure", () => {
+  const figures = (t: string) => (normaliseDigits(t).match(/\d+(?:\.\d+)?/g) ?? []).sort().join(" ");
+  // Month-year and class words are phrased differently, so only money and percent are compared.
+  const money = (t: string) => figures((normaliseDigits(t).match(/₹\s?\d+(?:\.\d+)?|\d+(?:\.\d+)?%/g) ?? []).join(" "));
+  const check = (id: string, x: Tri) => {
+    assert.equal(money(x.hl), money(x.en), `${id} hl/en: ${x.en}`);
+    assert.equal(money(x.hi), money(x.en), `${id} hi/en: ${x.en}`);
+  };
+  for (const p of pathways) for (const x of [p.todo, p.cost, p.future]) check(p.id, x);
+  for (const s of scholarships) for (const x of [s.benefit, s.condition]) check(s.id, x);
+});
+
+test("no figure is promised without an official number, and no coaching brand is named", () => {
+  const all = JSON.stringify([pathways, scholarships, COACHING]);
+  assert.doesNotMatch(all, /cut-?off|salary|वेतन|package/i);
+  assert.doesNotMatch(all, /allen|aakash|byju|physics wallah|fiitjee|resonance/i);
+});
+
+test("22 scheduled languages plus English, 11 with speech", () => {
+  assert.equal(LANGUAGES.length, 23);
+  for (const l of LANGUAGES) assert.equal(l.speaker !== null, (SPEECH_CODES as readonly string[]).includes(l.code), l.code);
+});

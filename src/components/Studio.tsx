@@ -1,0 +1,162 @@
+"use client";
+
+import * as Tabs from "@radix-ui/react-tabs";
+import { Camera, Mic, ScrollText } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { errorKey, HTML_LANG, postJson, setTab, setUiLang, useTab, useUiLang, type Tab } from "@/lib/client";
+import { UI, type ErrorKey } from "@/lib/i18n";
+import type { Preset } from "@/lib/presets";
+import type { CounselorResponse, DocFacts, StudentProfile, UiLang } from "@/lib/types";
+import { AudioPlayer } from "./AudioPlayer";
+import { DocSummary, DocumentScanner } from "./DocumentScanner";
+import { ErrorBanner } from "./ErrorBanner";
+import { FamilyRoadmapModal } from "./FamilyRoadmapModal";
+import { PathwayCard, PathwaySkeleton } from "./PathwayCard";
+import { ProfilePanel } from "./ProfilePanel";
+import { VoiceBar } from "./VoiceBar";
+
+interface Ask { question: string; profile: StudentProfile | null; doc: DocFacts | null }
+
+const LANGS: [UiLang, string][] = [["hl", "Hinglish"], ["hi", "हिंदी"], ["en", "English"]];
+
+export function Studio() {
+  const ui = useUiLang();
+  const tab = useTab();
+  const [question, setQuestion] = useState("");
+  const [ask, setAsk] = useState<Ask | null>(null);
+  const [answer, setAnswer] = useState<CounselorResponse | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<ErrorKey | null>(null);
+  const [roadmap, setRoadmap] = useState(false);
+  const request = useRef<AbortController | null>(null);
+  const answers = useRef(new Map<string, CounselorResponse>());
+  const results = useRef<HTMLElement>(null);
+  const roadmapButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => { document.documentElement.lang = HTML_LANG[ui]; }, [ui]);
+
+  async function counsel(next: Ask, lang: UiLang, reveal = true) {
+    request.current?.abort();
+    const ctl = new AbortController();
+    request.current = ctl;
+    setAsk(next);
+    setError(null);
+    const key = JSON.stringify([next, lang]);
+    const known = answers.current.get(key);
+    if (known) { setAnswer(known); setBusy(false); return; }
+    setBusy(true);
+    if (reveal && (matchMedia("(max-width: 1023px)").matches || (results.current?.getBoundingClientRect().top ?? 0) < 0)) {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() => results.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }));
+    }
+    try {
+      const res = await postJson<CounselorResponse>("/api/sarvam/counsel", { ...next, ui: lang }, ctl.signal);
+      if (ctl.signal.aborted) return;
+      answers.current.set(key, res);
+      setAnswer(res);
+      // Remember what was understood, so a language change does not read the question again.
+      setAsk({ ...next, profile: res.profile });
+      answers.current.set(JSON.stringify([{ ...next, profile: res.profile }, lang]), res);
+    } catch (e) {
+      if (!ctl.signal.aborted) { setError(errorKey(e)); setAnswer(null); }
+    } finally {
+      if (request.current === ctl) setBusy(false);
+    }
+  }
+
+  function changeLang(l: UiLang) {
+    setUiLang(l);
+    if (ask) void counsel(ask, l, false);
+  }
+  function pickPreset(p: Preset) {
+    setQuestion(p.question[ui]);
+    void counsel({ question: p.question[ui], profile: p.profile, doc: null }, ui);
+  }
+
+  const panel = answer && (
+    <ProfilePanel key={JSON.stringify(answer.profile)} profile={answer.profile} ui={ui} busy={busy}
+      onApply={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile }, ui)} />
+  );
+
+  return (
+    <Tabs.Root value={tab} onValueChange={(v) => setTab(v as Tab)} className="min-h-dvh">
+      <a href="#results" className="sr-only z-30 rounded-control bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{UI.skip[ui]}</a>
+      <header className="sticky top-0 z-20 border-b border-line bg-canvas pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
+          <span translate="no" className="font-display text-xl leading-none sm:text-[1.3125rem] font-semibold text-brand">DishaSetu</span>
+          <Tabs.List className="flex h-full" aria-label="DishaSetu">
+            {([["ask", Mic, UI.tab_ask, UI.tab_ask_short], ["scan", Camera, UI.tab_scan, UI.tab_scan_short]] as const).map(([v, Icon, long, short]) => (
+              <Tabs.Trigger key={v} value={v} aria-label={long[ui]}
+                className="press flex h-full items-center gap-1.5 border-b-[3px] border-transparent px-2 leading-none font-medium text-ink-2 hover:text-ink data-[state=active]:border-brand data-[state=active]:font-semibold data-[state=active]:text-ink sm:px-4">
+                <Icon aria-hidden strokeWidth={1.75} className="hidden size-4.5 sm:block" />
+                <span className="md:hidden">{short[ui]}</span><span className="hidden md:inline">{long[ui]}</span>
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          <select aria-label={UI.language[ui]} name="ui_language" value={ui} onChange={(e) => changeLang(e.target.value as UiLang)} translate="no"
+            className="press min-h-11 rounded-control border border-line-strong bg-surface px-1.5 text-[0.9375rem]">
+            {LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-7xl gap-6 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-8">
+        <div className="space-y-5">
+          <Tabs.Content value="ask" forceMount className="data-[state=inactive]:hidden">
+            <VoiceBar ui={ui} question={question} onQuestion={setQuestion} busy={busy} onPreset={pickPreset}
+              onAsk={(q) => counsel({ question: q, profile: null, doc: null }, ui)} />
+          </Tabs.Content>
+          <Tabs.Content value="scan" forceMount className="data-[state=inactive]:hidden">
+            <DocumentScanner ui={ui} busy={busy} onRead={(doc, profile) => counsel({ question: "", profile, doc }, ui)} />
+          </Tabs.Content>
+          {/* On phones the answer comes first, so this sits below the results there. */}
+          <div className="hidden lg:block">{panel}</div>
+        </div>
+
+        <section id="results" ref={results} tabIndex={-1} aria-labelledby="results-title" aria-busy={busy} className="min-w-0 scroll-mt-18 outline-none">
+          <h2 id="results-title" className="sr-only">{UI.results[ui]}</h2>
+          <p role="status" className="sr-only">
+            {busy ? UI.finding[ui] : answer ? `${UI.results[ui]}: ${answer.matches.map((m) => m.pathway.name[ui]).join(", ")}` : ""}
+          </p>
+          {error && <ErrorBanner error={error} ui={ui} onRetry={() => ask && counsel(ask, ui)} />}
+
+          {busy ? (
+            <div className="space-y-5">
+              <p aria-hidden className="font-semibold text-warm">{UI.finding[ui]}</p>
+              {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
+              <PathwaySkeleton /><PathwaySkeleton />
+            </div>
+          ) : answer ? (
+            <div className="space-y-5">
+              {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
+              <section aria-labelledby="answer-title">
+                <h2 id="answer-title" className="text-2xl leading-[1.45] font-medium">{answer.matches.length ? UI.answer[ui] : UI.no_match_title[ui]}</h2>
+                <p className="mt-1 max-w-[64ch] text-lg leading-[1.8]">{answer.summary}</p>
+                {answer.source === "template" && answer.matches.length > 0 && <p className="text-[0.9375rem] text-ink-2">{UI.template_note[ui]}</p>}
+                <div className="mt-3">
+                  <AudioPlayer key={answer.spoken_script} text={answer.spoken_script} lang={answer.spoken_lang} ui={ui} label={UI.answer[ui]} primary />
+                </div>
+                {answer.matches.length > 0 && (
+                  <button ref={roadmapButton} type="button" onClick={() => setRoadmap(true)} className="press btn btn-quiet mt-4">
+                    <ScrollText aria-hidden strokeWidth={1.75} className="size-5" />{UI.roadmap[ui]}
+                  </button>
+                )}
+              </section>
+              {answer.matches.map((m) => <PathwayCard key={m.pathway.id} match={m} ui={ui} stateKnown={answer.profile.state !== null} />)}
+              <div className="lg:hidden">{panel}</div>
+            </div>
+          ) : !error && (
+            <div className="py-2 lg:py-16">
+              <p className="font-display text-2xl leading-[1.5]">{UI.empty_title[ui]}</p>
+              <p className="mt-1 max-w-[60ch] text-ink-2">{UI.empty_body[ui]}</p>
+            </div>
+          )}
+        </section>
+      </main>
+      <footer className="mx-auto max-w-7xl border-t border-line px-3 pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] text-ink-2 sm:px-6">
+        <p className="max-w-[68ch]">{UI.footer[ui]}</p>
+      </footer>
+      {roadmap && answer && <FamilyRoadmapModal matches={answer.matches} ui={ui} onClose={() => setRoadmap(false)} returnTo={roadmapButton} />}
+    </Tabs.Root>
+  );
+}
