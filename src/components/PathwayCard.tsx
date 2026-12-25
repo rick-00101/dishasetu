@@ -1,8 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import {
-  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen,
+  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, TriangleAlert, UserCheck,
   type LucideIcon,
 } from "lucide-react";
-import { formatDate } from "@/lib/client";
+import { fill, formatDate } from "@/lib/client";
 import { BUCKET_LABEL, COACHING, QUESTIONS, REASON_LABEL } from "@/lib/copy";
 import { UI } from "@/lib/i18n";
 import { cardScript, speechLang } from "@/lib/script";
@@ -12,7 +15,7 @@ import { AudioPlayer } from "./AudioPlayer";
 import { RichText } from "./RichText";
 
 const BUCKET_ICON: Record<Bucket, LucideIcon> = {
-  science: FlaskConical, design_tech: PencilRuler, health: HeartPulse, agriculture: Sprout, law_defence: Scale, skill: Wrench,
+  science: FlaskConical, design_tech: PencilRuler, health: HeartPulse, agriculture: Sprout, law_defence: Scale, business: Calculator, skill: Wrench,
 };
 
 function Question({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
@@ -28,8 +31,9 @@ function Question({ icon: Icon, title, children }: { icon: LucideIcon; title: st
 }
 
 function CycleTag({ m, ui }: { m: PathwayMatch; ui: UiLang }) {
-  const { apply_by, date } = m.pathway.exam;
+  const { apply_from, apply_by, date } = m.pathway.exam;
   const text =
+    m.cycle === "opening" && apply_from ? fill(UI.c_opening[ui], { d: formatDate(apply_from, ui) }) :
     m.cycle === "open" && apply_by ? (ui === "en" ? `${UI.c_open.en} ${UI.until.en} ${formatDate(apply_by, ui)}` : `${UI.c_open[ui]}, ${formatDate(apply_by, ui)} ${UI.until[ui]}`)
     : m.cycle === "closed" ? UI.c_closed[ui]
     : m.cycle === "exam_ahead" && date ? `${UI.c_exam[ui]}: ${formatDate(date, ui)}`
@@ -65,7 +69,43 @@ function Scholarship({ s, ui, today }: { s: MatchedScholarship; ui: UiLang; toda
   );
 }
 
-export function PathwayCard({ match: m, ui, stateKnown }: { match: PathwayMatch; ui: UiLang; stateKnown: boolean }) {
+/** Start, entry, course and what follows, so the family sees the whole road. */
+function Ladder({ m, ui }: { m: PathwayMatch; ui: UiLang }) {
+  const p = m.pathway;
+  const start = `${p.entry_level === "after_10" ? UI.after_10[ui] : UI.after_12[ui]}${p.min_percent ? `, ${p.min_percent}%+` : ""}`;
+  const steps = [
+    [UI.l_start[ui], start],
+    [UI.l_entry[ui], p.exam.code],
+    [UI.l_course[ui], p.duration[ui]],
+    [UI.l_next[ui], p.next[ui]],
+  ];
+  return (
+    <ol aria-label={UI.ladder[ui]} className="mt-4 grid gap-x-4 sm:grid-cols-[auto_auto_auto_minmax(0,1fr)]">
+      {steps.map(([label, value], i) => (
+        <li key={label} className="relative border-l-2 border-brand pb-3 pl-4 last:pb-0 sm:border-t-2 sm:border-l-0 sm:pt-2.5 sm:pb-0 sm:pl-0">
+          <span aria-hidden className={`absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-brand sm:-top-[7px] sm:left-0 ${i === 0 ? "bg-brand" : "bg-surface"}`} />
+          <span className="block text-[0.9375rem] leading-[1.6] text-ink-2">{label}</span>
+          <span className="block leading-[1.6] font-medium"><RichText text={value} /></span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function whoCanApply(m: PathwayMatch, ui: UiLang): string {
+  const { entry_rule: r, female_only, male_only } = m.pathway;
+  const age =
+    r.age === "none" ? UI.age_none[ui]
+    : r.max_age === null ? UI.age_unknown[ui]
+    : r.max_age_sc_st ? fill(UI.age_upto_r[ui], { a: r.max_age, b: r.max_age_sc_st })
+    : fill(UI.age_upto[ui], { a: r.max_age });
+  return [female_only ? UI.women[ui] : male_only ? UI.men[ui] : "", age, r.max_gap ? fill(UI.gap[ui], { g: r.max_gap }) : ""].filter(Boolean).join(ui === "hi" ? "। " : ". ");
+}
+
+export function PathwayCard({ match: m, ui, stateKnown, startOpen }: {
+  match: PathwayMatch; ui: UiLang; stateKnown: boolean; startOpen: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
   const p = m.pathway;
   const BucketIcon = BUCKET_ICON[p.bucket];
   const today = todayInIndia();
@@ -80,11 +120,18 @@ export function PathwayCard({ match: m, ui, stateKnown }: { match: PathwayMatch;
       </div>
       <h3 id={`p-${p.id}`} className="mt-1 text-[1.4375rem] leading-[1.45] font-medium"><RichText text={p.name[ui]} /></h3>
       {m.reasons.length > 0 && <p className="text-[0.9375rem] text-ink-2">{m.reasons.map((r, i) => (i ? REASON_LABEL[r][ui].replace(/^[A-Z]/, (c) => c.toLowerCase()) : REASON_LABEL[r][ui])).join(", ")}</p>}
-      <div className="mt-3">
+      <Ladder m={m} ui={ui} />
+      <div className="mt-4 flex flex-wrap items-start gap-3">
+        <button type="button" aria-expanded={open} aria-controls={`d-${p.id}`} onClick={() => setOpen(!open)} className="press btn btn-quiet">
+          {open ? UI.less[ui] : UI.more[ui]}<span className="sr-only">: {p.name[ui]}</span>
+          <ChevronDown aria-hidden strokeWidth={1.75} className={`size-5 transition-transform duration-200 ease-out ${open ? "rotate-180" : ""}`} />
+        </button>
         <AudioPlayer key={`${p.id}-${ui}`} text={cardScript(m, ui)} lang={speechLang(ui)} ui={ui} label={p.name[ui]} transcript="when_used" />
       </div>
 
-      <dl className="mt-4 space-y-4">
+      <div id={`d-${p.id}`} hidden={!open}>
+      <dl className="mt-5 space-y-4">
+        <Question icon={UserCheck} title={UI.who[ui]}>{whoCanApply(m, ui)}</Question>
         <Question icon={ListChecks} title={QUESTIONS.todo[ui]}><RichText text={p.todo[ui]} /></Question>
         <Question icon={IndianRupee} title={QUESTIONS.cost[ui]}>
           <RichText text={p.cost[ui]} />
@@ -103,6 +150,7 @@ export function PathwayCard({ match: m, ui, stateKnown }: { match: PathwayMatch;
             {!stateKnown && <p className="mt-2 text-[0.9375rem] text-ink-2">{UI.s_state_hint[ui]}</p>}
           </div>
         </Question>
+        {p.reality && <Question icon={TriangleAlert} title={UI.reality[ui]}><RichText text={p.reality[ui]} /></Question>}
         <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /></Question>
         <Question icon={BookOpen} title={QUESTIONS.coaching[ui]}><RichText text={COACHING[p.coaching][ui]} /></Question>
         <Question icon={GraduationCap} title={UI.where[ui]}>
@@ -128,6 +176,7 @@ export function PathwayCard({ match: m, ui, stateKnown }: { match: PathwayMatch;
           <span className="min-w-0 break-words">{UI.portal[ui]}: <span translate="no">{p.portal.label}</span></span>
           <ExternalLink aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />
         </a>
+      </div>
       </div>
     </article>
   );

@@ -54,6 +54,14 @@ export function feesWithoutPlace(output: string, records: { cost: string; fee_on
   });
 }
 
+/** True when at least one of the official odds figures is actually said. */
+export function statesOdds(output: string, reality: string): boolean {
+  const said = numbersIn(output);
+  if ([...numbersIn(reality)].some((n) => n.length >= 5 && said.has(n))) return true;
+  const ratio = normaliseDigits(reality).match(/1 in (\d+)/)?.[1];
+  return ratio !== undefined && new RegExp(`1 in ${ratio}\\b|\\b${ratio} में से 1`).test(normaliseDigits(output));
+}
+
 /** True when most letters are Devanagari; exam names may stay in Latin. */
 export function isMostlyDevanagari(text: string): boolean {
   const deva = text.match(/[\u0900-\u097F]/g)?.length ?? 0;

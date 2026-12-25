@@ -21,7 +21,7 @@ const SCHEMA = {
     document_type: { type: "string", enum: ["marksheet", "brochure", "other"], description: "marksheet for a school exam result, brochure for a college or course admission notice, other for anything else" },
     class_level: { type: "string", enum: ["10", "12"], description: "Marksheet only: the class of the exam. Secondary is 10, Senior Secondary or Intermediate is 12" },
     board: text("Marksheet only: name of the examination board"),
-    year: text("Year of the exam or academic session, as printed"),
+    year: text("Year the exam was held or passed, or the academic session, as printed. Look for it near the exam title, not in the date of birth or the issue date"),
     overall_percent: number("Marksheet only: overall percentage, only if it is printed"),
     subjects: {
       type: "array",

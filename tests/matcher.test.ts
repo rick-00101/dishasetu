@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { PathwayRecord, ScholarshipRecord, StudentProfile } from "../src/lib/types.ts";
 import { EMPTY_PROFILE } from "../src/lib/types.ts";
-import { cycleStatus, matchPathways } from "../src/lib/matcher.ts";
+import { cycleStatus, intakeYear, matchPathways, namedGoals, ruledOutByFamily } from "../src/lib/matcher.ts";
 import { PRESETS } from "../src/lib/presets.ts";
 
 const load = <T,>(f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8")) as T;
@@ -14,19 +14,28 @@ const run = (p: Partial<StudentProfile>) => matchPathways({ ...EMPTY_PROFILE, ..
 const ids = (p: Partial<StudentProfile>) => run(p).map((m) => m.pathway.id);
 const preset = (id: string) => PRESETS.find((p) => p.id === id)!.profile;
 
+const tier = (got: ReturnType<typeof run>, name: "ambitious" | "steady") => got.filter((m) => m.pathway.tier === name);
+
 test("medical daughter from Haryana sees AIIMS nursing first and state help", () => {
   const got = run(preset("girl-pcb-haryana"));
   assert.equal(got[0].pathway.id, "aiims-nursing");
-  assert.ok(got.length >= 3);
   assert.ok(got.some((m) => m.scholarships.some((s) => s.scholarship.state === "haryana")));
-  assert.ok(new Set(got.map((m) => m.pathway.bucket)).size >= 2, "more than one kind of path");
+  assert.ok(new Set(got.map((m) => m.pathway.bucket)).size >= 3, "several kinds of path");
+});
+
+test("every example family gets both levels, ambitious first", () => {
+  for (const p of PRESETS) {
+    const got = run(p.profile);
+    assert.ok(tier(got, "ambitious").length >= 2 && tier(got, "steady").length >= 3, p.id);
+    const firstSteady = got.findIndex((m) => m.pathway.tier === "steady");
+    assert.ok(got.slice(firstSteady).every((m) => m.pathway.tier === "steady"), p.id);
+  }
 });
 
 test("Class 10 son sees routes he can start now", () => {
   const got = run(preset("boy-ten-up"));
-  assert.deepEqual(got.slice(0, 2).map((m) => m.later), [false, false]);
-  assert.ok(got.some((m) => m.pathway.id === "iti-trade"));
-  assert.ok(got.some((m) => m.pathway.id === "polytechnic-diploma"));
+  const steady = tier(got, "steady");
+  assert.ok(steady.slice(0, 3).every((m) => !m.later), steady.map((m) => m.pathway.id).join());
   assert.ok(!got.some((m) => m.pathway.female_only));
 });
 
@@ -35,6 +44,35 @@ test("arts student sees NDA and law, never science-only paths", () => {
   const found = got.map((m) => m.pathway.id);
   assert.ok(found.includes("nda") && found.includes("clat-nlu"));
   for (const m of got) assert.ok(m.pathway.streams.length === 0 || m.pathway.streams.includes("arts"));
+});
+
+test("a 2004 marksheet never gets school-leaver paths or scholarships", () => {
+  for (const stream of ["pcm", "pcb", "arts", "commerce", null] as const) {
+    const got = run({ class_level: "12", stream, percent: 72, pass_year: 2004, state: "haryana" });
+    const found = got.map((m) => m.pathway.id);
+    for (const young of ["nda", "nid-design", "nift-bdes", "uceed-bdes", "iim-ipm", "iiser-bsms", "iisc-bs", "niser-msc", "agniveer-army", "pgimer-nursing", "gnm-nursing", "jnu-languages", "nios-12"]) {
+      assert.ok(!found.includes(young), `${stream}: ${young}`);
+    }
+    for (const s of got.flatMap((m) => m.scholarships)) {
+      assert.ok(!["pm-usp-csss", "inspire-she", "hr-state-merit", "hr-merit-girls"].includes(s.scholarship.id), s.scholarship.id);
+    }
+    assert.ok(tier(got, "ambitious").length >= 1 && tier(got, "steady").length >= 3, found.join());
+    assert.ok(tier(got, "steady").every((m) => !m.check_age), "easier paths have a confirmed age rule");
+  }
+});
+
+test("a recent pass keeps every option, and a stated age is trusted", () => {
+  const young = ids({ class_level: "12", stream: "arts", pass_year: 2026, interests: ["law_defence"] });
+  assert.ok(young.includes("nda"));
+  assert.ok(!ids({ class_level: "12", stream: "arts", age: 23, interests: ["law_defence"] }).includes("nda"));
+  assert.equal(intakeYear("2026-12-25"), 2027);
+  assert.equal(intakeYear("2027-03-01"), 2027);
+});
+
+test("SC/ST age relaxation is applied", () => {
+  const at = (category: "general" | "sc") => ids({ class_level: "12", stream: "arts", age: 23, category, interests: ["design_tech"] });
+  assert.ok(!at("general").includes("nid-design"));
+  assert.ok(at("sc").includes("nid-design"));
 });
 
 test("marks below the minimum rule a path out, with SC/ST relaxation", () => {
@@ -82,8 +120,8 @@ test("past deadlines are closed, future ones open", () => {
 
 test("an empty profile still gives varied results", () => {
   const got = run({});
-  assert.equal(got.length, 4);
-  assert.ok(new Set(got.map((m) => m.pathway.bucket)).size >= 2);
+  assert.equal(got.length, 8);
+  assert.ok(new Set(got.map((m) => m.pathway.bucket)).size >= 4);
 });
 
 test("a strong science student sees IISER", () => {
@@ -93,6 +131,46 @@ test("a strong science student sees IISER", () => {
 
 test("a Class 10 student who wants a trade gets start-now options first", () => {
   const got = run({ class_level: "10", state: "up", gender: "male", interests: ["skill"] });
-  assert.equal(got[0].pathway.id, "iti-trade");
-  assert.deepEqual(got.slice(0, 3).map((m) => m.later), [false, false, false]);
+  const steady = tier(got, "steady");
+  assert.equal(steady[0].pathway.id, "iti-trade");
+  assert.ok(steady.every((m) => !m.later), steady.map((m) => m.pathway.id).join());
+});
+
+test("an unknown stream does not lead with a science-only course", () => {
+  const got = run({ class_level: "12", pass_year: 1998, gender: "female", low_budget: true });
+  assert.equal(tier(got, "steady")[0].pathway.streams.length, 0);
+});
+
+test("a notice for men is not shown to girls", () => {
+  assert.ok(!ids({ class_level: "12", stream: "arts", gender: "female", interests: ["law_defence"] }).includes("agniveer-army"));
+});
+
+test("engineering and medical students see JEE and NEET, with official odds", () => {
+  const eng = run({ class_level: "10", percent: 80, state: "rajasthan", interests: ["design_tech"], low_budget: true });
+  assert.ok(tier(eng, "ambitious").some((m) => m.pathway.id === "jee-engineering"));
+  const med = run({ class_level: "12", stream: "pcb", percent: 90, pass_year: 2026, interests: ["health"] });
+  assert.ok(tier(med, "ambitious").some((m) => m.pathway.id === "neet-mbbs"), med.map((m) => m.pathway.id).join());
+  for (const id of ["jee-engineering", "neet-mbbs"]) assert.ok(pathways.find((p) => p.id === id)!.reality);
+  assert.ok(!ids({ class_level: "12", stream: "pcm", pass_year: 2004, interests: ["design_tech"] }).includes("jee-engineering"));
+});
+
+test("NEET is not suggested again to a family that has ruled it out", () => {
+  for (const q of ["NEET nahi nikla", "MBBS ke alawa kya kar sakti hai?", "She did not clear NEET", "What can she do besides MBBS?", "NEET नहीं निकला", "MBBS के अलावा क्या"]) assert.deepEqual(ruledOutByFamily(q), ["neet-mbbs"], q);
+  assert.deepEqual(ruledOutByFamily("JEE nahi hua, engineering kaise karein"), ["jee-engineering"]);
+  for (const q of ["NEET ki taiyari karni hai", "doctor banna hai", "IIT jaana hai", "NEET dena hai. Paise nahi hain."]) assert.deepEqual(ruledOutByFamily(q), [], q);
+});
+
+test("a form that has not opened yet is not called open", () => {
+  const jee = pathways.find((p) => p.id === "jee-engineering")!;
+  assert.deepEqual(["2026-12-25", "2027-01-05", "2027-02-04"].map((d) => cycleStatus(jee, d)), ["opening", "open", "closed"]);
+});
+
+test("a goal the family names comes first, unless they ruled it out", () => {
+  const first = (q: string, p: Partial<StudentProfile>) => matchPathways({ ...EMPTY_PROFILE, ...p }, pathways, scholarships, TODAY, namedGoals(q))[0].pathway.id;
+  for (const percent of [91, 55]) {
+    assert.equal(first("beti doctor banna chahti hai", { class_level: "12", stream: "pcb", percent, gender: "female", interests: ["health"], low_budget: true }), "neet-mbbs");
+  }
+  assert.equal(first("engineering karni hai", { class_level: "10", percent: 80, interests: ["design_tech"], low_budget: true }), "jee-engineering");
+  assert.deepEqual(namedGoals("NEET nahi nikla, MBBS ke alawa kya?"), []);
+  assert.deepEqual(namedGoals("kheti karni hai"), []);
 });

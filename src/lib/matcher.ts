@@ -1,19 +1,68 @@
+import { TIERS } from "./types.ts";
 import type {
   CycleStatus, MatchedScholarship, MatchReason, PathwayMatch, PathwayRecord, ScholarshipRecord, StudentProfile,
 } from "./types.ts";
 
 /** Pure functions: the data and today's date come in as arguments. */
 
-const MAX_RESULTS = 4;
+const MAX_PER_TIER = 4;
 const MAX_PER_BUCKET = 2;
 /** A field the family named gets more room, but never the whole list. */
 const MAX_IF_INTERESTED = 3;
+/** So that four courses from one university never fill a list. */
+const MAX_PER_PROVIDER = 2;
 
 export function todayInIndia(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
 }
 
+/** After this many years, someone is a returning learner rather than a school leaver. */
+const RETURNING_AFTER = 4;
+
+/** Courses mostly start mid-year, so from July we are looking at next year's intake. */
+export function intakeYear(today: string): number {
+  const [year, month] = today.split("-").map(Number);
+  return month >= 7 ? year + 1 : year;
+}
+
+/** For display: plain calendar years, unlike the intake gap below. */
+export function yearsAgo(year: number, today: string): number {
+  return Number(today.slice(0, 4)) - year;
+}
+
+export function yearsSinceSchool(s: StudentProfile, today: string): number | null {
+  return s.pass_year === null ? null : Math.max(0, intakeYear(today) - s.pass_year);
+}
+
+/** Stated age, or the usual school-leaving age plus the years since. */
+export function likelyAge(s: StudentProfile, today: string): number | null {
+  if (s.age !== null) return s.age;
+  const gap = yearsSinceSchool(s, today);
+  return gap === null ? null : (s.class_level === "10" ? 16 : 18) + gap;
+}
+
+export function isReturning(s: StudentProfile, today: string): boolean {
+  const gap = yearsSinceSchool(s, today);
+  const age = likelyAge(s, today);
+  return (gap !== null && gap >= RETURNING_AFTER) || (age !== null && age >= 24);
+}
+
+/** An estimated age can be a year out, so only a clear miss rules a path out. */
+function tooOld(limit: number | null, s: StudentProfile, today: string): boolean {
+  const age = likelyAge(s, today);
+  return limit !== null && age !== null && age > limit + (s.age === null ? 1 : 0);
+}
+
+function entryAllowed(p: PathwayRecord, s: StudentProfile, today: string): boolean {
+  const r = p.entry_rule;
+  const reserved = s.category === "sc" || s.category === "st";
+  if (tooOld(reserved ? (r.max_age_sc_st ?? r.max_age) : r.max_age, s, today)) return false;
+  const gap = yearsSinceSchool(s, today);
+  return r.max_gap === null || gap === null || gap <= r.max_gap;
+}
+
 export function cycleStatus(p: PathwayRecord, today: string): CycleStatus {
+  if (p.exam.apply_from && p.exam.apply_from > today) return "opening";
   if (p.exam.apply_by) return p.exam.apply_by >= today ? "open" : "closed";
   if (p.exam.date) return p.exam.date >= today ? "exam_ahead" : "closed";
   return "unannounced";
@@ -40,6 +89,9 @@ export function matchScholarships(
     if (r.exclude_pathway_ids.includes(p.id)) continue;
     // State schemes are only offered once the family has told us their state.
     if (sch.state !== "national" && sch.state !== s.state) continue;
+    if (tooOld(r.max_age, s, today)) continue;
+    const gap = yearsSinceSchool(s, today);
+    if (r.max_gap !== null && gap !== null && gap > r.max_gap) continue;
     if (r.female_only && s.gender === "male") continue;
     if (r.categories.length > 0 && s.category && !r.categories.includes(s.category)) continue;
     if (r.max_income_lakh !== null && s.annual_income_lakh !== null && s.annual_income_lakh > r.max_income_lakh) continue;
@@ -61,16 +113,44 @@ export function matchScholarships(
   return out.sort((a, b) => rank(a) - rank(b)).slice(0, 3);
 }
 
+/**
+ * A family that says NEET did not work out, or asks for something other than
+ * MBBS, should not be handed NEET again. The same goes for JEE.
+ */
+export function ruledOutByFamily(question: string): string[] {
+  const no = "(?:nahi|nahin|na ho|fail|clear nahi|did not|didn.t|not clear|couldn.t|without|नहीं|फेल|फ़ेल|बिना)";
+  const other = "(?:ke alawa|ke siva|besides|other than|apart from|instead of|के अलावा|के सिवा|की जगह)";
+  const says = (exam: string) =>
+    new RegExp(`(?:${exam})[^.।?!\\n]{0,25}${no}|${no}[^.।?!\\n]{0,25}(?:${exam})|(?:${exam})\\s*${other}|${other}\\s*(?:${exam})`, "i").test(question);
+  const out: string[] = [];
+  if (says("NEET|MBBS|नीट|एमबीबीएस")) out.push("neet-mbbs");
+  if (says("JEE|\\bIITs?\\b|जेईई|आईआईटी")) out.push("jee-engineering");
+  return out;
+}
+
+/** A goal the family names comes first. We state the odds; we do not talk them down. */
+export function namedGoals(question: string): string[] {
+  const out: string[] = [];
+  if (/\bdoctors?\b|\bMBBS\b|\bNEET\b|डॉक्टर|डाक्टर|एमबीबीएस|नीट/i.test(question)) out.push("neet-mbbs");
+  if (/\bengineer(?:ing)?\b|\bJEE\b|\bIITs?\b|\bNITs?\b|\bB\.?\s?Tech\b|इंजीनियर|जेईई|आईआईटी/i.test(question)) out.push("jee-engineering");
+  const no = ruledOutByFamily(question);
+  return out.filter((id) => !no.includes(id));
+}
+
 export function matchPathways(
-  s: StudentProfile, pathways: PathwayRecord[], scholarships: ScholarshipRecord[], today: string,
+  s: StudentProfile, pathways: PathwayRecord[], scholarships: ScholarshipRecord[], today: string, goals: string[] = [],
 ): PathwayMatch[] {
   const scored: PathwayMatch[] = [];
+  const returning = isReturning(s, today);
 
   for (const p of pathways) {
     const isTen = s.class_level === "10";
     const later = isTen && p.entry_level === "after_12";
     if (p.female_only && s.gender === "male") continue;
+    if (p.male_only && s.gender === "female") continue;
     if (!streamFits(p, s)) continue;
+    if (!entryAllowed(p, s, today)) continue;
+    if (p.for_class_10_only && s.class_level === "12") continue;
 
     const min = minimumMarks(p, s);
     // Only Class 12 marks can rule out a Class 12 entry requirement.
@@ -80,11 +160,16 @@ export function matchPathways(
     let score = 0;
     if (s.interests.includes(p.bucket)) { score += 5; reasons.push("interest"); }
     if (s.stream !== null && p.streams.length > 0) { score += 2; reasons.push("stream"); }
+    // Unknown stream after Class 12: do not lead with something they may not be allowed to take.
+    if (s.stream === null && s.class_level !== "10" && p.streams.length > 0 && !s.interests.includes(p.bucket)) score -= 3;
     if (p.streams.length === 0 && p.entry_level === "after_12") {
       if (s.stream === "arts" || s.stream === "commerce") score += 2;
       reasons.push("any_stream");
     }
     if (s.class_level === "12" && min !== null && s.percent !== null) { score += 1; reasons.push("marks"); }
+    // Exams with long odds: worth raising with strong marks, not worth leading with on weak ones.
+    if (p.reality && s.percent !== null) score += s.percent >= 75 ? 2 : s.percent < 60 ? -3 : 0;
+    if (goals.includes(p.id)) { score += 12; if (!reasons.includes("interest")) reasons.push("interest"); }
     if (p.fee_level === "free" || p.fee_level === "low") {
       score += s.low_budget ? 3 : 1;
       reasons.push("low_cost");
@@ -99,31 +184,53 @@ export function matchPathways(
       const practical = s.interests.includes("skill") || s.interests.includes("design_tech");
       score += practical ? 6 : 3;
     }
-    if (p.distance && !s.low_budget) score -= 2;
+    if (returning) {
+      // Adults usually study alongside work, and need rules that surely allow them.
+      if (p.distance) score += 3;
+      if (p.entry_rule.age !== "unknown") score += 3;
+    } else if (p.distance && !s.low_budget) {
+      score -= 2;
+    }
+    if (returning && isTen) score += p.for_class_10_only ? 8 : later ? -4 : 2;
     if (s.class_level === "12" && p.entry_level === "after_10") score -= 2;
 
     const cycle = cycleStatus(p, today);
     if (cycle === "open" && !later) { score += 1; reasons.push("apply_open"); }
 
-    if (cycle === "exam_ahead") score += 1;
+    if (cycle === "exam_ahead" || cycle === "opening") score += 2;
 
     scored.push({
       pathway: p, score, reasons, later, cycle,
+      // NIOS exists for people who left school, so it is never held back for this.
+      check_age: returning && p.entry_rule.age === "unknown" && !p.for_class_10_only,
       scholarships: matchScholarships(p, s, scholarships, today),
     });
   }
 
-  scored.sort((a, b) => b.score - a.score || a.pathway.id.localeCompare(b.pathway.id));
+  // Ties keep the order of the data file, which lists broader options first.
+  scored.sort((a, b) => b.score - a.score);
 
-  // Keep the list varied: the point is to show more than one door.
-  const perBucket = new Map<string, number>();
-  const picked: PathwayMatch[] = [];
-  for (const m of scored) {
-    const n = perBucket.get(m.pathway.bucket) ?? 0;
-    if (n >= (s.interests.includes(m.pathway.bucket) ? MAX_IF_INTERESTED : MAX_PER_BUCKET)) continue;
-    perBucket.set(m.pathway.bucket, n + 1);
-    picked.push(m);
-    if (picked.length === MAX_RESULTS) break;
-  }
-  return picked;
+  // Two levels, each varied: a high goal needs an easier door beside it.
+  return TIERS.flatMap((tier) => {
+    const perBucket = new Map<string, number>();
+    const perProvider = new Map<string, number>();
+    const picked: PathwayMatch[] = [];
+    let pool = scored.filter((m) => m.pathway.tier === tier);
+    // An adult gets paths known to accept them, if there is a real choice of those.
+    const confirmed = pool.filter((m) => !m.check_age);
+    if (confirmed.length >= 2) pool = confirmed;
+    for (const m of pool) {
+      const bucket = m.pathway.bucket;
+      const n = perBucket.get(bucket) ?? 0;
+      if (n >= (s.interests.includes(bucket) ? MAX_IF_INTERESTED : MAX_PER_BUCKET)) continue;
+      const provider = m.pathway.institutes[0].name;
+      const same = perProvider.get(provider) ?? 0;
+      if (same >= MAX_PER_PROVIDER) continue;
+      perProvider.set(provider, same + 1);
+      perBucket.set(bucket, n + 1);
+      picked.push(m);
+      if (picked.length === MAX_PER_TIER) break;
+    }
+    return picked;
+  });
 }

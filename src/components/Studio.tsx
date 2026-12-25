@@ -11,7 +11,8 @@ import { AudioPlayer } from "./AudioPlayer";
 import { DocSummary, DocumentScanner } from "./DocumentScanner";
 import { ErrorBanner } from "./ErrorBanner";
 import { FamilyRoadmapModal } from "./FamilyRoadmapModal";
-import { PathwayCard, PathwaySkeleton } from "./PathwayCard";
+import { PathwaySkeleton } from "./PathwayCard";
+import { PathwayLevels, ReturningNotice } from "./PathwayLevels";
 import { ProfilePanel } from "./ProfilePanel";
 import { VoiceBar } from "./VoiceBar";
 
@@ -129,6 +130,10 @@ export function Studio() {
           ) : answer ? (
             <div className="space-y-5">
               {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
+              {answer.years_since_school !== null && answer.profile.pass_year !== null && (
+                <ReturningNotice year={answer.profile.pass_year} years={answer.years_since_school} ui={ui}
+                  onChild={() => counsel({ question: "", doc: null, profile: { ...answer.profile, pass_year: null, age: null, percent: null } }, ui)} />
+              )}
               <section aria-labelledby="answer-title">
                 <h2 id="answer-title" className="text-2xl leading-[1.45] font-medium">{answer.matches.length ? UI.answer[ui] : UI.no_match_title[ui]}</h2>
                 <p className="mt-1 max-w-[64ch] text-lg leading-[1.8]">{answer.summary}</p>
@@ -142,7 +147,7 @@ export function Studio() {
                   </button>
                 )}
               </section>
-              {answer.matches.map((m) => <PathwayCard key={m.pathway.id} match={m} ui={ui} stateKnown={answer.profile.state !== null} />)}
+              {answer.matches.length > 0 && <PathwayLevels key={JSON.stringify(answer.profile)} answer={answer} ui={ui} />}
               <div className="lg:hidden">{panel}</div>
             </div>
           ) : !error && (

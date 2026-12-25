@@ -16,6 +16,8 @@ Voice-first education guide for rural and semi-urban Indian families. Next.js Ap
 - A fee that belongs to one campus needs `fee_only_at`, so it is always told with the place.
 - **Every record needs an official source**, a `verified_on` date and an `academic_year`. If a figure cannot be confirmed on an official site, leave it out and point to the portal. No cutoffs, salaries or private coaching.
 - A scholarship with a rule we cannot test (board percentile, age, approved course list) must have `needs_check: true`.
+- Every pathway has a `tier` (`ambitious` or `steady`) and an `entry_rule`. Use `age: "none"` or `"limit"` only when an official page says so; otherwise `"unknown"`. `max_gap` is the most years allowed between passing school and the next intake.
+- `pass_year` changes the advice. Someone who left school years ago must never be shown school-leaver paths or merit-list scholarships.
 - Facts read from a family's document are labelled as unverified and never get the "checked" badge.
 - `SARVAM_API_KEY` is used only in `src/lib/sarvam.ts`. All Sarvam calls live in `src/app/api/sarvam/`.
 - Never log questions, transcripts, documents or model replies.

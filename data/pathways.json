@@ -1,5 +1,129 @@
 [
   {
+    "id": "jee-engineering",
+    "bucket": "design_tech",
+    "entry_level": "after_12",
+    "for_class_10_only": false,
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "distance": false,
+    "verified_on": "2026-12-25",
+    "tier": "ambitious",
+    "streams": [
+      "pcm"
+    ],
+    "name": {
+      "hl": "JEE se IIT ya NIT mein B.Tech",
+      "hi": "JEE से IIT या NIT में B.Tech",
+      "en": "B.Tech at an IIT or NIT through JEE"
+    },
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": 2
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "Naukri, GATE se M.Tech, ya apna startup",
+      "hi": "नौकरी, GATE से M.Tech, या अपना स्टार्टअप",
+      "en": "A job, an M.Tech through GATE, or a startup"
+    },
+    "exam": {
+      "code": "JEE Main, JEE Advanced",
+      "date": null,
+      "apply_from": "2027-01-05",
+      "apply_by": "2027-02-03"
+    },
+    "institutes": [
+      {
+        "name": "IIT Ropar",
+        "place": "Rupnagar",
+        "state": "punjab"
+      },
+      {
+        "name": "NIT Kurukshetra",
+        "place": "Kurukshetra",
+        "state": "haryana"
+      },
+      {
+        "name": "IIT Delhi",
+        "place": "New Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "IIT Kanpur",
+        "place": "Kanpur",
+        "state": "up"
+      },
+      {
+        "name": "IIT Jodhpur",
+        "place": "Jodhpur",
+        "state": "rajasthan"
+      },
+      {
+        "name": "IIT Patna",
+        "place": "Patna",
+        "state": "bihar"
+      },
+      {
+        "name": "IIT Mandi",
+        "place": "Mandi",
+        "state": "himachal"
+      },
+      {
+        "name": "IIT Indore",
+        "place": "Indore",
+        "state": "mp"
+      }
+    ],
+    "todo": {
+      "hl": "Physics, Chemistry aur Maths ke saath 12vi karein. JEE Main se NIT milta hai, aur uske top 2,50,000 JEE Advanced dekar IIT ja sakte hain. JEE Main 2027 session 2 ka form 5 January se 3 February 2027 tak bharega. 2025, 2026 ya 2027 mein 12vi hona zaroori hai.",
+      "hi": "फ़िज़िक्स, केमिस्ट्री और गणित के साथ 12वीं करें। JEE Main से NIT मिलता है, और उसके टॉप 2,50,000 JEE Advanced देकर IIT जा सकते हैं। JEE Main 2027 सेशन 2 का फ़ॉर्म 5 जनवरी से 3 फ़रवरी 2027 तक भरेगा। 2025, 2026 या 2027 में 12वीं होना ज़रूरी है।",
+      "en": "Take physics, chemistry and maths in Class 12. JEE Main leads to the NITs, and its top 2,50,000 can sit JEE Advanced for the IITs. The JEE Main 2027 session 2 form is open from 5 January to 3 February 2027. You must pass Class 12 in 2025, 2026 or 2027."
+    },
+    "cost": {
+      "hl": "IIT Bombay mein tuition ₹1,00,000 prati semester hai. SC/ST aur PwD ke liye maaf hai. Aay ₹1 lakh se kam ho to poori, aur ₹5 lakh tak ho to do-tihai tuition maaf hoti hai. JEE Main ki form fees ₹500 se ₹1,000 hai.",
+      "hi": "IIT बॉम्बे में ट्यूशन ₹1,00,000 प्रति सेमेस्टर है। SC/ST और PwD के लिए माफ़ है। आय ₹1 लाख से कम हो तो पूरी, और ₹5 लाख तक हो तो दो-तिहाई ट्यूशन माफ़ होती है। JEE Main की फ़ॉर्म फ़ीस ₹500 से ₹1,000 है।",
+      "en": "IIT Bombay charges ₹1,00,000 a semester in tuition. It is waived for SC/ST and PwD students, fully waived for family income under ₹1 lakh, and two-thirds waived up to ₹5 lakh. The JEE Main form costs ₹500 to ₹1,000."
+    },
+    "fee_only_at": [
+      "Bombay",
+      "बॉम्बे"
+    ],
+    "fee_level": "medium",
+    "future": {
+      "hl": "Software, machine, bijli, civil aur research ka kaam.",
+      "hi": "सॉफ़्टवेयर, मशीन, बिजली, सिविल और रिसर्च का काम।",
+      "en": "Software, mechanical, electrical, civil and research work."
+    },
+    "reality": {
+      "hl": "2025 mein 1,80,422 chhatron ne JEE Advanced diya aur IIT mein 18,160 seat thi. Yaani wahan tak pahunchne walon mein bhi lagbhag 10 mein se 1 ko seat mili. Ek aasaan raaste ka form saath mein zaroor bharein.",
+      "hi": "2025 में 1,80,422 छात्रों ने JEE Advanced दिया और IIT में 18,160 सीट थीं। यानी वहाँ तक पहुँचने वालों में भी लगभग 10 में से 1 को सीट मिली। एक आसान रास्ते का फ़ॉर्म साथ में ज़रूर भरें।",
+      "en": "In 2025, 1,80,422 students sat JEE Advanced for 18,160 IIT seats. Even among those who got that far, about 1 in 10 got a seat. Always apply to an easier path as well."
+    },
+    "coaching": "sathee",
+    "portal": {
+      "label": "jeemain.nta.nic.in",
+      "url": "https://jeemain.nta.nic.in/"
+    },
+    "source_urls": [
+      "https://jeemain.nta.nic.in/document/information-bulletin-2027/",
+      "https://jeeadv.ac.in/eligibility.html",
+      "https://jeeadv.ac.in/reports/2025.pdf",
+      "https://acad.iitb.ac.in/sites/default/files/Fee_Circular_for_UG_New_Entrants_2026-2027.pdf",
+      "https://acad.iitb.ac.in/sites/default/files/Remission_of_fees_UGandM.Sc_._students_2026%20Batch.pdf"
+    ],
+    "academic_year": "2027-28"
+  },
+  {
     "id": "iiser-bsms",
     "bucket": "science",
     "name": {
@@ -16,6 +140,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "IAT",
       "date": "2027-06-06",
       "apply_by": null
@@ -65,7 +190,28 @@
       "https://iiseradmission.in/fees"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027-28"
+    "academic_year": "2027-28",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": 2
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "PhD desh ya videsh mein, phir vaigyanik ya professor",
+      "hi": "PhD देश या विदेश में, फिर वैज्ञानिक या प्रोफ़ेसर",
+      "en": "A PhD in India or abroad, then scientist or professor"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "niser-msc",
@@ -84,6 +230,7 @@
     "min_percent_sc_st": 55,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NEST",
       "date": null,
       "apply_by": null
@@ -129,7 +276,28 @@
       "https://www.niser.ac.in/25admissions/fee_structure.php"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2025-26"
+    "academic_year": "2025-26",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": 2
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "PhD, ya BARC jaise sansthan ki bharti",
+      "hi": "PhD, या BARC जैसे संस्थान की भर्ती",
+      "en": "A PhD, or recruitment at institutes such as BARC"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "isi-bstat",
@@ -147,6 +315,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "ISI Admission Test",
       "date": null,
       "apply_by": null
@@ -191,7 +360,28 @@
       "https://admission.isical.ac.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 4 saal",
+      "hi": "3 से 4 साल",
+      "en": "3 to 4 years"
+    },
+    "next": {
+      "hl": "ISI se M.Stat, phir data science ya Indian Statistical Service",
+      "hi": "ISI से M.Stat, फिर डेटा साइंस या भारतीय सांख्यिकी सेवा",
+      "en": "An M.Stat at ISI, then data science or the Indian Statistical Service"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "cuet-bsc",
@@ -210,6 +400,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CUET (UG)",
       "date": null,
       "apply_by": null
@@ -278,7 +469,28 @@
       "https://cuet.nta.nic.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 ya 4 saal",
+      "hi": "3 या 4 साल",
+      "en": "3 or 4 years"
+    },
+    "next": {
+      "hl": "IIT JAM se MSc, ya B.Ed",
+      "hi": "IIT JAM से MSc, या B.Ed",
+      "en": "An MSc through IIT JAM, or a B.Ed"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "ignou-bsc",
@@ -297,6 +509,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "Direct admission",
       "date": null,
       "apply_by": null
@@ -335,7 +548,28 @@
       "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027 January"
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 6 saal, apni raftaar se",
+      "hi": "3 से 6 साल, अपनी रफ़्तार से",
+      "en": "3 to 6 years, at your own pace"
+    },
+    "next": {
+      "hl": "MSc, B.Ed ya graduate level ki sarkari bharti",
+      "hi": "MSc, B.Ed या ग्रेजुएट लेवल की सरकारी भर्ती",
+      "en": "An MSc, a B.Ed, or graduate-level government jobs"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "iitm-bs-data",
@@ -351,6 +585,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "IITM Qualifier",
       "date": null,
       "apply_by": "2027-01-29"
@@ -390,7 +625,28 @@
       "https://study.iitm.ac.in/ds/academics.html"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027 January"
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal BSc, 4 saal BS",
+      "hi": "3 साल BSc, 4 साल BS",
+      "en": "3 years for the BSc, 4 for the BS"
+    },
+    "next": {
+      "hl": "BS poora karke M.Tech ya data scientist ka kaam",
+      "hi": "BS पूरा करके M.Tech या डेटा साइंटिस्ट का काम",
+      "en": "Finish the BS, then an M.Tech or data scientist work"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "polytechnic-diploma",
@@ -406,6 +662,7 @@
     "min_percent_sc_st": 35,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "JEECUP / state counselling",
       "date": null,
       "apply_by": null
@@ -450,7 +707,28 @@
       "https://hstes.org.in/Documents/2026/Prospectus/Diploma-Prospectus-2026.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal",
+      "hi": "3 साल",
+      "en": "3 years"
+    },
+    "next": {
+      "hl": "Lateral entry se B.Tech ka doosra saal",
+      "hi": "लेटरल एंट्री से B.Tech का दूसरा साल",
+      "en": "Lateral entry into the second year of a B.Tech"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "nid-design",
@@ -466,6 +744,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NID DAT",
       "date": null,
       "apply_by": "2026-11-30"
@@ -518,7 +797,28 @@
       "https://admissions.nid.edu/NIDA2027/download/Fee_Structure_2027-28_Assam.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027-28"
+    "academic_year": "2027-28",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": null,
+      "max_age": 21,
+      "max_age_sc_st": 24,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal B.Des, 5.5 saal integrated M.Des",
+      "hi": "4 साल B.Des, 5.5 साल इंटीग्रेटेड M.Des",
+      "en": "4 years for the B.Des, 5.5 for the integrated M.Des"
+    },
+    "next": {
+      "hl": "Apna design studio ya badi company mein design lead",
+      "hi": "अपना डिज़ाइन स्टूडियो या बड़ी कंपनी में डिज़ाइन लीड",
+      "en": "Your own design studio, or design lead at a large company"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "nift-bdes",
@@ -534,6 +834,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NIFTEE",
       "date": null,
       "apply_by": "2026-11-21"
@@ -593,7 +894,28 @@
       "https://www.nift.ac.in/financial-aid"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027-28"
+    "academic_year": "2027-28",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": null,
+      "max_age": 23,
+      "max_age_sc_st": 28,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "Apna label, ya NIFT se masters",
+      "hi": "अपना लेबल, या NIFT से मास्टर्स",
+      "en": "Your own label, or a master’s at NIFT"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "aiims-nursing",
@@ -611,6 +933,7 @@
     "min_percent_sc_st": 50,
     "female_only": true,
     "exam": {
+      "apply_from": null,
       "code": "AIIMS B.Sc Nursing",
       "date": null,
       "apply_by": null
@@ -657,7 +980,28 @@
       "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2025-26"
+    "academic_year": "2025-26",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 17,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "MSc Nursing, phir teaching ya nursing superintendent",
+      "hi": "MSc नर्सिंग, फिर टीचिंग या नर्सिंग सुपरिंटेंडेंट",
+      "en": "An MSc in Nursing, then teaching or nursing superintendent"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "aiims-paramedical",
@@ -675,6 +1019,7 @@
     "min_percent_sc_st": 45,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "AIIMS B.Sc Paramedical",
       "date": null,
       "apply_by": null
@@ -721,7 +1066,112 @@
       "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2025-26"
+    "academic_year": "2025-26",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 17,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3.5 se 4 saal",
+      "hi": "3.5 से 4 साल",
+      "en": "3.5 to 4 years"
+    },
+    "next": {
+      "hl": "MSc, ya aspatal mein senior technologist",
+      "hi": "MSc, या अस्पताल में सीनियर टेक्नोलॉजिस्ट",
+      "en": "An MSc, or senior technologist in a hospital"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "neet-mbbs",
+    "bucket": "health",
+    "entry_level": "after_12",
+    "for_class_10_only": false,
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "male_only": false,
+    "distance": false,
+    "verified_on": "2026-12-25",
+    "tier": "ambitious",
+    "streams": [
+      "pcb"
+    ],
+    "name": {
+      "hl": "NEET se MBBS",
+      "hi": "NEET से MBBS",
+      "en": "MBBS through NEET"
+    },
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 17,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4.5 saal aur 1 saal internship",
+      "hi": "4.5 साल और 1 साल इंटर्नशिप",
+      "en": "4.5 years, then a 1-year internship"
+    },
+    "next": {
+      "hl": "Doctor ka kaam, ya NEET PG dekar specialist",
+      "hi": "डॉक्टर का काम, या NEET PG देकर स्पेशलिस्ट",
+      "en": "Practice as a doctor, or specialise through NEET PG"
+    },
+    "exam": {
+      "code": "NEET (UG)",
+      "date": null,
+      "apply_from": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "AIIMS and government medical colleges",
+        "place": "Every state",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Physics, Chemistry, Biology aur English ke saath 12vi karein aur NEET (UG) dein. 2027 ka form abhi nahi aaya hai. Marks aur umar ka niyam naye bulletin mein dekhein.",
+      "hi": "फ़िज़िक्स, केमिस्ट्री, बायोलॉजी और अंग्रेज़ी के साथ 12वीं करें और NEET (UG) दें। 2027 का फ़ॉर्म अभी नहीं आया है। अंक और उम्र का नियम नए बुलेटिन में देखें।",
+      "en": "Take physics, chemistry, biology and English in Class 12 and sit NEET (UG). The 2027 form is not out yet. Check the new bulletin for the marks and age rules."
+    },
+    "cost": {
+      "hl": "Sarkari aur private college ki fees mein bahut bada farak hai. Counselling mein college chunne se pehle uski poori fees zaroor dekhein.",
+      "hi": "सरकारी और निजी कॉलेज की फ़ीस में बहुत बड़ा फ़र्क़ है। काउंसलिंग में कॉलेज चुनने से पहले उसकी पूरी फ़ीस ज़रूर देखें।",
+      "en": "Government and private college fees are very far apart. Check the full fee before choosing a college in counselling."
+    },
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Sarkari ya private aspatal mein doctor, ya apna clinic.",
+      "hi": "सरकारी या निजी अस्पताल में डॉक्टर, या अपना क्लिनिक।",
+      "en": "Doctor in a government or private hospital, or your own clinic."
+    },
+    "reality": {
+      "hl": "2026 mein lagbhag 20 lakh ne NEET diya. Desh mein MBBS ki 1,39,864 seat hain, private college milakar, yaani lagbhag 14 mein se 1 ko seat. 11.21 lakh qualify hue, isliye qualify hona seat milna nahi hai. Baar baar drop lene se pehle nursing aur paramedical bhi dekhein.",
+      "hi": "2026 में लगभग 20 लाख ने NEET दिया। देश में MBBS की 1,39,864 सीट हैं, निजी कॉलेज मिलाकर, यानी लगभग 14 में से 1 को सीट। 11.21 लाख क्वालिफ़ाई हुए, इसलिए क्वालिफ़ाई होना सीट मिलना नहीं है। बार-बार ड्रॉप लेने से पहले नर्सिंग और पैरामेडिकल भी देखें।",
+      "en": "About 20 lakh sat NEET in 2026. India has 1,39,864 MBBS seats including private colleges, so about 1 in 14 gets one. 11.21 lakh qualified, so qualifying is not the same as getting a seat. Look at nursing and paramedical courses before taking drop after drop."
+    },
+    "coaching": "sathee",
+    "portal": {
+      "label": "neet.nta.nic.in",
+      "url": "https://neet.nta.nic.in/"
+    },
+    "source_urls": [
+      "https://neet.nta.nic.in/",
+      "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296130&reg=22&lang=1",
+      "https://www.aiims.edu/aiims/academic/aiims-syllabus/MBBS-schedule.pdf"
+    ],
+    "academic_year": "2026-27"
   },
   {
     "id": "icar-bsc-agri",
@@ -740,6 +1190,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
       "apply_by": null
@@ -794,7 +1245,28 @@
       "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 16,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "ICAR se MSc, phir ARS vaigyanik ya krishi adhikari",
+      "hi": "ICAR से MSc, फिर ARS वैज्ञानिक या कृषि अधिकारी",
+      "en": "An MSc through ICAR, then ARS scientist or agriculture officer"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "ndri-dairy",
@@ -813,6 +1285,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
       "apply_by": null
@@ -852,7 +1325,28 @@
       "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 16,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "M.Tech, ya apna dairy plant",
+      "hi": "M.Tech, या अपना डेयरी प्लांट",
+      "en": "An M.Tech, or a dairy plant of your own"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "icar-food-engg",
@@ -870,6 +1364,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CUET (ICAR-UG)",
       "date": null,
       "apply_by": null
@@ -914,7 +1409,28 @@
       "https://icar.org.in/sites/default/files/Circulars/CUET%20(ICAR-UG)%202026_IB_20260114.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 16,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "GATE se M.Tech, ya food safety adhikari",
+      "hi": "GATE से M.Tech, या फ़ूड सेफ़्टी अधिकारी",
+      "en": "An M.Tech through GATE, or food safety officer"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "clat-nlu",
@@ -930,6 +1446,7 @@
     "min_percent_sc_st": 40,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CLAT",
       "date": null,
       "apply_by": null
@@ -998,7 +1515,28 @@
       "https://consortiumofnlus.ac.in/clat-2027/ug-eligibility.html"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027-28"
+    "academic_year": "2027-28",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "LLM, judge ki pariksha ya company ka legal vibhag",
+      "hi": "LLM, जज की परीक्षा या कंपनी का लीगल विभाग",
+      "en": "An LLM, judicial exams or a company legal team"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "nda",
@@ -1014,6 +1552,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NDA & NA",
       "date": null,
       "apply_by": "2026-12-22"
@@ -1052,7 +1591,28 @@
       "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027"
+    "academic_year": "2027",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": null,
+      "max_age": 19,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal NDA, phir 1 saal academy",
+      "hi": "3 साल NDA, फिर 1 साल अकादमी",
+      "en": "3 years at NDA, then 1 year at an academy"
+    },
+    "next": {
+      "hl": "Lieutenant se shuruaat, aage promotion",
+      "hi": "लेफ़्टिनेंट से शुरुआत, आगे प्रमोशन",
+      "en": "Start as a Lieutenant, with promotions ahead"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "iti-trade",
@@ -1068,6 +1628,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "Merit based",
       "date": null,
       "apply_by": null
@@ -1120,7 +1681,28 @@
       "https://dgt.gov.in/en"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": 14,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "6 mahine se 2 saal",
+      "hi": "6 महीने से 2 साल",
+      "en": "6 months to 2 years"
+    },
+    "next": {
+      "hl": "Apprenticeship, phir polytechnic ka doosra saal",
+      "hi": "अप्रेंटिसशिप, फिर पॉलिटेक्निक का दूसरा साल",
+      "en": "An apprenticeship, then the second year of a polytechnic"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "cipet-dpt",
@@ -1136,6 +1718,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CIPET JEE",
       "date": null,
       "apply_by": null
@@ -1185,7 +1768,28 @@
       "https://www.cipet.gov.in/academics/diplomaprograms_dpt.php"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2025-26"
+    "academic_year": "2025-26",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal",
+      "hi": "3 साल",
+      "en": "3 years"
+    },
+    "next": {
+      "hl": "Lateral entry se B.Tech, ya CIPET ka post diploma",
+      "hi": "लेटरल एंट्री से B.Tech, या CIPET का पोस्ट डिप्लोमा",
+      "en": "Lateral entry to a B.Tech, or a CIPET post diploma"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "nchm-hotel",
@@ -1201,6 +1805,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NCHM JEE",
       "date": null,
       "apply_by": null
@@ -1240,7 +1845,28 @@
       "https://nchm.gov.in/sites/default/files/2025-12/NCHM-JEE%202026%20Brochure.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal, chautha saal Honours",
+      "hi": "3 साल, चौथा साल ऑनर्स",
+      "en": "3 years, with an optional fourth for Honours"
+    },
+    "next": {
+      "hl": "Hotel manager, ya apna restaurant",
+      "hi": "होटल मैनेजर, या अपना रेस्टोरेंट",
+      "en": "Hotel manager, or a restaurant of your own"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "rie-bed",
@@ -1260,6 +1886,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "NCERT CEE",
       "date": null,
       "apply_by": null
@@ -1309,7 +1936,28 @@
       "https://cee.ncert.gov.in/upload/info/FAQs.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "CTET, phir sarkari school ki bharti",
+      "hi": "CTET, फिर सरकारी स्कूल की भर्ती",
+      "en": "CTET, then government school recruitment"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "cuet-ba-bcom",
@@ -1328,6 +1976,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "CUET (UG)",
       "date": null,
       "apply_by": null
@@ -1386,7 +2035,28 @@
       "https://cuet.nta.nic.in/"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2026-27"
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 ya 4 saal",
+      "hi": "3 या 4 साल",
+      "en": "3 or 4 years"
+    },
+    "next": {
+      "hl": "UPSC, bank PO, MBA ya law",
+      "hi": "UPSC, बैंक PO, MBA या लॉ",
+      "en": "UPSC, bank PO, an MBA or law"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   },
   {
     "id": "ignou-ba",
@@ -1402,6 +2072,7 @@
     "min_percent_sc_st": null,
     "female_only": false,
     "exam": {
+      "apply_from": null,
       "code": "Direct admission",
       "date": null,
       "apply_by": null
@@ -1440,6 +2111,1919 @@
       "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
     ],
     "verified_on": "2026-12-25",
-    "academic_year": "2027 January"
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 6 saal, apni raftaar se",
+      "hi": "3 से 6 साल, अपनी रफ़्तार से",
+      "en": "3 to 6 years, at your own pace"
+    },
+    "next": {
+      "hl": "MA, B.Ed ya graduate level ki sarkari bharti",
+      "hi": "MA, B.Ed या ग्रेजुएट लेवल की सरकारी भर्ती",
+      "en": "An MA, a B.Ed, or graduate-level government jobs"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "iisc-bs",
+    "bucket": "science",
+    "name": {
+      "hl": "IISc Bengaluru se BS (Research)",
+      "hi": "IISc बेंगलुरु से BS (Research)",
+      "en": "BS (Research) at IISc Bengaluru"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": 60,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "IAT / JEE Advanced",
+      "date": "2027-06-06",
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Indian Institute of Science",
+        "place": "Bengaluru",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Physics, Chemistry aur Maths ke saath 12vi mein 60% layein, phir IAT ya JEE Advanced dein. Pichhle do saal mein 12vi pass hona zaroori hai.",
+      "hi": "फ़िज़िक्स, केमिस्ट्री और गणित के साथ 12वीं में 60% लाएँ, फिर IAT या JEE Advanced दें। पिछले दो साल में 12वीं पास होना ज़रूरी है।",
+      "en": "Score 60% in Class 12 with physics, chemistry and maths, then sit the IAT or JEE Advanced. You must have passed within the last two years."
+    },
+    "cost": {
+      "hl": "2026-27 mein tuition ₹80,000 saalana hai. SC/ST aur PwD ke liye tuition maaf hai. Hostel alag hai.",
+      "hi": "2026-27 में ट्यूशन ₹80,000 सालाना है। SC/ST और PwD के लिए ट्यूशन माफ़ है। हॉस्टल अलग है।",
+      "en": "Tuition is ₹80,000 a year in 2026-27, waived for SC/ST and PwD students. The hostel is extra."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "medium",
+    "future": {
+      "hl": "Research lab, deep tech company, aur videsh mein PhD.",
+      "hi": "रिसर्च लैब, डीप टेक कंपनी, और विदेश में PhD।",
+      "en": "Research labs, deep-tech companies, and a PhD abroad."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "bs-ug.iisc.ac.in",
+      "url": "https://bs-ug.iisc.ac.in/"
+    },
+    "source_urls": [
+      "https://bs-ug.iisc.ac.in/admissions/selection-process",
+      "https://iisc.ac.in/wp-content/uploads/2026/04/Circular-Fee-Structure-AY-2026-27.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": 2
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "IISc ya videsh se PhD",
+      "hi": "IISc या विदेश से PhD",
+      "en": "A PhD at IISc or abroad"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "uceed-bdes",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "IIT se B.Des (UCEED)",
+      "hi": "IIT से B.Des (UCEED)",
+      "en": "B.Des at an IIT through UCEED"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "UCEED",
+      "date": null,
+      "apply_by": "2026-11-10"
+    },
+    "institutes": [
+      {
+        "name": "IIT Delhi",
+        "place": "New Delhi",
+        "state": "delhi"
+      },
+      {
+        "name": "IIT Indore",
+        "place": "Indore",
+        "state": "mp"
+      },
+      {
+        "name": "IIT Bombay",
+        "place": "Mumbai",
+        "state": "other"
+      },
+      {
+        "name": "IIT Hyderabad",
+        "place": "Hyderabad",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi. UCEED 2027 ka form band ho gaya hai aur exam 17 January 2027 ko hai. Agle saal ke liye drawing aur design soch ki taiyari karein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं। UCEED 2027 का फ़ॉर्म बंद हो गया है और परीक्षा 17 जनवरी 2027 को है। अगले साल के लिए ड्रॉइंग और डिज़ाइन सोच की तैयारी करें।",
+      "en": "Any Class 12 stream. The UCEED 2027 form has closed and the exam is on 17 January 2027. For next year, practise drawing and design thinking."
+    },
+    "cost": {
+      "hl": "Exam fees ₹4,000 thi, ladkiyon aur SC/ST ke liye ₹2,000. Course ki fees har IIT ke portal par dekhein.",
+      "hi": "परीक्षा फ़ीस ₹4,000 थी, लड़कियों और SC/ST के लिए ₹2,000। कोर्स की फ़ीस हर IIT के पोर्टल पर देखें।",
+      "en": "The exam fee was ₹4,000, or ₹2,000 for girls and SC/ST. Check each IIT’s portal for the course fee."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "App, product, gaadi aur game design ka kaam.",
+      "hi": "ऐप, प्रोडक्ट, गाड़ी और गेम डिज़ाइन का काम।",
+      "en": "App, product, vehicle and game design work."
+    },
+    "coaching": "design",
+    "portal": {
+      "label": "uceed.iitb.ac.in",
+      "url": "https://www.uceed.iitb.ac.in/"
+    },
+    "source_urls": [
+      "https://www.uceed.iitb.ac.in/2027/assets/downloads/docs/UCEED2027_Information_Brochure.pdf",
+      "https://www.uceed.iitb.ac.in/2027/eligibility-exam.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027-28",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": null,
+      "max_age": 24,
+      "max_age_sc_st": 29,
+      "max_gap": 1
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "IIT se M.Des, ya apna startup",
+      "hi": "IIT से M.Des, या अपना स्टार्टअप",
+      "en": "An M.Des at an IIT, or a startup"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "iim-ipm",
+    "bucket": "business",
+    "name": {
+      "hl": "IIM se 5 saal ka management (IPM)",
+      "hi": "IIM से 5 साल का मैनेजमेंट (IPM)",
+      "en": "Five-year management programme at an IIM"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "IPMAT",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IIM Indore",
+        "place": "Indore",
+        "state": "mp"
+      },
+      {
+        "name": "IIM Rohtak",
+        "place": "Rohtak",
+        "state": "haryana"
+      },
+      {
+        "name": "IIM Ranchi",
+        "place": "Ranchi",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi ke baad IPMAT exam dein, jismein maths aur English ke sawaal hote hain. 2026 mein 2024 ya uske baad ke 12vi pass hi patra the. Naye niyam portal par dekhein.",
+      "hi": "12वीं के बाद IPMAT परीक्षा दें, जिसमें गणित और अंग्रेज़ी के सवाल होते हैं। 2026 में 2024 या उसके बाद के 12वीं पास ही पात्र थे। नए नियम पोर्टल पर देखें।",
+      "en": "Sit the IPMAT after Class 12, with maths and English questions. In 2026 only those who passed in 2024 or later could apply. Check the portal for new rules."
+    },
+    "cost": {
+      "hl": "Bahut mehenga hai. IIM Indore mein pehle 3 saal ₹6,00,000 saalana hai. Admission se pehle education loan aur scholarship zaroor dekhein.",
+      "hi": "बहुत महँगा है। IIM इंदौर में पहले 3 साल ₹6,00,000 सालाना है। दाख़िले से पहले एजुकेशन लोन और छात्रवृत्ति ज़रूर देखें।",
+      "en": "Very costly. IIM Indore charges ₹6,00,000 a year for the first 3 years. Look into an education loan and scholarships first."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Indore",
+      "इंदौर"
+    ],
+    "fee_level": "high",
+    "future": {
+      "hl": "Company mein management, consulting, finance, ya apna business.",
+      "hi": "कंपनी में मैनेजमेंट, कंसल्टिंग, फ़ाइनेंस, या अपना बिज़नेस।",
+      "en": "Company management, consulting, finance, or your own business."
+    },
+    "coaching": "maths",
+    "portal": {
+      "label": "iimidr.ac.in",
+      "url": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/"
+    },
+    "source_urls": [
+      "https://iimidr.ac.in/wp-content/uploads/2026/01/AdmissionProcedure_IPM-2026-31_-Domestic-Applicants.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": null,
+      "max_age": 20,
+      "max_age_sc_st": 25,
+      "max_gap": 2
+    },
+    "duration": {
+      "hl": "5 saal",
+      "hi": "5 साल",
+      "en": "5 years"
+    },
+    "next": {
+      "hl": "Isi course se MBA degree bhi",
+      "hi": "इसी कोर्स से MBA डिग्री भी",
+      "en": "The same course also gives an MBA"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ca-foundation",
+    "bucket": "business",
+    "name": {
+      "hl": "Chartered Accountant (CA)",
+      "hi": "चार्टर्ड अकाउंटेंट (CA)",
+      "en": "Chartered Accountant (CA)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "CA Foundation",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "ICAI branches",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "10vi ke baad hi register kar sakte hain, aur 12vi ka exam dekar CA Foundation dete hain. Exam January, May aur September mein hota hai. 4 mahine pehle register karein.",
+      "hi": "10वीं के बाद ही रजिस्टर कर सकते हैं, और 12वीं की परीक्षा देकर CA Foundation देते हैं। परीक्षा जनवरी, मई और सितंबर में होती है। 4 महीने पहले रजिस्टर करें।",
+      "en": "You can register after Class 10 and sit CA Foundation once you have taken Class 12. Exams are in January, May and September. Register 4 months ahead."
+    },
+    "cost": {
+      "hl": "Foundation ki registration fees ₹9,000 hai, jismein kitabein shamil hain. January 2027 ki exam fees ₹1,500 hai. Aage ke star ki fees alag hai.",
+      "hi": "Foundation की रजिस्ट्रेशन फ़ीस ₹9,000 है, जिसमें किताबें शामिल हैं। जनवरी 2027 की परीक्षा फ़ीस ₹1,500 है। आगे के स्तर की फ़ीस अलग है।",
+      "en": "Foundation registration is ₹9,000, including study books. The January 2027 exam fee is ₹1,500. Later levels cost extra."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Audit, tax, company finance, ya apni CA practice.",
+      "hi": "ऑडिट, टैक्स, कंपनी फ़ाइनेंस, या अपनी CA प्रैक्टिस।",
+      "en": "Audit, tax, company finance, or your own CA practice."
+    },
+    "coaching": "maths",
+    "portal": {
+      "label": "icai.org",
+      "url": "https://www.icai.org/"
+    },
+    "source_urls": [
+      "https://icai-call-sahayata.icai.org/assets/pdf/FAQs_on_CA_Course.pdf",
+      "https://resource.cdn.icai.org/94359exam-aps6372-stu-iff-jan2027.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "Kam se kam 4 saal, 3 star",
+      "hi": "कम से कम 4 साल, 3 स्तर",
+      "en": "At least 4 years, across 3 levels"
+    },
+    "next": {
+      "hl": "Intermediate, articleship aur Final",
+      "hi": "Intermediate, आर्टिकलशिप और Final",
+      "en": "Intermediate, articleship and Final"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "cs-cseet",
+    "bucket": "business",
+    "name": {
+      "hl": "Company Secretary (CS)",
+      "hi": "कंपनी सेक्रेटरी (CS)",
+      "en": "Company Secretary (CS)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "CSEET",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "ICSI offices",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi ke baad CSEET entrance exam dein, phir Executive aur Professional star karein. CSEET ka tareeka June 2026 se badla hai, naya syllabus portal par dekhein.",
+      "hi": "12वीं के बाद CSEET प्रवेश परीक्षा दें, फिर Executive और Professional स्तर करें। CSEET का तरीक़ा जून 2026 से बदला है, नया सिलेबस पोर्टल पर देखें।",
+      "en": "Sit the CSEET entrance after Class 12, then the Executive and Professional levels. CSEET changed from June 2026, so check the new syllabus on the portal."
+    },
+    "cost": {
+      "hl": "April 2026 ki fees soochi mein CSEET ₹7,500 hai, SC/ST ke liye 50% chhoot. Aage ke star ki fees alag hai.",
+      "hi": "अप्रैल 2026 की फ़ीस सूची में CSEET ₹7,500 है, SC/ST के लिए 50% छूट। आगे के स्तर की फ़ीस अलग है।",
+      "en": "The April 2026 fee list puts CSEET at ₹7,500, with 50% off for SC/ST. Later levels cost extra."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Company mein kanooni aur board ka kaam, ya apni practice.",
+      "hi": "कंपनी में क़ानूनी और बोर्ड का काम, या अपनी प्रैक्टिस।",
+      "en": "Legal and board work in companies, or your own practice."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "icsi.edu",
+      "url": "https://www.icsi.edu/"
+    },
+    "source_urls": [
+      "https://www.icsi.edu/media/webmodules/STUDENT_SERVICE/Fee_Structure.pdf",
+      "https://www.icsi.edu/media/webmodules/ANNOUNCEMENT_RESTRUCTURED_CSEET.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "Lagbhag 3 se 4 saal",
+      "hi": "लगभग 3 से 4 साल",
+      "en": "About 3 to 4 years"
+    },
+    "next": {
+      "hl": "Saath mein LLB karne se avsar badhte hain",
+      "hi": "साथ में LLB करने से अवसर बढ़ते हैं",
+      "en": "An LLB alongside opens more doors"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "imu-marine",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "Merchant Navy: B.Tech Marine Engineering",
+      "hi": "मर्चेंट नेवी: B.Tech मरीन इंजीनियरिंग",
+      "en": "Merchant Navy: B.Tech Marine Engineering"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": 60,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "IMU CET",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Indian Maritime University",
+        "place": "Kolkata, Mumbai",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein Physics, Chemistry, Maths mein 60% aur English mein 50% layein, phir IMU CET dein. Aankh aur sharir ki medical jaanch pehle karwa lein.",
+      "hi": "12वीं में फ़िज़िक्स, केमिस्ट्री, गणित में 60% और अंग्रेज़ी में 50% लाएँ, फिर IMU CET दें। आँख और शरीर की मेडिकल जाँच पहले करवा लें।",
+      "en": "Score 60% in physics, chemistry and maths and 50% in English, then sit the IMU CET. Get the eye and medical check done early."
+    },
+    "cost": {
+      "hl": "Yeh mehenga course hai. Is saal ki fees IMU ke portal par dekhein.",
+      "hi": "यह महँगा कोर्स है। इस साल की फ़ीस IMU के पोर्टल पर देखें।",
+      "en": "This is a costly course. Check the IMU portal for this year’s fee."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "high",
+    "future": {
+      "hl": "Jahaz par engineer, port aur shipyard ka kaam.",
+      "hi": "जहाज़ पर इंजीनियर, पोर्ट और शिपयार्ड का काम।",
+      "en": "Ship’s engineer, port and shipyard work."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "imu.edu.in",
+      "url": "https://www.imu.edu.in/"
+    },
+    "source_urls": [
+      "https://www.imu.edu.in/imunew/course-programs?course=2"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Current course page",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "Competency pariksha dekar Chief Engineer tak",
+      "hi": "कॉम्पिटेंसी परीक्षा देकर चीफ़ इंजीनियर तक",
+      "en": "Competency exams, up to Chief Engineer"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ncet-itep",
+    "bucket": "skill",
+    "name": {
+      "hl": "4 saal mein degree aur B.Ed (ITEP)",
+      "hi": "4 साल में डिग्री और B.Ed (ITEP)",
+      "en": "Degree and B.Ed in 4 years (ITEP)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": 50,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "NCET",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Central and state universities, IITs, NITs",
+        "place": "Several states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein 50% layein aur NTA ka NCET exam dein. NCET mein umar ki seema nahi hai, par university apna niyam rakh sakti hai.",
+      "hi": "12वीं में 50% लाएँ और NTA की NCET परीक्षा दें। NCET में उम्र की सीमा नहीं है, पर विश्वविद्यालय अपना नियम रख सकता है।",
+      "en": "Score 50% in Class 12 and sit the NCET by NTA. NCET has no age limit, though a university may set its own."
+    },
+    "cost": {
+      "hl": "Fees har university ki alag hai. Counselling se pehle us university ke portal par dekhein.",
+      "hi": "फ़ीस हर विश्वविद्यालय की अलग है। काउंसलिंग से पहले उस विश्वविद्यालय के पोर्टल पर देखें।",
+      "en": "Fees differ by university. Check that university’s portal before counselling."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Sarkari aur private school mein teacher.",
+      "hi": "सरकारी और निजी स्कूल में शिक्षक।",
+      "en": "Teaching in government and private schools."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "exams.nta.nic.in/ncet",
+      "url": "https://exams.nta.nic.in/ncet/"
+    },
+    "source_urls": [
+      "https://ncte.gov.in/website/PDF/ITEP/NTA-NCET-2025.pdf",
+      "https://exams.nta.nic.in/ncet/"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "CTET ya state TET, phir bharti pariksha",
+      "hi": "CTET या स्टेट TET, फिर भर्ती परीक्षा",
+      "en": "CTET or a state TET, then recruitment exams"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "jnu-languages",
+    "bucket": "skill",
+    "name": {
+      "hl": "JNU se videshi bhasha mein BA (Hons)",
+      "hi": "JNU से विदेशी भाषा में BA (Hons)",
+      "en": "BA (Hons) in a foreign language at JNU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "CUET (UG)",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Jawaharlal Nehru University",
+        "place": "New Delhi",
+        "state": "delhi"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi karke CUET (UG) dein. Japanese, Chinese, German, French jaisi bhasha seekhte hain. 80% seat isi saal ya pichhle saal ke 12vi pass ke liye hain.",
+      "hi": "किसी भी स्ट्रीम से 12वीं करके CUET (UG) दें। जापानी, चीनी, जर्मन, फ़्रेंच जैसी भाषा सीखते हैं। 80% सीट इसी साल या पिछले साल के 12वीं पास के लिए हैं।",
+      "en": "Take CUET (UG) from any Class 12 stream. You learn a language such as Japanese, Chinese, German or French. 80% of seats are for those who passed this year or last year."
+    },
+    "cost": {
+      "hl": "Kam kharcha hai. 2026-27 ke prospectus mein har semester activity fees ₹2,500, development ₹1,000 aur exam ₹1,000 likhi hai. Tuition aur hostel alag hain.",
+      "hi": "कम ख़र्च है। 2026-27 के प्रॉस्पेक्टस में हर सेमेस्टर एक्टिविटी फ़ीस ₹2,500, डेवलपमेंट ₹1,000 और परीक्षा ₹1,000 लिखी है। ट्यूशन और हॉस्टल अलग हैं।",
+      "en": "Low cost. The 2026-27 prospectus lists ₹2,500 activity, ₹1,000 development and ₹1,000 exam fees a semester. Tuition and hostel are separate."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Anuvaadak, tour guide, embassy aur videshi company ka kaam.",
+      "hi": "अनुवादक, टूर गाइड, दूतावास और विदेशी कंपनी का काम।",
+      "en": "Translator, tour guide, embassy and foreign-company work."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "jnuee.jnu.ac.in",
+      "url": "https://jnuee.jnu.ac.in/"
+    },
+    "source_urls": [
+      "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-UG-COP-2026-27.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": 1
+    },
+    "duration": {
+      "hl": "3 ya 4 saal",
+      "hi": "3 या 4 साल",
+      "en": "3 or 4 years"
+    },
+    "next": {
+      "hl": "MA, ya us desh ki scholarship",
+      "hi": "MA, या उस देश की छात्रवृत्ति",
+      "en": "An MA, or a scholarship to that country"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "pgimer-nursing",
+    "bucket": "health",
+    "name": {
+      "hl": "PGIMER Chandigarh se B.Sc Nursing",
+      "hi": "PGIMER चंडीगढ़ से B.Sc नर्सिंग",
+      "en": "B.Sc Nursing at PGIMER Chandigarh"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcb"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": true,
+    "exam": {
+      "apply_from": null,
+      "code": "PGIMER B.Sc Nursing",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "PGIMER",
+        "place": "Chandigarh",
+        "state": "punjab"
+      }
+    ],
+    "todo": {
+      "hl": "Yeh course ladkiyon ke liye hai, umar 17 se 25 saal. 12vi mein Physics, Chemistry, Biology aur English zaroori hai, phir PGIMER ka entrance exam.",
+      "hi": "यह कोर्स लड़कियों के लिए है, उम्र 17 से 25 साल। 12वीं में फ़िज़िक्स, केमिस्ट्री, बायोलॉजी और अंग्रेज़ी ज़रूरी है, फिर PGIMER की प्रवेश परीक्षा।",
+      "en": "This course is for women aged 17 to 25. You need physics, chemistry, biology and English in Class 12, then the PGIMER entrance exam."
+    },
+    "cost": {
+      "hl": "Fees is saal ke prospectus mein dekhein. Form aam taur par May-June mein aata hai.",
+      "hi": "फ़ीस इस साल के प्रॉस्पेक्टस में देखें। फ़ॉर्म आम तौर पर मई-जून में आता है।",
+      "en": "See this year’s prospectus for the fee. The form usually comes out in May or June."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Bade sarkari aspatal mein nursing officer.",
+      "hi": "बड़े सरकारी अस्पताल में नर्सिंग ऑफ़िसर।",
+      "en": "Nursing officer in a large government hospital."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "pgimer.edu.in",
+      "url": "https://pgimer.edu.in/"
+    },
+    "source_urls": [
+      "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/Page_Data.jsp?dep_id=48"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "Course page",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 17,
+      "max_age": 25,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "MSc Nursing ya nurse practitioner",
+      "hi": "MSc नर्सिंग या नर्स प्रैक्टिशनर",
+      "en": "An MSc in Nursing, or nurse practitioner"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "svnirtar-physio",
+    "bucket": "health",
+    "name": {
+      "hl": "Sarkari sansthan se physiotherapy (BPT, BOT)",
+      "hi": "सरकारी संस्थान से फ़िज़ियोथेरेपी (BPT, BOT)",
+      "en": "Physiotherapy (BPT, BOT) at a national institute"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcb"
+    ],
+    "min_percent": 50,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "SVNIRTAR CET",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "SVNIRTAR",
+        "place": "Cuttack",
+        "state": "other"
+      },
+      {
+        "name": "NILD",
+        "place": "Kolkata",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein Physics, Chemistry, Biology aur English ke saath 50% layein aur ek CET exam dein. Umar ki upari seema nahi hai.",
+      "hi": "12वीं में फ़िज़िक्स, केमिस्ट्री, बायोलॉजी और अंग्रेज़ी के साथ 50% लाएँ और एक CET परीक्षा दें। उम्र की ऊपरी सीमा नहीं है।",
+      "en": "Score 50% in Class 12 with physics, chemistry, biology and English, and sit one CET. There is no upper age limit."
+    },
+    "cost": {
+      "hl": "CET 2026 ki form fees ₹1,500 thi, SC/ST aur EWS ke liye ₹1,100. Course ki fees prospectus mein dekhein.",
+      "hi": "CET 2026 की फ़ॉर्म फ़ीस ₹1,500 थी, SC/ST और EWS के लिए ₹1,100। कोर्स की फ़ीस प्रॉस्पेक्टस में देखें।",
+      "en": "The CET 2026 form fee was ₹1,500, or ₹1,100 for SC/ST and EWS. See the prospectus for the course fee."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Aspatal, khel team aur rehabilitation centre mein physiotherapist, ya apna clinic.",
+      "hi": "अस्पताल, खेल टीम और रिहैबिलिटेशन सेंटर में फ़िज़ियोथेरेपिस्ट, या अपना क्लिनिक।",
+      "en": "Physiotherapist in hospitals, sports teams and rehabilitation centres, or your own clinic."
+    },
+    "coaching": "ncert",
+    "portal": {
+      "label": "admission.svnirtar.nic.in",
+      "url": "https://admission.svnirtar.nic.in/"
+    },
+    "source_urls": [
+      "https://admission.svnirtar.nic.in/cet_data/documents/CET_2026.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "ambitious",
+    "entry_rule": {
+      "age": "none",
+      "min_age": 17,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "Lagbhag 4.5 saal",
+      "hi": "लगभग 4.5 साल",
+      "en": "About 4.5 years"
+    },
+    "next": {
+      "hl": "MPT karke specialist",
+      "hi": "MPT करके स्पेशलिस्ट",
+      "en": "An MPT, to specialise"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "iitm-bs-electronics",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "IIT Madras ka BS Electronic Systems",
+      "hi": "IIT मद्रास का BS इलेक्ट्रॉनिक सिस्टम्स",
+      "en": "IIT Madras BS in Electronic Systems"
+    },
+    "entry_level": "after_12",
+    "streams": [
+      "pcm"
+    ],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "IITM Qualifier",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IIT Madras",
+        "place": "Online and labs",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein Physics aur Maths hona chahiye, umar ki seema nahi aur JEE zaroori nahi. Qualifier process pass karke admission milta hai. Lab ke liye campus jaana padta hai.",
+      "hi": "12वीं में फ़िज़िक्स और गणित होना चाहिए, उम्र की सीमा नहीं और JEE ज़रूरी नहीं। क्वालिफ़ायर प्रोसेस पास करके दाख़िला मिलता है। लैब के लिए कैंपस जाना पड़ता है।",
+      "en": "You need physics and maths in Class 12, with no age limit and no JEE. Admission is through a qualifier process. Labs need visits to campus."
+    },
+    "cost": {
+      "hl": "Form fees ₹4,000 hai, SC/ST aur PwD ke liye ₹2,000. Course ki fees portal par dekhein, kam aay par chhoot milti hai.",
+      "hi": "फ़ॉर्म फ़ीस ₹4,000 है, SC/ST और PwD के लिए ₹2,000। कोर्स की फ़ीस पोर्टल पर देखें, कम आय पर छूट मिलती है।",
+      "en": "The form fee is ₹4,000, or ₹2,000 for SC/ST and PwD. Check the portal for course fees; lower incomes get concessions."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Chip, embedded aur electronics company ka kaam.",
+      "hi": "चिप, एम्बेडेड और इलेक्ट्रॉनिक्स कंपनी का काम।",
+      "en": "Chip, embedded and electronics company work."
+    },
+    "coaching": "maths",
+    "portal": {
+      "label": "study.iitm.ac.in/es",
+      "url": "https://study.iitm.ac.in/es/"
+    },
+    "source_urls": [
+      "https://study.iitm.ac.in/es/admissions.html"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal",
+      "hi": "4 साल",
+      "en": "4 years"
+    },
+    "next": {
+      "hl": "GATE se M.Tech",
+      "hi": "GATE से M.Tech",
+      "en": "An M.Tech through GATE"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-bcom",
+    "bucket": "business",
+    "name": {
+      "hl": "IGNOU se ghar baithe B.Com",
+      "hi": "IGNOU से घर बैठे B.Com",
+      "en": "B.Com from home with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Fees ₹5,000 prati saal, 3 saal ki kul ₹15,000. Registration ka kharcha alag ho sakta hai.",
+      "hi": "फ़ीस ₹5,000 प्रति साल, 3 साल की कुल ₹15,000। पंजीकरण का ख़र्च अलग हो सकता है।",
+      "en": "₹5,000 a year, or ₹15,000 for 3 years. Registration charges may be extra."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Accounts, GST, bank aur dukaan ka hisaab.",
+      "hi": "अकाउंट्स, GST, बैंक और दुकान का हिसाब।",
+      "en": "Accounts, GST, banking and running a shop’s books."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 6 saal, apni raftaar se",
+      "hi": "3 से 6 साल, अपनी रफ़्तार से",
+      "en": "3 to 6 years, at your own pace"
+    },
+    "next": {
+      "hl": "M.Com, bank pariksha, ya saath mein CA/CS",
+      "hi": "M.Com, बैंक परीक्षा, या साथ में CA/CS",
+      "en": "An M.Com, bank exams, or CA/CS alongside"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-bba",
+    "bucket": "business",
+    "name": {
+      "hl": "IGNOU se ghar baithe BBA",
+      "hi": "IGNOU से घर बैठे BBA",
+      "en": "BBA from home with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Fees ₹10,500 prati saal, 3 saal ki kul ₹31,500.",
+      "hi": "फ़ीस ₹10,500 प्रति साल, 3 साल की कुल ₹31,500।",
+      "en": "₹10,500 a year, or ₹31,500 for 3 years."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Office, sales, HR, ya apna business sambhalna.",
+      "hi": "ऑफ़िस, सेल्स, HR, या अपना बिज़नेस सँभालना।",
+      "en": "Office, sales and HR work, or running your own business."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 6 saal, apni raftaar se",
+      "hi": "3 से 6 साल, अपनी रफ़्तार से",
+      "en": "3 to 6 years, at your own pace"
+    },
+    "next": {
+      "hl": "CAT ya CMAT dekar MBA",
+      "hi": "CAT या CMAT देकर MBA",
+      "en": "An MBA through CAT or CMAT"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-bca",
+    "bucket": "design_tech",
+    "name": {
+      "hl": "IGNOU se BCA (computer)",
+      "hi": "IGNOU से BCA (कंप्यूटर)",
+      "en": "BCA (computing) with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Fees ₹8,300 prati semester, poore course ki ₹49,800. Computer ka intezaam chahiye.",
+      "hi": "फ़ीस ₹8,300 प्रति सेमेस्टर, पूरे कोर्स की ₹49,800। कंप्यूटर का इंतज़ाम चाहिए।",
+      "en": "₹8,300 a semester, or ₹49,800 for the whole course. You will need access to a computer."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Website, software testing aur IT support ka kaam.",
+      "hi": "वेबसाइट, सॉफ़्टवेयर टेस्टिंग और IT सपोर्ट का काम।",
+      "en": "Website, software testing and IT support work."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 se 6 saal, apni raftaar se",
+      "hi": "3 से 6 साल, अपनी रफ़्तार से",
+      "en": "3 to 6 years, at your own pace"
+    },
+    "next": {
+      "hl": "NIMCET dekar MCA",
+      "hi": "NIMCET देकर MCA",
+      "en": "An MCA through NIMCET"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-dairy",
+    "bucket": "agriculture",
+    "name": {
+      "hl": "IGNOU se Dairy Technology diploma",
+      "hi": "IGNOU से डेयरी टेक्नोलॉजी डिप्लोमा",
+      "en": "Dairy Technology diploma with IGNOU"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Poore diploma ki fees ₹15,200 hai.",
+      "hi": "पूरे डिप्लोमा की फ़ीस ₹15,200 है।",
+      "en": "The whole diploma costs ₹15,200."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Doodh collection centre, dairy plant, ya ghar ki dairy ko badhana.",
+      "hi": "दूध कलेक्शन सेंटर, डेयरी प्लांट, या घर की डेयरी को बढ़ाना।",
+      "en": "Milk collection centres, dairy plants, or growing the family dairy."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 3 saal, apni raftaar se",
+      "hi": "1 से 3 साल, अपनी रफ़्तार से",
+      "en": "1 to 3 years, at your own pace"
+    },
+    "next": {
+      "hl": "Dairy udyog ke liye bank loan ki yojana",
+      "hi": "डेयरी उद्योग के लिए बैंक लोन की योजना",
+      "en": "A bank-loan plan for a dairy business"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-childcare",
+    "bucket": "skill",
+    "name": {
+      "hl": "Bachpan shiksha diploma (IGNOU DECE)",
+      "hi": "बचपन शिक्षा डिप्लोमा (IGNOU DECE)",
+      "en": "Early childhood education diploma (IGNOU DECE)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Poore diploma ki fees ₹4,000 hai.",
+      "hi": "पूरे डिप्लोमा की फ़ीस ₹4,000 है।",
+      "en": "The whole diploma costs ₹4,000."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Play school, creche, ya apna bachchon ka centre.",
+      "hi": "प्ले स्कूल, क्रेच, या अपना बच्चों का सेंटर।",
+      "en": "Play schools, crèches, or a children’s centre of your own."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 3 saal, apni raftaar se",
+      "hi": "1 से 3 साल, अपनी रफ़्तार से",
+      "en": "1 to 3 years, at your own pace"
+    },
+    "next": {
+      "hl": "BA, phir nursery teacher ki training",
+      "hi": "BA, फिर नर्सरी टीचर की ट्रेनिंग",
+      "en": "A BA, then nursery teacher training"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "ignou-nutrition",
+    "bucket": "health",
+    "name": {
+      "hl": "Poshan aur swasthya shiksha diploma (IGNOU DNHE)",
+      "hi": "पोषण और स्वास्थ्य शिक्षा डिप्लोमा (IGNOU DNHE)",
+      "en": "Nutrition and health education diploma (IGNOU DNHE)"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "IGNOU regional centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Kisi bhi stream se 12vi pass kaafi hai. Entrance exam nahi hai, online form bharein.",
+      "hi": "किसी भी स्ट्रीम से 12वीं पास काफ़ी है। प्रवेश परीक्षा नहीं है, ऑनलाइन फ़ॉर्म भरें।",
+      "en": "A Class 12 pass in any stream is enough. There is no entrance exam; apply online."
+    },
+    "cost": {
+      "hl": "Poore diploma ki fees ₹4,000 hai.",
+      "hi": "पूरे डिप्लोमा की फ़ीस ₹4,000 है।",
+      "en": "The whole diploma costs ₹4,000."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "Swasthya NGO, school aur gaon ke poshan karyakram ka kaam.",
+      "hi": "स्वास्थ्य NGO, स्कूल और गाँव के पोषण कार्यक्रम का काम।",
+      "en": "Work in health NGOs, schools and village nutrition programmes."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "ignouadmission.samarth.edu.in",
+      "url": "https://ignouadmission.samarth.edu.in/"
+    },
+    "source_urls": [
+      "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027 January",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "none",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 3 saal, apni raftaar se",
+      "hi": "1 से 3 साल, अपनी रफ़्तार से",
+      "en": "1 to 3 years, at your own pace"
+    },
+    "next": {
+      "hl": "BSc ya samaj karya ki degree",
+      "hi": "BSc या समाज कार्य की डिग्री",
+      "en": "A BSc, or a social work degree"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "gnm-nursing",
+    "bucket": "health",
+    "name": {
+      "hl": "GNM Nursing diploma",
+      "hi": "GNM नर्सिंग डिप्लोमा",
+      "en": "GNM Nursing diploma"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": 40,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "State admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Government nursing schools",
+        "place": "Every state",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "12vi mein aur English mein 40% chahiye, umar 17 se 35 saal. Nursing Council science ko behtar maanta hai par zaroori nahi. Apne rajya ka niyam zaroor dekhein.",
+      "hi": "12वीं में और अंग्रेज़ी में 40% चाहिए, उम्र 17 से 35 साल। नर्सिंग काउंसिल साइंस को बेहतर मानता है पर ज़रूरी नहीं। अपने राज्य का नियम ज़रूर देखें।",
+      "en": "You need 40% in Class 12 and in English, and to be 17 to 35 years old. The Nursing Council prefers science but does not require it. Check your state’s rule."
+    },
+    "cost": {
+      "hl": "Fees rajya aur college ke hisaab se alag hai. Sarkari nursing school pehle dekhein.",
+      "hi": "फ़ीस राज्य और कॉलेज के हिसाब से अलग है। सरकारी नर्सिंग स्कूल पहले देखें।",
+      "en": "Fees differ by state and college. Look at government nursing schools first."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Aspatal, clinic aur swasthya kendra mein staff nurse.",
+      "hi": "अस्पताल, क्लिनिक और स्वास्थ्य केंद्र में स्टाफ़ नर्स।",
+      "en": "Staff nurse in hospitals, clinics and health centres."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "indiannursingcouncil.org",
+      "url": "https://indiannursingcouncil.org/"
+    },
+    "source_urls": [
+      "https://indiannursingcouncil.org/eligibility-criteria"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "INC rules",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 17,
+      "max_age": 35,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 saal",
+      "hi": "3 साल",
+      "en": "3 years"
+    },
+    "next": {
+      "hl": "Post Basic B.Sc Nursing",
+      "hi": "पोस्ट बेसिक B.Sc नर्सिंग",
+      "en": "Post Basic B.Sc Nursing"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "govt-college-haryana",
+    "bucket": "skill",
+    "name": {
+      "hl": "Paas ke sarkari college se BA, B.Com ya B.Sc",
+      "hi": "पास के सरकारी कॉलेज से BA, B.Com या B.Sc",
+      "en": "BA, B.Com or B.Sc at a nearby government college"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Merit based",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Government colleges (DHE)",
+        "place": "Haryana",
+        "state": "haryana"
+      }
+    ],
+    "todo": {
+      "hl": "Entrance exam nahi hai. Haryana mein best 5 vishay ke marks se merit banti hai. Form result ke baad online bharte hain. Doosre rajya mein apne uchch shiksha portal par dekhein.",
+      "hi": "प्रवेश परीक्षा नहीं है। हरियाणा में बेस्ट 5 विषय के अंकों से मेरिट बनती है। फ़ॉर्म रिज़ल्ट के बाद ऑनलाइन भरते हैं। दूसरे राज्य में अपने उच्च शिक्षा पोर्टल पर देखें।",
+      "en": "There is no entrance exam. Haryana ranks applicants on their best 5 subjects, and the online form opens after results. In other states, use your higher education portal."
+    },
+    "cost": {
+      "hl": "Haryana mein registration ₹100 hai. College ki fees portal par dekhein.",
+      "hi": "हरियाणा में रजिस्ट्रेशन ₹100 है। कॉलेज की फ़ीस पोर्टल पर देखें।",
+      "en": "Registration in Haryana is ₹100. Check the portal for the college fee."
+    },
+    "distance": false,
+    "fee_only_at": [
+      "Haryana",
+      "हरियाणा"
+    ],
+    "fee_level": "low",
+    "future": {
+      "hl": "Graduate level ki sarkari bharti, bank, police aur teaching.",
+      "hi": "ग्रेजुएट लेवल की सरकारी भर्ती, बैंक, पुलिस और टीचिंग।",
+      "en": "Graduate-level government jobs, banks, police and teaching."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "admissions.highereduhry.ac.in",
+      "url": "https://admissions.highereduhry.ac.in/"
+    },
+    "source_urls": [
+      "https://admissions.highereduhry.ac.in/docs/Notices/UGAdmissionguidelines2026_27.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "3 ya 4 saal",
+      "hi": "3 या 4 साल",
+      "en": "3 or 4 years"
+    },
+    "next": {
+      "hl": "B.Ed, MA/MSc, MBA ya law",
+      "hi": "B.Ed, MA/MSc, MBA या लॉ",
+      "en": "A B.Ed, MA or MSc, MBA or law"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "nios-12",
+    "bucket": "skill",
+    "name": {
+      "hl": "NIOS se 12vi poori karein",
+      "hi": "NIOS से 12वीं पूरी करें",
+      "en": "Finish Class 12 through NIOS"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "NIOS study centres",
+        "place": "All states",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "Agar 10vi ke baad padhai chhoot gayi thi to NIOS se 12vi karein. 10vi pass aur kam se kam 15 saal ki umar chahiye. Roz school jaana zaroori nahi.",
+      "hi": "अगर 10वीं के बाद पढ़ाई छूट गई थी तो NIOS से 12वीं करें। 10वीं पास और कम से कम 15 साल की उम्र चाहिए। रोज़ स्कूल जाना ज़रूरी नहीं।",
+      "en": "If you stopped after Class 10, finish Class 12 with NIOS. You need a Class 10 pass and to be at least 15. You do not attend school daily."
+    },
+    "cost": {
+      "hl": "5 vishay ki fees purush ₹2,600, mahila ₹2,150 aur SC/ST ₹1,690 hai.",
+      "hi": "5 विषय की फ़ीस पुरुष ₹2,600, महिला ₹2,150 और SC/ST ₹1,690 है।",
+      "en": "Fees for 5 subjects are ₹2,600 for men, ₹2,150 for women and ₹1,690 for SC/ST."
+    },
+    "distance": true,
+    "fee_only_at": [],
+    "fee_level": "low",
+    "future": {
+      "hl": "12vi ka certificate milne par degree aur 12vi level ki naukri ke raaste khulte hain.",
+      "hi": "12वीं का सर्टिफ़िकेट मिलने पर डिग्री और 12वीं लेवल की नौकरी के रास्ते खुलते हैं।",
+      "en": "A Class 12 certificate opens degrees and Class 12 level jobs."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "sdmis.nios.ac.in",
+      "url": "https://sdmis.nios.ac.in/"
+    },
+    "source_urls": [
+      "https://sdmis.nios.ac.in/home/fees",
+      "https://nios.ac.in/student-information-section/admission-procedure.aspx"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": 15,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 se 5 saal",
+      "hi": "1 से 5 साल",
+      "en": "1 to 5 years"
+    },
+    "next": {
+      "hl": "IGNOU se degree, ya CLAT aur NCET",
+      "hi": "IGNOU से डिग्री, या CLAT और NCET",
+      "en": "A degree with IGNOU, or CLAT and NCET"
+    },
+    "for_class_10_only": true,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "pmkvy-short",
+    "bucket": "skill",
+    "name": {
+      "hl": "PMKVY mein muft skill training",
+      "hi": "PMKVY में मुफ़्त स्किल ट्रेनिंग",
+      "en": "Free skill training under PMKVY"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Skill India centres",
+        "place": "Every state",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "15 se 45 saal ke log le sakte hain, Aadhaar zaroori hai. Skill India Digital portal par paas ka centre aur course khojein. Yojana ki abhi ki sthiti portal par dekhein.",
+      "hi": "15 से 45 साल के लोग ले सकते हैं, आधार ज़रूरी है। Skill India Digital पोर्टल पर पास का सेंटर और कोर्स खोजें। योजना की अभी की स्थिति पोर्टल पर देखें।",
+      "en": "Open to ages 15 to 45, with Aadhaar. Find a nearby centre and course on the Skill India Digital portal. Check there whether the scheme is taking new batches."
+    },
+    "cost": {
+      "hl": "Training muft hai, kharcha yojana uthati hai.",
+      "hi": "ट्रेनिंग मुफ़्त है, ख़र्च योजना उठाती है।",
+      "en": "Training is free; the scheme pays."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "free",
+    "future": {
+      "hl": "Silai, solar, retail, healthcare helper, mobile repair jaisa kaam.",
+      "hi": "सिलाई, सोलर, रिटेल, हेल्थकेयर हेल्पर, मोबाइल रिपेयर जैसा काम।",
+      "en": "Work such as tailoring, solar, retail, healthcare helper or mobile repair."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "skillindiadigital.gov.in",
+      "url": "https://www.skillindiadigital.gov.in/"
+    },
+    "source_urls": [
+      "https://www.msde.gov.in/static/uploads/2024/04/PMKVY-4.0-Guidelines.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "PMKVY 4.0",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 15,
+      "max_age": 45,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "Kuch hafte se kuch mahine",
+      "hi": "कुछ हफ़्ते से कुछ महीने",
+      "en": "A few weeks to a few months"
+    },
+    "next": {
+      "hl": "Apprenticeship ya apna chhota kaam",
+      "hi": "अप्रेंटिसशिप या अपना छोटा काम",
+      "en": "An apprenticeship, or a small business"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "agniveer-army",
+    "bucket": "law_defence",
+    "name": {
+      "hl": "Agniveer: 10vi ke baad sena",
+      "hi": "अग्निवीर: 10वीं के बाद सेना",
+      "en": "Agniveer: the Army after Class 10"
+    },
+    "entry_level": "after_10",
+    "streams": [],
+    "min_percent": 45,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Agniveer CEE",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Army Recruiting Offices",
+        "place": "Every state",
+        "state": "other"
+      }
+    ],
+    "todo": {
+      "hl": "General Duty ke liye 10vi mein 45% chahiye, umar lagbhag 17.5 se 21 saal. Online exam, daud aur medical hota hai. Umar ki sahi seema apne ARO ki suchna mein dekhein.",
+      "hi": "जनरल ड्यूटी के लिए 10वीं में 45% चाहिए, उम्र लगभग 17.5 से 21 साल। ऑनलाइन परीक्षा, दौड़ और मेडिकल होता है। उम्र की सही सीमा अपने ARO की सूचना में देखें।",
+      "en": "General Duty needs 45% in Class 10 and an age of about 17.5 to 21. There is an online exam, a run and a medical. Check your ARO’s notice for the exact age limit."
+    },
+    "cost": {
+      "hl": "Training muft hai aur vetan milta hai. 4 saal baad lagbhag ₹10.04 lakh Seva Nidhi milti hai. Pension nahi hai.",
+      "hi": "ट्रेनिंग मुफ़्त है और वेतन मिलता है। 4 साल बाद लगभग ₹10.04 लाख सेवा निधि मिलती है। पेंशन नहीं है।",
+      "en": "Training is free and you are paid. After 4 years there is a Seva Nidhi of about ₹10.04 lakh. There is no pension."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": "free",
+    "future": {
+      "hl": "4 saal sena mein. Kuch hi log aage niyamit hote hain, isliye saath mein padhai jaari rakhein.",
+      "hi": "4 साल सेना में। कुछ ही लोग आगे नियमित होते हैं, इसलिए साथ में पढ़ाई जारी रखें।",
+      "en": "4 years in the Army. Only some are kept on, so keep studying alongside."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "joinindianarmy.nic.in",
+      "url": "https://joinindianarmy.nic.in/"
+    },
+    "source_urls": [
+      "https://joinindianarmy.nic.in/alpha/eligibility-criteria-for-agniveer-recruitment-process.htm",
+      "https://joinindianarmy.nic.in/writereaddata/Portal/BRAVO_NotificationPDF/ARO_ALMORA_RECRUITMENT_NOTIFICATION_FOR_AGNIVEER_MEN_2027.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2027",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 17,
+      "max_age": 21,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "4 saal ki seva",
+      "hi": "4 साल की सेवा",
+      "en": "4 years of service"
+    },
+    "next": {
+      "hl": "Police aur suraksha bal ki bharti, ya IGNOU se degree",
+      "hi": "पुलिस और सुरक्षा बल की भर्ती, या IGNOU से डिग्री",
+      "en": "Police and security force jobs, or an IGNOU degree"
+    },
+    "for_class_10_only": false,
+    "male_only": true,
+    "reality": null
+  },
+  {
+    "id": "food-craft",
+    "bucket": "skill",
+    "name": {
+      "hl": "Food Craft Institute se cooking ya front office diploma",
+      "hi": "फ़ूड क्राफ़्ट इंस्टीट्यूट से कुकिंग या फ़्रंट ऑफ़िस डिप्लोमा",
+      "en": "Cooking or front office diploma at a Food Craft Institute"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "Food Craft Institute",
+        "place": "Ajmer",
+        "state": "rajasthan"
+      },
+      {
+        "name": "Food Craft Institute",
+        "place": "Aligarh",
+        "state": "up"
+      },
+      {
+        "name": "Food Craft Institute",
+        "place": "Hoshiarpur",
+        "state": "punjab"
+      },
+      {
+        "name": "Food Craft Institute",
+        "place": "Rewa",
+        "state": "mp"
+      }
+    ],
+    "todo": {
+      "hl": "12vi pass karke 1.5 saal ka diploma karein, jaise food production. Umar ka niyam institute se poochein, kyunki brochure mein alag-alag likha hai.",
+      "hi": "12वीं पास करके 1.5 साल का डिप्लोमा करें, जैसे फ़ूड प्रोडक्शन। उम्र का नियम इंस्टीट्यूट से पूछें, क्योंकि ब्रोशर में अलग-अलग लिखा है।",
+      "en": "After Class 12, take a 1.5-year diploma such as food production. Ask the institute about age, because its brochures disagree."
+    },
+    "cost": {
+      "hl": "Fees institute se poochein.",
+      "hi": "फ़ीस इंस्टीट्यूट से पूछें।",
+      "en": "Ask the institute for its fee."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Hotel, bakery, dhaba, catering ya apna khane ka kaam.",
+      "hi": "होटल, बेकरी, ढाबा, कैटरिंग या अपना खाने का काम।",
+      "en": "Hotels, bakeries, catering, or your own food business."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "nchm.gov.in",
+      "url": "https://nchm.gov.in/"
+    },
+    "source_urls": [
+      "https://nchm.gov.in/sites/default/files/2026-01/Admission%20Brochure%20SAARC%20&%20LDC.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2026-27",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "unknown",
+      "min_age": null,
+      "max_age": null,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1.5 saal",
+      "hi": "1.5 साल",
+      "en": "1.5 years"
+    },
+    "next": {
+      "hl": "Hotel management ki degree",
+      "hi": "होटल मैनेजमेंट की डिग्री",
+      "en": "A hotel management degree"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
+  },
+  {
+    "id": "hau-agrochem",
+    "bucket": "agriculture",
+    "name": {
+      "hl": "HAU Hisar se khaad aur keetnashak diploma",
+      "hi": "HAU हिसार से खाद और कीटनाशक डिप्लोमा",
+      "en": "Fertiliser and agrochemicals diploma at HAU Hisar"
+    },
+    "entry_level": "after_12",
+    "streams": [],
+    "min_percent": null,
+    "min_percent_sc_st": null,
+    "female_only": false,
+    "exam": {
+      "apply_from": null,
+      "code": "Direct admission",
+      "date": null,
+      "apply_by": null
+    },
+    "institutes": [
+      {
+        "name": "CCS Haryana Agricultural University",
+        "place": "Hisar",
+        "state": "haryana"
+      }
+    ],
+    "todo": {
+      "hl": "12vi pass, umar 18 se 55 saal. Beej-khaad ki dukaan chalane walon ke liye kaam ka hai. Agla batch HAU ke portal par dekhein.",
+      "hi": "12वीं पास, उम्र 18 से 55 साल। बीज-खाद की दुकान चलाने वालों के लिए काम का है। अगला बैच HAU के पोर्टल पर देखें।",
+      "en": "For Class 12 passes aged 18 to 55. Useful for running a seed and fertiliser shop. Check the HAU portal for the next batch."
+    },
+    "cost": {
+      "hl": "Fees HAU ke portal par dekhein.",
+      "hi": "फ़ीस HAU के पोर्टल पर देखें।",
+      "en": "Check the HAU portal for the fee."
+    },
+    "distance": false,
+    "fee_only_at": [],
+    "fee_level": null,
+    "future": {
+      "hl": "Khaad-beej ki dukaan, ya krishi company mein field ka kaam.",
+      "hi": "खाद-बीज की दुकान, या कृषि कंपनी में फ़ील्ड का काम।",
+      "en": "A fertiliser and seed shop, or field work for an agriculture company."
+    },
+    "coaching": "none_needed",
+    "portal": {
+      "label": "admissions.hau.ac.in",
+      "url": "https://admissions.hau.ac.in/"
+    },
+    "source_urls": [
+      "https://hau.ac.in/public/notification-documents/3892/1700823415.pdf"
+    ],
+    "verified_on": "2026-12-25",
+    "academic_year": "2023-24",
+    "tier": "steady",
+    "entry_rule": {
+      "age": "limit",
+      "min_age": 18,
+      "max_age": 55,
+      "max_age_sc_st": null,
+      "max_gap": null
+    },
+    "duration": {
+      "hl": "1 saal",
+      "hi": "1 साल",
+      "en": "1 year"
+    },
+    "next": {
+      "hl": "Dukaan ka licence aur bank loan",
+      "hi": "दुकान का लाइसेंस और बैंक लोन",
+      "en": "A shop licence and a bank loan"
+    },
+    "for_class_10_only": false,
+    "male_only": false,
+    "reality": null
   }
 ]

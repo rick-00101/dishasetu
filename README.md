@@ -6,13 +6,15 @@ Many families hear only two options: medical or non-medical. DishaSetu (दि�
 
 Built for the Sarvam AI Year-End Hackathon, Open Initiative track.
 
-![The question panel on the left and the spoken answer for a family from Haryana on the right](docs/answer.png)
+![The details the app understood on the left, and the ambitious level of paths on the right with one path opened step by step](docs/answer.png)
 
 ## What it does
 
 - **Ask by voice or text.** Hindi, Hinglish and English mix freely. Three example families work in one tap.
+- **Get two levels of paths.** "Ambitious" paths have national exams and strong competition; "Easier to enter" paths have no entrance exam or lighter competition. Every answer keeps one beside the other. JEE and NEET cards state the official odds in plain words.
 - **Get four answers for every path:** what to do, what it costs and which scholarship to check, what work it leads to, and whether coaching is needed.
 - **Listen.** Answers and path cards can be played aloud, always with the text beside them.
+- **Return to study later in life.** A marksheet from 2004 does not get advice for an 18-year-old. Paths and scholarships with age or passing-year limits are left out, and courses open to adults come first.
 - **Scan a page.** Photograph a marksheet or brochure, or use one of the two sample documents.
 - **Share a family roadmap card** in the 22 scheduled languages or English: print it, copy it or send it on WhatsApp.
 
@@ -22,8 +24,8 @@ Built for the Sarvam AI Year-End Hackathon, Open Initiative track.
 
 A wrong fee or exam name can cost a family a year, so the model is not trusted with facts.
 
-1. **Facts come from a dataset.** Fees, exams, dates, scholarships and links are shown directly from `data/pathways.json` (22 paths) and `data/scholarships.json` (18 schemes). Each record has source links and the date it was checked.
-2. **Matching is plain code.** `src/lib/matcher.ts` filters and ranks by class, stream, marks, state, income and interest. The model does not choose which paths appear.
+1. **Facts come from a dataset.** Fees, exams, dates, scholarships and links are shown directly from `data/pathways.json` (48 paths) and `data/scholarships.json` (18 schemes). Each record has source links and the date it was checked.
+2. **Matching is plain code.** `src/lib/matcher.ts` filters and ranks by class, stream, marks, age, year of passing, state, income and interest. The model does not choose which paths appear.
 3. **The model only explains, and is checked.** It writes about each path separately. A reply is rejected if a path mentions a figure or exam code that is not in that path's own record, quotes one campus's fee without naming the place, or promises a job.
 4. **There is a safe fallback.** After one corrected attempt, the app uses an answer built directly from the data.
 5. **Unknowns stay unknown.** If a fee could not be confirmed, the card says to check the official portal. If a scholarship has a condition we cannot test, it says "Check if you qualify".
@@ -100,6 +102,6 @@ Built with Next.js, React, TypeScript, Tailwind CSS and Radix UI. There is no da
 ## Current limits
 
 - State scholarships cover Haryana, Punjab, Himachal Pradesh, Delhi, Uttar Pradesh, Rajasthan, Bihar and Madhya Pradesh.
-- Data was checked on 25 December 2026. Some state portals could not be opened, so those records rely on search extracts of official pages, and the college lists and career notes still need a source check. Always confirm on the official portal before paying or applying.
+- Data was checked on 25 December 2026. Some state portals could not be opened, so those records rely on search extracts of official pages, and the college lists, career notes and some age rules still need a source check. Where an age rule could not be confirmed, the card says so. Always confirm on the official portal before paying or applying.
 - It does not yet use distance from home when ranking.
 - Audio covers 11 languages. Translations have not been reviewed by native speakers.

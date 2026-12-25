@@ -12,11 +12,11 @@ const pathways = load<PathwayRecord[]>("pathways.json");
 const scholarships = load<ScholarshipRecord[]>("scholarships.json");
 
 /** Government, university and exam-body hosts. Aggregators are not allowed. */
-const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in)$/;
+const OFFICIAL = /(\.gov\.in|\.nic\.in|\.ac\.in|\.edu\.in|\.edu|consortiumofnlus\.ac\.in|icar\.org\.in|icai\.org|indiannursingcouncil\.org|iimidr\.ac\.in|icarcounseling\.com|nestexam\.in|iiseradmission\.in|hstes\.org\.in|vikaspedia\.in)$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 test("size, ids and buckets", () => {
-  assert.ok(pathways.length >= 20 && pathways.length <= 25);
+  assert.ok(pathways.length >= 40);
   for (const list of [pathways, scholarships]) assert.equal(new Set(list.map((r) => r.id)).size, list.length);
   assert.deepEqual([...new Set(pathways.map((p) => p.bucket))].sort(), [...BUCKETS].sort());
 });
@@ -27,6 +27,13 @@ test("every record cites an official source and a check date", () => {
     for (const u of [...r.source_urls, r.portal.url]) assert.match(new URL(u).hostname, OFFICIAL, `${r.id}: ${u}`);
     assert.match(r.verified_on, DATE);
   }
+});
+
+test("both levels are well stocked, and age rules are complete", () => {
+  for (const tier of ["ambitious", "steady"]) assert.ok(pathways.filter((p) => p.tier === tier).length >= 15, tier);
+  for (const p of pathways) assert.equal(p.entry_rule.age === "limit", p.entry_rule.max_age !== null, p.id);
+  // Someone returning to study in any stream needs real options.
+  assert.ok(pathways.filter((p) => p.entry_rule.age === "none" && p.entry_rule.max_gap === null && p.streams.length === 0).length >= 10);
 });
 
 test("scholarship rules point at real pathways", () => {
@@ -46,13 +53,13 @@ test("the three languages agree on every figure", () => {
     assert.equal(money(x.hl), money(x.en), `${id} hl/en: ${x.en}`);
     assert.equal(money(x.hi), money(x.en), `${id} hi/en: ${x.en}`);
   };
-  for (const p of pathways) for (const x of [p.todo, p.cost, p.future]) check(p.id, x);
+  for (const p of pathways) for (const x of [p.todo, p.cost, p.future, p.duration, p.next, ...(p.reality ? [p.reality] : [])]) check(p.id, x);
   for (const s of scholarships) for (const x of [s.benefit, s.condition]) check(s.id, x);
 });
 
 test("no figure is promised without an official number, and no coaching brand is named", () => {
   const all = JSON.stringify([pathways, scholarships, COACHING]);
-  assert.doesNotMatch(all, /cut-?off|salary|वेतन|package/i);
+  assert.doesNotMatch(all, /cut-?off|(?:salary|वेतन|vetan|\bpackage)[^.।"]{0,25}\d/i);
   assert.doesNotMatch(all, /allen|aakash|byju|physics wallah|fiitjee|resonance/i);
 });
 

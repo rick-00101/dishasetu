@@ -23,6 +23,7 @@ const NOTE: Tri = {
   hi: "फ़ीस और तारीख़ बदलती हैं। फ़ॉर्म भरने से पहले आधिकारिक पोर्टल देखें।",
   en: "Fees and dates change. Check the official portal before you apply.",
 };
+const REALITY: Tri = { hl: "Kadvi sachchai", hi: "कड़वी सच्चाई", en: "The hard truth" };
 const SCHOLARSHIP: Tri = { hl: "Scholarship", hi: "छात्रवृत्ति", en: "Scholarship" };
 
 /** Builds the card through `say`, which returns each sentence in the card's language. */
@@ -38,6 +39,7 @@ export function buildCard(matches: PathwayMatch[], say: (t: Tri) => string): Roa
           { q: say(QUESTIONS.todo), a: say(p.todo) },
           { q: say(QUESTIONS.cost), a: say(p.cost) },
           ...(top ? [{ q: say(SCHOLARSHIP), a: `${say(top.name)}: ${say(top.benefit)} ${say(top.condition)}` }] : []),
+          ...(p.reality ? [{ q: say(REALITY), a: say(p.reality) }] : []),
           { q: say(QUESTIONS.future), a: say(p.future) },
           { q: say(QUESTIONS.coaching), a: say(COACHING[p.coaching]) },
         ],

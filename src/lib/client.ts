@@ -69,3 +69,7 @@ export function formatDate(iso: string, ui: UiLang): string {
   return new Intl.DateTimeFormat(ui === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
     .format(new Date(`${iso}T00:00:00Z`));
 }
+
+/** Fills "{n}" style gaps in interface text. */
+export const fill = (text: string, values: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));

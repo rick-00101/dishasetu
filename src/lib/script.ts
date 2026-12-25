@@ -1,5 +1,5 @@
-import type { PathwayMatch, UiLang } from "./types.ts";
-import { COACHING } from "./copy.ts";
+import { TIERS, type PathwayMatch, type UiLang } from "./types.ts";
+import { COACHING, TIER_LABEL } from "./copy.ts";
 import { cleanForSpeech } from "./grounding.ts";
 
 /** Hinglish listeners still get Devanagari text: Bulbul misreads romanised Hindi. */
@@ -13,8 +13,8 @@ export function cardScript(m: PathwayMatch, ui: UiLang): string {
   const top = m.scholarships[0]?.scholarship;
   const parts =
     L === "en"
-      ? [`${p.name.en}.`, p.todo.en, `Cost. ${p.cost.en}`, top ? `Scholarship to check: ${top.name.en}. ${top.benefit.en}` : "", `Work. ${p.future.en}`, `Coaching. ${COACHING[p.coaching].en}`]
-      : [`${p.name.hi}।`, p.todo.hi, `अब ख़र्च। ${p.cost.hi}`, top ? `यह छात्रवृत्ति देखें: ${top.name.hi}। ${top.benefit.hi}` : "", `आगे का काम। ${p.future.hi}`, `कोचिंग। ${COACHING[p.coaching].hi}`];
+      ? [`${p.name.en}.`, p.todo.en, `Cost. ${p.cost.en}`, top ? `Scholarship to check: ${top.name.en}. ${top.benefit.en}` : "", `It takes ${p.duration.en}.`, p.reality ? `The hard truth. ${p.reality.en}` : "", `Work. ${p.future.en}`, `After that. ${p.next.en}.`, `Coaching. ${COACHING[p.coaching].en}`]
+      : [`${p.name.hi}।`, p.todo.hi, `अब ख़र्च। ${p.cost.hi}`, top ? `यह छात्रवृत्ति देखें: ${top.name.hi}। ${top.benefit.hi}` : "", `समय। ${p.duration.hi}।`, p.reality ? `कड़वी सच्चाई। ${p.reality.hi}` : "", `आगे का काम। ${p.future.hi}`, `उसके बाद। ${p.next.hi}।`, `कोचिंग। ${COACHING[p.coaching].hi}`];
   return cleanForSpeech(parts.filter(Boolean).join(" "));
 }
 
@@ -36,16 +36,16 @@ export function templateReply(matches: PathwayMatch[], ui: UiLang, vague = false
     };
     return { summary: none[ui], spoken_script: ui === "en" ? none.en : none.hi };
   }
-  const names = (l: UiLang) => matches.map((m) => m.pathway.name[l]).join(l === "hi" ? "; " : "; ");
-  const first = matches[0].pathway;
+  const top = TIERS.map((t) => matches.filter((m) => m.pathway.tier === t));
+  const names = (l: UiLang, i: number) => top[i].slice(0, 2).map((m) => m.pathway.name[l]).join("; ");
+  const both = top[0].length > 0 && top[1].length > 0;
   const summary = {
-    hl: `Medical aur non-medical ke alawa ye raaste hain: ${names("hl")}. Har card mein kharcha, exam aur scholarship likhi hai.`,
-    hi: `मेडिकल और नॉन-मेडिकल के अलावा ये रास्ते हैं: ${names("hi")}। हर कार्ड में ख़र्च, परीक्षा और छात्रवृत्ति लिखी है।`,
-    en: `Beyond medical and non-medical, these paths are open: ${names("en")}. Each card lists the cost, exam and scholarship.`,
+    hl: both ? `Bada lakshya: ${names("hl", 0)}. Aasaan shuruaat: ${names("hl", 1)}. Neeche har raaste ka kharcha, exam aur scholarship dekhein.` : `Ye raaste dekhein: ${names("hl", top[0].length ? 0 : 1)}.`,
+    hi: both ? `बड़ा लक्ष्य: ${names("hi", 0)}। आसान शुरुआत: ${names("hi", 1)}। नीचे हर रास्ते का ख़र्च, परीक्षा और छात्रवृत्ति देखें।` : `ये रास्ते देखें: ${names("hi", top[0].length ? 0 : 1)}।`,
+    en: both ? `Ambitious: ${names("en", 0)}. Easier to enter: ${names("en", 1)}. Each path below lists the cost, exam and scholarship.` : `Look at these paths: ${names("en", top[0].length ? 0 : 1)}.`,
   }[ui];
-  const spoken =
-    ui === "en"
-      ? `${summary} The first one to look at is ${first.name.en}. ${first.todo.en} ${first.cost.en}`
-      : `नमस्ते। मेडिकल और नॉन-मेडिकल के अलावा ये रास्ते हैं: ${names("hi")}। सबसे पहले ${first.name.hi} देखें। ${first.todo.hi} ${first.cost.hi}`;
+  const L = ui === "en" ? "en" : "hi";
+  const say = top.flatMap((t) => t.slice(0, 1)).map(({ pathway: p }) => `${TIER_LABEL[p.tier][L]}: ${p.name[L]}. ${p.todo[L]} ${p.reality ? p.reality[L] : p.cost[L]}`);
+  const spoken = (L === "en" ? "Namaste. " : "नमस्ते। ") + say.join(" ").replace(L === "en" ? /$^/ : /([^\s।.?!])\. /g, "$1। ");
   return { summary, spoken_script: cleanForSpeech(spoken) };
 }

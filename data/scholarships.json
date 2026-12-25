@@ -20,9 +20,25 @@
         "ignou-ba",
         "ignou-bsc",
         "iitm-bs-data",
-        "nda"
+        "nda",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition",
+        "nios-12",
+        "gnm-nursing",
+        "pmkvy-short",
+        "agniveer-army",
+        "food-craft",
+        "hau-agrochem",
+        "ca-foundation",
+        "cs-cseet"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": 1,
+      "max_age": null
     },
     "benefit": {
       "hl": "Degree ke pehle 3 saal ₹12,000 saalana, phir PG mein ₹20,000 saalana.",
@@ -64,10 +80,13 @@
         "iiser-bsms",
         "niser-msc",
         "isi-bstat",
-        "cuet-bsc"
+        "cuet-bsc",
+        "iisc-bs"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": 1,
+      "max_age": 22
     },
     "benefit": {
       "hl": "Science ki degree ke liye. Rashi aur aavedan ki tareekh portal par dekhein.",
@@ -109,7 +128,9 @@
         "polytechnic-diploma"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false
+      "needs_check": false,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "Betiyon ko ₹50,000 saalana.",
@@ -152,9 +173,13 @@
       ],
       "pathway_ids": [],
       "exclude_pathway_ids": [
-        "nda"
+        "nda",
+        "pmkvy-short",
+        "agniveer-army"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "10vi ke baad ki padhai mein fees aur bhatte ki madad. Rashi course ke hisaab se badalti hai.",
@@ -196,7 +221,9 @@
         "niser-msc"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false
+      "needs_check": false,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "₹60,000 saalana, aur garmi ki internship ke liye ₹20,000 saalana.",
@@ -239,7 +266,9 @@
         "icar-food-engg"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "₹3,000 mahina.",
@@ -277,10 +306,13 @@
       "female_only": false,
       "categories": [],
       "pathway_ids": [
-        "iitm-bs-data"
+        "iitm-bs-data",
+        "iitm-bs-electronics"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false
+      "needs_check": false,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "50% se 75% tak fees maaf.",
@@ -322,10 +354,18 @@
       ],
       "pathway_ids": [
         "ignou-ba",
-        "ignou-bsc"
+        "ignou-bsc",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "Ek course ki programme fees maaf ho sakti hai.",
@@ -370,9 +410,25 @@
         "ignou-ba",
         "ignou-bsc",
         "iitm-bs-data",
-        "nda"
+        "nda",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition",
+        "nios-12",
+        "gnm-nursing",
+        "pmkvy-short",
+        "agniveer-army",
+        "food-craft",
+        "hau-agrochem",
+        "ca-foundation",
+        "cs-cseet"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": 2,
+      "max_age": null
     },
     "benefit": {
       "hl": "College ki degree ke liye merit par madad. Rashi portal ki guideline mein dekhein.",
@@ -417,9 +473,25 @@
         "ignou-ba",
         "ignou-bsc",
         "iitm-bs-data",
-        "nda"
+        "nda",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition",
+        "nios-12",
+        "gnm-nursing",
+        "pmkvy-short",
+        "agniveer-army",
+        "food-craft",
+        "hau-agrochem",
+        "ca-foundation",
+        "cs-cseet"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": 2,
+      "max_age": null
     },
     "benefit": {
       "hl": "Degree kar rahi betiyon ke liye merit par madad. Rashi portal par dekhein.",
@@ -460,7 +532,9 @@
         "polytechnic-diploma"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "Marks ke hisaab se tuition fees mein chhoot. 60-70% par 70% chhoot, 90% se upar poori.",
@@ -502,9 +576,27 @@
         "polytechnic-diploma",
         "cipet-dpt",
         "iti-trade",
-        "nda"
+        "nda",
+        "ignou-bsc",
+        "ignou-ba",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition",
+        "nios-12",
+        "gnm-nursing",
+        "pmkvy-short",
+        "agniveer-army",
+        "food-craft",
+        "hau-agrochem",
+        "ca-foundation",
+        "cs-cseet"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": 1,
+      "max_age": null
     },
     "benefit": {
       "hl": "₹18,000 saalana. Aay ki koi seema nahi.",
@@ -543,9 +635,14 @@
       "categories": [],
       "pathway_ids": [],
       "exclude_pathway_ids": [
-        "nda"
+        "nda",
+        "pmkvy-short",
+        "agniveer-army",
+        "nios-12"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": 28
     },
     "benefit": {
       "hl": "₹20 lakh tak ka padhai loan 1% byaaj par. Yeh loan hai, wapas karna hoga.",
@@ -588,7 +685,9 @@
         "clat-nlu"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "Tuition fees ka 100%, 50% ya 25% wapas, aay ke hisaab se.",
@@ -627,9 +726,13 @@
       "categories": [],
       "pathway_ids": [],
       "exclude_pathway_ids": [
-        "nda"
+        "nda",
+        "pmkvy-short",
+        "agniveer-army"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "10vi ke baad ki padhai mein fees wapsi aur chhatravritti.",
@@ -673,7 +776,9 @@
         "rie-bed"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false
+      "needs_check": false,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "₹500 mahina, saal mein ₹5,000 tak. Zyada se zyada 5 saal.",
@@ -714,9 +819,14 @@
       "pathway_ids": [],
       "exclude_pathway_ids": [
         "nda",
-        "iti-trade"
+        "iti-trade",
+        "pmkvy-short",
+        "agniveer-army",
+        "nios-12"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": 25
     },
     "benefit": {
       "hl": "₹4 lakh tak ka padhai loan. Yeh loan hai, wapas karna hoga.",
@@ -760,9 +870,25 @@
         "iti-trade",
         "nda",
         "ignou-ba",
-        "ignou-bsc"
+        "ignou-bsc",
+        "ignou-bcom",
+        "ignou-bba",
+        "ignou-bca",
+        "ignou-dairy",
+        "ignou-childcare",
+        "ignou-nutrition",
+        "nios-12",
+        "gnm-nursing",
+        "pmkvy-short",
+        "agniveer-army",
+        "food-craft",
+        "hau-agrochem",
+        "ca-foundation",
+        "cs-cseet"
       ],
-      "needs_check": true
+      "needs_check": true,
+      "max_gap": null,
+      "max_age": null
     },
     "benefit": {
       "hl": "Yojana ke patra course mein admission aur tuition fees sarkar bharti hai.",

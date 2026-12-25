@@ -1,4 +1,4 @@
-import type { Bucket, Category, CoachingKey, MatchReason, StateCode, Stream, Tri } from "./types.ts";
+import type { Bucket, Category, CoachingKey, MatchReason, StateCode, Stream, Tier, Tri } from "./types.ts";
 
 export const BUCKET_LABEL: Record<Bucket, Tri> = {
   science: { hl: "Pure sciences", hi: "शुद्ध विज्ञान", en: "Pure sciences" },
@@ -6,6 +6,7 @@ export const BUCKET_LABEL: Record<Bucket, Tri> = {
   health: { hl: "Allied health", hi: "स्वास्थ्य सेवा", en: "Allied health" },
   agriculture: { hl: "Krishi", hi: "कृषि", en: "Agriculture" },
   law_defence: { hl: "Law aur defence", hi: "कानून और रक्षा", en: "Law and defence" },
+  business: { hl: "Commerce aur business", hi: "कॉमर्स और बिज़नेस", en: "Commerce and business" },
   skill: { hl: "Skill aur degree", hi: "कौशल और डिग्री", en: "Skills and degrees" },
 };
 
@@ -50,6 +51,11 @@ export const COACHING: Record<CoachingKey, Tri> = {
     hi: "ज़रूरी नहीं। कक्षा 11-12 की NCERT किताबों और आधिकारिक पुराने पेपर से शुरुआत करें। NCERT की PDF और SWAYAM के कोर्स मुफ़्त हैं।",
     en: "Not essential. Start with Class 11-12 NCERT books and official past papers. NCERT PDFs and SWAYAM courses are free.",
   },
+  sathee: {
+    hl: "Paise dekar coaching lena zaroori nahi, par lambi aur niyamit taiyari zaroori hai. IIT Kanpur ka SATHEE portal free hai, saath mein NCERT aur official purane paper karein.",
+    hi: "पैसे देकर कोचिंग लेना ज़रूरी नहीं, पर लंबी और नियमित तैयारी ज़रूरी है। IIT कानपुर का SATHEE पोर्टल मुफ़्त है, साथ में NCERT और आधिकारिक पुराने पेपर करें।",
+    en: "Paid coaching is not compulsory, but long and steady preparation is. IIT Kanpur's SATHEE portal is free; use it with NCERT and official past papers.",
+  },
   ncert10: {
     hl: "Zaroori nahi. Class 9-10 ki NCERT Maths aur Science dohrayein aur official purane paper hal karein. NCERT PDF free hain.",
     hi: "ज़रूरी नहीं। कक्षा 9-10 की NCERT गणित और विज्ञान दोहराएँ और आधिकारिक पुराने पेपर हल करें। NCERT की PDF मुफ़्त हैं।",
@@ -83,3 +89,20 @@ export const QUESTIONS = {
   future: { hl: "Future aur naukri kya hai?", hi: "भविष्य और नौकरी क्या है?", en: "What work does it lead to?" },
   coaching: { hl: "Coaching zaroori hai?", hi: "क्या कोचिंग ज़रूरी है?", en: "Is coaching necessary?" },
 } satisfies Record<string, Tri>;
+
+export const TIER_LABEL: Record<Tier, Tri> = {
+  ambitious: { hl: "Bada lakshya", hi: "बड़ा लक्ष्य", en: "Ambitious" },
+  steady: { hl: "Aasaan shuruaat", hi: "आसान शुरुआत", en: "Easier to enter" },
+};
+export const TIER_HELP: Record<Tier, Tri> = {
+  ambitious: {
+    hl: "National exam ya kadi takkar. Mann lagakar taiyari karein, aur saath mein ek aasaan raasta bhi rakhein.",
+    hi: "राष्ट्रीय परीक्षा या कड़ी टक्कर। मन लगाकर तैयारी करें, और साथ में एक आसान रास्ता भी रखें।",
+    en: "National exams and strong competition. Prepare seriously, and keep an easier path beside it.",
+  },
+  steady: {
+    hl: "Entrance exam nahi, ya halki takkar. Jaldi shuru kar sakte hain, aur yahan se bhi aage badh sakte hain.",
+    hi: "प्रवेश परीक्षा नहीं, या हल्की टक्कर। जल्दी शुरू कर सकते हैं, और यहाँ से भी आगे बढ़ सकते हैं।",
+    en: "No entrance exam, or lighter competition. You can start sooner and still go further from here.",
+  },
+};

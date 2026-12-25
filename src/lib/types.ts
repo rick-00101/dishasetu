@@ -3,7 +3,7 @@ export type UiLang = "hl" | "hi" | "en";
 /** Same sentence in Hinglish (Latin), Hindi (Devanagari) and English. */
 export type Tri = Record<UiLang, string>;
 
-export const BUCKETS = ["science", "design_tech", "health", "agriculture", "law_defence", "skill"] as const;
+export const BUCKETS = ["science", "design_tech", "health", "agriculture", "law_defence", "business", "skill"] as const;
 export type Bucket = (typeof BUCKETS)[number];
 
 export const STREAMS = ["pcm", "pcb", "pcmb", "commerce", "arts"] as const;
@@ -22,6 +22,9 @@ export interface StudentProfile {
   class_level: "10" | "12" | null;
   stream: Stream | null;
   percent: number | null;
+  /** Year Class 10 or 12 was passed. Decides which age and gap rules apply. */
+  pass_year: number | null;
+  age: number | null;
   state: StateCode | null;
   annual_income_lakh: number | null;
   category: Category | null;
@@ -34,6 +37,8 @@ export const EMPTY_PROFILE: StudentProfile = {
   class_level: null,
   stream: null,
   percent: null,
+  pass_year: null,
+  age: null,
   state: null,
   annual_income_lakh: null,
   category: null,
@@ -51,21 +56,45 @@ export interface Verification {
   academic_year: string;
 }
 
+/** ambitious: national exam, strong competition. steady: easier to enter. */
+export const TIERS = ["ambitious", "steady"] as const;
+export type Tier = (typeof TIERS)[number];
+
+export interface EntryRule {
+  /** "none" and "limit" are stated officially; "unknown" means we could not confirm. */
+  age: "none" | "limit" | "unknown";
+  min_age: number | null;
+  max_age: number | null;
+  max_age_sc_st: number | null;
+  /** Most years allowed between passing school and the next intake. */
+  max_gap: number | null;
+}
+
 export interface PathwayRecord extends Verification {
   id: string;
   bucket: Bucket;
   name: Tri;
+  tier: Tier;
   entry_level: "after_10" | "after_12";
+  /** Pointless for someone who already has Class 12. */
+  for_class_10_only: boolean;
+  entry_rule: EntryRule;
+  duration: Tri;
+  /** The step after this path. */
+  next: Tri;
   /** Streams accepted; empty means any stream. */
   streams: Stream[];
   min_percent: number | null;
   /** Relaxed minimum for SC/ST, when the official source states one. */
   min_percent_sc_st: number | null;
   female_only: boolean;
+  /** The official notice we checked covers men only. */
+  male_only: boolean;
   exam: {
     code: string;
     /** Official exam date, or null when not announced or not confirmed. */
     date: string | null;
+    apply_from: string | null;
     apply_by: string | null;
   };
   institutes: { name: string; place: string; state: StateCode }[];
@@ -77,11 +106,13 @@ export interface PathwayRecord extends Verification {
   fee_only_at: string[];
   fee_level: "free" | "low" | "medium" | "high" | null;
   future: Tri;
+  /** Official odds, stated plainly, where we have the numbers. */
+  reality: Tri | null;
   coaching: CoachingKey;
   portal: { label: string; url: string };
 }
 
-export type CoachingKey = "ncert" | "ncert10" | "aptitude" | "design" | "none_needed" | "maths";
+export type CoachingKey = "sathee" | "ncert" | "ncert10" | "aptitude" | "design" | "none_needed" | "maths";
 
 export interface ScholarshipRecord extends Verification {
   id: string;
@@ -90,6 +121,8 @@ export interface ScholarshipRecord extends Verification {
   rules: {
     min_percent: number | null;
     max_income_lakh: number | null;
+    max_age: number | null;
+    max_gap: number | null;
     female_only: boolean;
     categories: Category[];
     /** Limit to these pathways; empty means not limited. */
@@ -114,7 +147,7 @@ export interface MatchedScholarship {
   fit: "likely" | "check";
 }
 
-export type CycleStatus = "open" | "closed" | "exam_ahead" | "unannounced";
+export type CycleStatus = "opening" | "open" | "closed" | "exam_ahead" | "unannounced";
 
 export interface PathwayMatch {
   pathway: PathwayRecord;
@@ -122,12 +155,17 @@ export interface PathwayMatch {
   reasons: MatchReason[];
   /** True when a Class 10 student can only use this after Class 12. */
   later: boolean;
+  /** Age rule unconfirmed for someone who left school years ago. */
+  check_age: boolean;
   cycle: CycleStatus;
   scholarships: MatchedScholarship[];
 }
 
 export interface CounselorResponse {
   profile: StudentProfile;
+  /** Years since school when that changes the advice, otherwise null. */
+  years_since_school: number | null;
+  /** Ambitious paths first, then steady ones, best first within each. */
   matches: PathwayMatch[];
   summary: string;
   spoken_script: string;

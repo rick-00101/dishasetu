@@ -11,6 +11,8 @@ export function ProfilePanel({ profile, ui, busy, onApply }: {
 }) {
   const [p, setP] = useState(profile);
   const [percent, setPercent] = useState(profile.percent?.toString() ?? "");
+  const [year, setYear] = useState(profile.pass_year?.toString() ?? "");
+  const [age, setAge] = useState(profile.age?.toString() ?? "");
   const [income, setIncome] = useState(profile.annual_income_lakh?.toString() ?? "");
   const set = <K extends keyof StudentProfile>(k: K, v: StudentProfile[K]) => setP((old) => ({ ...old, [k]: v }));
   const number = (v: string) => (v.trim() === "" || Number.isNaN(Number(v)) ? null : Number(v));
@@ -26,7 +28,7 @@ export function ProfilePanel({ profile, ui, busy, onApply }: {
   );
 
   return (
-    <form className="card p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); onApply({ ...p, percent: number(percent), annual_income_lakh: number(income) }); }}>
+    <form className="card p-4 sm:p-5" onSubmit={(e) => { e.preventDefault(); onApply({ ...p, percent: number(percent), pass_year: number(year), age: number(age), annual_income_lakh: number(income) }); }}>
       <h2 className="text-xl leading-[1.5] font-medium">{UI.profile_title[ui]}</h2>
       <p className="mb-3 text-ink-2">{UI.profile_help[ui]}</p>
       <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
@@ -35,6 +37,14 @@ export function ProfilePanel({ profile, ui, busy, onApply }: {
         <label className="block">
           <span className="block text-[0.9375rem] text-ink-2">{UI.f_percent[ui]}</span>
           <input name="percent" type="number" inputMode="decimal" min={0} max={100} step="any" autoComplete="off" value={percent} onChange={(e) => setPercent(e.target.value)} className="field font-mono tabular-nums" />
+        </label>
+        <label className="block">
+          <span className="block text-[0.9375rem] text-ink-2">{UI.f_year[ui]}</span>
+          <input name="pass_year" type="number" inputMode="numeric" min={1950} max={2100} step={1} autoComplete="off" value={year} onChange={(e) => setYear(e.target.value)} className="field font-mono tabular-nums" />
+        </label>
+        <label className="block">
+          <span className="block text-[0.9375rem] text-ink-2">{UI.f_age[ui]}</span>
+          <input name="age" type="number" inputMode="numeric" min={8} max={100} step={1} autoComplete="off" value={age} onChange={(e) => setAge(e.target.value)} className="field font-mono tabular-nums" />
         </label>
         {select("state", UI.f_state[ui], STATES.map((s) => [s, STATE_LABEL[s][ui]]))}
         <label className="block">
