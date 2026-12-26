@@ -7,18 +7,29 @@ import { errorKey, HTML_LANG, postJson, setTab, setUiLang, useTab, useUiLang, ty
 import { UI, type ErrorKey } from "@/lib/i18n";
 import type { Preset } from "@/lib/presets";
 import type { CounselorResponse, DocFacts, StudentProfile, UiLang } from "@/lib/types";
+import { INTAKE } from "@/lib/intake";
+import { isReturning, namedGoals, todayInIndia, yearsAgo } from "@/lib/matcher";
+import { openingLine } from "@/lib/script";
 import { CARE, checkCare, type CareCheck } from "@/lib/care";
 import { AudioPlayer } from "./AudioPlayer";
 import { CareScreen } from "./CareScreen";
+import { CounsellorHelp } from "./CounsellorHelp";
 import { DocSummary, DocumentScanner } from "./DocumentScanner";
 import { ErrorBanner } from "./ErrorBanner";
 import { FamilyRoadmapModal } from "./FamilyRoadmapModal";
+import { IntakeCard } from "./IntakeCard";
 import { PathwaySkeleton } from "./PathwayCard";
 import { PathwayLevels, ReturningNotice } from "./PathwayLevels";
 import { ProfilePanel } from "./ProfilePanel";
 import { VoiceBar } from "./VoiceBar";
 
-interface Ask { question: string; profile: StudentProfile | null; doc: DocFacts | null }
+interface Ask {
+  question: string; profile: StudentProfile | null; doc: DocFacts | null;
+  /** Our questions are answered, skipped or not needed. */
+  asked: boolean;
+  /** Answers tapped before the family chose to speak or type instead. */
+  known?: StudentProfile;
+}
 
 const LANGS: [UiLang, string][] = [["hl", "Hinglish"], ["hi", "हिंदी"], ["en", "English"]];
 
@@ -35,6 +46,8 @@ export function Studio() {
   const request = useRef<AbortController | null>(null);
   const answers = useRef(new Map<string, CounselorResponse>());
   const results = useRef<HTMLElement>(null);
+  /** What has been tapped so far, kept in case they speak the next answer. */
+  const tapped = useRef<StudentProfile | null>(null);
   const roadmapButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { document.documentElement.lang = HTML_LANG[ui]; }, [ui]);
@@ -49,6 +62,7 @@ export function Studio() {
     request.current = ctl;
     setAsk(next);
     setError(null);
+    tapped.current = null;
     const key = JSON.stringify([next, lang]);
     const known = answers.current.get(key);
     if (known) { setAnswer(known); setBusy(false); return; }
@@ -64,8 +78,9 @@ export function Studio() {
       answers.current.set(key, res);
       setAnswer(res);
       // Remember what was understood, so a language change does not read the question again.
-      setAsk({ ...next, profile: res.profile });
-      answers.current.set(JSON.stringify([{ ...next, profile: res.profile }, lang]), res);
+      const read = { ...next, profile: res.profile, known: undefined };
+      setAsk(read);
+      answers.current.set(JSON.stringify([read, lang]), res);
     } catch (e) {
       if (!ctl.signal.aborted) { setError(errorKey(e)); setAnswer(null); }
     } finally {
@@ -75,16 +90,30 @@ export function Studio() {
 
   function changeLang(l: UiLang) {
     setUiLang(l);
-    if (ask) void counsel(ask, l, false);
+    // The question cards hold all three languages already.
+    if (ask && !answer?.ask) void counsel(ask, l, false);
   }
   function pickPreset(p: Preset) {
     setQuestion(p.question[ui]);
-    void counsel({ question: p.question[ui], profile: p.profile, doc: null }, ui);
+    void counsel({ question: p.question[ui], profile: p.profile, doc: null, asked: true }, ui);
   }
 
-  const panel = answer && (
+  /** While we are asking, a new sentence adds to the last one instead of starting over. */
+  function speak(q: string) {
+    if (!answer?.ask || !ask) return void counsel({ question: q, profile: null, doc: null, asked: false }, ui);
+    const question = [ask.question, q].filter(Boolean).join(". ").slice(-1500);
+    void counsel({ question, profile: null, doc: ask.doc, asked: false, known: tapped.current ?? answer.profile }, ui);
+  }
+
+  function opening(res: CounselorResponse, question: string) {
+    const today = todayInIndia();
+    const years = res.profile.pass_year !== null && isReturning(res.profile, today) ? yearsAgo(res.profile.pass_year, today) : null;
+    return openingLine(question, res.profile, res.care, years);
+  }
+
+  const panel = answer && !answer.ask && (
     <ProfilePanel key={JSON.stringify(answer.profile)} profile={answer.profile} ui={ui} busy={busy}
-      onApply={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile }, ui)} />
+      onApply={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile, asked: true }, ui)} />
   );
 
   return (
@@ -114,10 +143,10 @@ export function Studio() {
         <div className="space-y-5">
           <Tabs.Content value="ask" forceMount className="data-[state=inactive]:hidden">
             <VoiceBar ui={ui} question={question} onQuestion={setQuestion} busy={busy} onPreset={pickPreset}
-              onAsk={(q) => counsel({ question: q, profile: null, doc: null }, ui)} />
+              onAsk={speak} />
           </Tabs.Content>
           <Tabs.Content value="scan" forceMount className="data-[state=inactive]:hidden">
-            <DocumentScanner ui={ui} busy={busy} onRead={(doc, profile) => counsel({ question: "", profile, doc }, ui)} />
+            <DocumentScanner ui={ui} busy={busy} onRead={(doc, profile) => counsel({ question: "", profile, doc, asked: false }, ui)} />
           </Tabs.Content>
           {/* On phones the answer comes first, so this sits below the results there. */}
           <div className="hidden lg:block">{panel}</div>
@@ -136,17 +165,35 @@ export function Studio() {
               {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
               <PathwaySkeleton /><PathwaySkeleton />
             </div>
+          ) : answer?.ask ? (
+            <div className="space-y-5">
+              {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
+              {answer.care === "low" && <LowNote ui={ui} />}
+              <Notes notes={answer.notes} ui={ui} />
+              <IntakeCard key={JSON.stringify([ask?.question, answer.profile])} start={answer.profile} goal={namedGoals(ask?.question ?? "").length > 0} ui={ui}
+                opening={opening(answer, ask?.question ?? "")} onChange={(p) => { tapped.current = p; }}
+                onDone={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile, asked: true }, ui)} />
+              <CounsellorHelp ui={ui} family={null} />
+            </div>
           ) : answer ? (
             <div className="space-y-5">
               {ask?.doc && <DocSummary doc={ask.doc} ui={ui} />}
               {answer.years_since_school !== null && answer.profile.pass_year !== null && (
                 <ReturningNotice year={answer.profile.pass_year} years={answer.years_since_school} ui={ui}
-                  onChild={() => counsel({ question: "", doc: null, profile: { ...answer.profile, pass_year: null, age: null, percent: null } }, ui)} />
+                  onChild={() => counsel({ question: "", doc: null, asked: false, profile: { ...answer.profile, pass_year: null, age: null, percent: null } }, ui)} />
+              )}
+              <Notes notes={answer.notes} ui={ui} />
+              {answer.general && answer.matches.length > 0 && (
+                <section aria-labelledby="general-title" className="rounded-card border border-warm/35 bg-warm-soft/55 p-4 sm:p-5">
+                  <h2 id="general-title" className="font-sans text-lg leading-[1.6] font-semibold">{INTAKE.general_title[ui]}</h2>
+                  <p className="max-w-[62ch]">{INTAKE.general_body[ui]}</p>
+                  <button type="button" onClick={() => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile: answer.profile, asked: false }, ui)} className="press btn btn-quiet mt-3">{INTAKE.general_button[ui]}</button>
+                </section>
               )}
               <section aria-labelledby="answer-title">
                 <h2 id="answer-title" className="text-2xl leading-[1.45] font-medium">{answer.matches.length ? UI.answer[ui] : UI.no_match_title[ui]}</h2>
                 <p className="mt-1 max-w-[64ch] text-lg leading-[1.8]">{answer.summary}</p>
-                {answer.care === "low" && <p className="mt-3 max-w-[62ch] rounded-panel bg-brand-soft px-3.5 py-3 leading-[1.8]">{CARE.low[ui].split("14416")[0]}<a href="tel:14416" className="font-semibold underline underline-offset-4">14416</a>{CARE.low[ui].split("14416")[1]}</p>}
+                {answer.care === "low" && <LowNote ui={ui} />}
                 {answer.source === "template" && answer.matches.length > 0 && <p className="text-[0.9375rem] text-ink-2">{UI.template_note[ui]}</p>}
                 <div className="mt-3">
                   <AudioPlayer key={answer.spoken_script} text={answer.spoken_script} lang={answer.spoken_lang} ui={ui} label={UI.answer[ui]} primary />
@@ -158,12 +205,14 @@ export function Studio() {
                 )}
               </section>
               {answer.matches.length > 0 && <PathwayLevels key={JSON.stringify(answer.profile)} answer={answer} ui={ui} />}
+              <CounsellorHelp ui={ui} family={{ profile: answer.profile, doc: ask?.doc ?? null, matches: answer.matches, words: ask?.question ?? "" }} />
               <div className="lg:hidden">{panel}</div>
             </div>
           ) : !error && (
             <div className="py-2 lg:py-16">
               <p className="font-display text-2xl leading-[1.5]">{UI.empty_title[ui]}</p>
               <p className="mt-1 max-w-[60ch] text-ink-2">{UI.empty_body[ui]}</p>
+              <div className="mt-6"><CounsellorHelp ui={ui} family={null} /></div>
             </div>
           )}
         </section>
@@ -174,4 +223,15 @@ export function Studio() {
       {roadmap && answer && <FamilyRoadmapModal matches={answer.matches} ui={ui} onClose={() => setRoadmap(false)} returnTo={roadmapButton} />}
     </Tabs.Root>
   );
+}
+
+function LowNote({ ui }: { ui: UiLang }) {
+  const [before, after] = CARE.low[ui].split("14416");
+  return <p className="mt-3 max-w-[62ch] rounded-panel bg-brand-soft px-3.5 py-3 leading-[1.8]">{before}<a href="tel:14416" className="font-semibold underline underline-offset-4">14416</a>{after}</p>;
+}
+
+/** Said before any advice: a goal their subjects rule out, or a class still to be passed. */
+function Notes({ notes, ui }: { notes: CounselorResponse["notes"]; ui: UiLang }) {
+  if (notes.length === 0) return null;
+  return <div className="space-y-1.5 rounded-card border border-warm/35 bg-warm-soft/55 p-4">{notes.map((n) => <p key={n.en} className="max-w-[62ch]">{n[ui]}</p>)}</div>;
 }

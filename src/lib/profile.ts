@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUCKETS, CATEGORIES, STATES, STREAMS, type StateCode, type StudentProfile } from "./types.ts";
+import { BUCKETS, CATEGORIES, LIKE_KEYS, MATTER_KEYS, STATES, STREAMS, type StateCode, type StudentProfile } from "./types.ts";
 import { normaliseDigits } from "./grounding.ts";
 
 export const profileSchema = z.object({
@@ -13,6 +13,9 @@ export const profileSchema = z.object({
   category: z.enum(CATEGORIES).nullable(),
   gender: z.enum(["female", "male"]).nullable(),
   interests: z.array(z.enum(BUCKETS)).max(BUCKETS.length),
+  // Tapped by the family; the model is never asked for these.
+  likes: z.array(z.enum(LIKE_KEYS)).max(LIKE_KEYS.length).default([]),
+  matters: z.array(z.enum(MATTER_KEYS)).max(MATTER_KEYS.length).default([]),
   low_budget: z.boolean(),
 });
 
@@ -84,6 +87,8 @@ export function mergeProfiles(model: StudentProfile, local: StudentProfile): Stu
     category: model.category ?? local.category,
     gender: model.gender ?? local.gender,
     interests: [...new Set([...model.interests, ...local.interests])],
+    likes: [...new Set([...model.likes, ...local.likes])],
+    matters: [...new Set([...model.matters, ...local.matters])],
     low_budget: model.low_budget || local.low_budget,
   };
 }
@@ -104,7 +109,7 @@ export function parseProfileLocally(raw: string): StudentProfile {
   const t = normaliseDigits(raw);
   const p: StudentProfile = {
     class_level: null, stream: null, percent: null, pass_year: null, age: null, state: null, annual_income_lakh: null,
-    category: null, gender: null, interests: [], low_budget: false,
+    category: null, gender: null, interests: [], likes: [], matters: [], low_budget: false,
   };
 
   if (/\b12\s*(?:th|vi|v[iī]n)?\b|12वीं|बारहवीं|barahvi|\+2/i.test(t)) p.class_level = "12";
@@ -141,6 +146,9 @@ export function parseProfileLocally(raw: string): StudentProfile {
   if (/commerce|कॉमर्स|accounts?\b|\bCA\b|business|बिज़नेस|बिजनेस|दुकान|dukaan|management/i.test(t)) p.interests.push("business");
   if (/influencer|creator|youtuber|gaming|animation|vfx|cyber|drone|solar|\bAI\b|यूट्यूबर|क्रिएटर|गेमिंग|एनिमेशन|साइबर|ड्रोन|सोलर|एआई/i.test(t.replace(/\bai\b/g, ""))) p.interests.push("modern");
   if (/\bITI\b|आईटीआई|skill|hunar|हुनर|hotel|होटल|teacher|टीचर|शिक्षक/i.test(t)) p.interests.push("skill");
+
+  if (/jaldi (?:kaam|kam[ae]|naukri|job)|(?:naukri|job|kaam) jaldi|earn (?:soon|early|quickly)|जल्दी (?:काम|कमा|नौकरी)|(?:नौकरी|काम) जल्दी/i.test(t)) p.matters.push("earn_soon");
+  if (/ghar (?:ke|se) (?:paas|pass|nazdeek)|door (?:nahi|mat)|bahar nahi bhej|(?:near|close to) home|too far|not far|घर के (?:पास|नज़दीक|नजदीक)|दूर नहीं|बाहर नहीं भेज/i.test(t)) p.matters.push("near_home");
 
   p.low_budget = /kam (?:paise|kharch|fees?)|sast[ai]|paise (?:kam|nahi)|कम (?:पैसे|ख़र्च|खर्च|फ़ीस|फीस)|सस्त|पैसे (?:कम|नहीं)|low (?:cost|fee|budget)|afford|gareeb|गरीब|ग़रीब/i.test(t);
   return p;

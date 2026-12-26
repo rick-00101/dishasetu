@@ -16,7 +16,7 @@ export const PRESETS: Preset[] = [
       hi: "मेरी बेटी ने हरियाणा से 12वीं मेडिकल में 68% लाए हैं। NEET नहीं निकला। हमारी आय 2 लाख सालाना है। MBBS के अलावा क्या कर सकती है?",
       en: "My daughter scored 68% in Class 12 medical in Haryana. She did not clear NEET. We earn 2 lakh a year. What can she do besides MBBS?",
     },
-    profile: { class_level: "12", stream: "pcb", percent: 68, pass_year: null, age: null, state: "haryana", annual_income_lakh: 2, category: null, gender: "female", interests: ["health"], low_budget: true },
+    profile: { class_level: "12", stream: "pcb", percent: 68, pass_year: null, age: null, state: "haryana", annual_income_lakh: 2, category: null, gender: "female", interests: ["health"], likes: [], matters: [], low_budget: true },
   },
   {
     id: "boy-ten-up",
@@ -30,7 +30,7 @@ export const PRESETS: Preset[] = [
       hi: "मेरा बेटा यूपी में 10वीं में है, 55% आते हैं। हम किसान हैं। उसे जल्दी काम सीखना है। 10वीं के बाद क्या कराएँ?",
       en: "My son is in Class 10 in UP and scores 55%. We are farmers. He wants to learn a trade soon. What should he do after Class 10?",
     },
-    profile: { class_level: "10", stream: null, percent: 55, pass_year: null, age: null, state: "up", annual_income_lakh: null, category: null, gender: "male", interests: ["design_tech", "agriculture"], low_budget: true },
+    profile: { class_level: "10", stream: null, percent: 55, pass_year: null, age: null, state: "up", annual_income_lakh: null, category: null, gender: "male", interests: ["design_tech", "agriculture"], likes: [], matters: [], low_budget: true },
   },
   {
     id: "girl-arts-rajasthan",
@@ -44,7 +44,7 @@ export const PRESETS: Preset[] = [
       hi: "मैं राजस्थान से 12वीं आर्ट्स में हूँ, 74% हैं। कानून या सेना में जाना चाहती हूँ। कोचिंग के पैसे नहीं हैं।",
       en: "I am a girl in Class 12 arts in Rajasthan with 74%. I want to go into law or defence. We cannot afford coaching.",
     },
-    profile: { class_level: "12", stream: "arts", percent: 74, pass_year: null, age: null, state: "rajasthan", annual_income_lakh: null, category: null, gender: "female", interests: ["law_defence"], low_budget: true },
+    profile: { class_level: "12", stream: "arts", percent: 74, pass_year: null, age: null, state: "rajasthan", annual_income_lakh: null, category: null, gender: "female", interests: ["law_defence"], likes: [], matters: [], low_budget: true },
   },
   {
     id: "boy-youtuber-mp",
@@ -58,6 +58,6 @@ export const PRESETS: Preset[] = [
       hi: "मेरा बेटा एमपी में 12वीं कॉमर्स में है, 62% हैं। वह यूट्यूबर बनना चाहता है और कहता है कॉलेज नहीं जाना। क्या करें?",
       en: "Our son is in Class 12 commerce in MP with 62%. He wants to be a YouTuber and says he will not go to college. What should we do?",
     },
-    profile: { class_level: "12", stream: "commerce", percent: 62, pass_year: null, age: null, state: "mp", annual_income_lakh: null, category: null, gender: "male", interests: ["modern"], low_budget: false },
+    profile: { class_level: "12", stream: "commerce", percent: 62, pass_year: null, age: null, state: "mp", annual_income_lakh: null, category: null, gender: "male", interests: ["modern"], likes: [], matters: [], low_budget: false },
   },
 ];

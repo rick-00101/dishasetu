@@ -42,6 +42,8 @@ export const REASON_LABEL: Record<MatchReason, Tri> = {
   low_cost: { hl: "Kam kharcha", hi: "कम खर्च", en: "Low cost" },
   near_home: { hl: "Aapke rajya mein", hi: "आपके राज्य में", en: "In your state" },
   any_stream: { hl: "Kisi bhi stream se", hi: "किसी भी स्ट्रीम से", en: "Open to any stream" },
+  liked: { hl: "Mann lagne wala kaam", hi: "मन लगने वाला काम", en: "Goes with what they enjoy" },
+  short: { hl: "Chhota course", hi: "छोटा कोर्स", en: "Shorter course" },
   apply_open: { hl: "Form abhi khula hai", hi: "फ़ॉर्म अभी खुला है", en: "Applications open now" },
 };
 

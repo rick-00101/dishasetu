@@ -17,6 +17,13 @@ export type StateCode = (typeof STATES)[number];
 export const CATEGORIES = ["general", "ews", "obc", "sc", "st"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Everyday things a child enjoys, picked by tapping. Never filled in by a model. */
+export const LIKE_KEYS = ["fixing", "computers", "why", "caring", "farm", "drawing", "numbers", "teaching", "justice", "uniform", "video", "hosting"] as const;
+export type LikeKey = (typeof LIKE_KEYS)[number];
+/** Low cost has its own field, `low_budget`. */
+export const MATTER_KEYS = ["earn_soon", "big_goal", "near_home"] as const;
+export type MatterKey = (typeof MATTER_KEYS)[number];
+
 /** `null` always means "the family has not told us", never a guess. */
 export interface StudentProfile {
   class_level: "10" | "12" | null;
@@ -30,6 +37,8 @@ export interface StudentProfile {
   category: Category | null;
   gender: "female" | "male" | null;
   interests: Bucket[];
+  likes: LikeKey[];
+  matters: MatterKey[];
   low_budget: boolean;
 }
 
@@ -44,6 +53,8 @@ export const EMPTY_PROFILE: StudentProfile = {
   category: null,
   gender: null,
   interests: [],
+  likes: [],
+  matters: [],
   low_budget: false,
 };
 
@@ -175,7 +186,7 @@ export interface LoanRecord extends Verification {
 }
 
 export type MatchReason =
-  | "stream" | "marks" | "interest" | "low_cost" | "near_home" | "any_stream" | "apply_open";
+  | "stream" | "marks" | "interest" | "low_cost" | "near_home" | "any_stream" | "apply_open" | "liked" | "short";
 
 export interface MatchedScholarship {
   scholarship: ScholarshipRecord;
@@ -197,7 +208,16 @@ export interface PathwayMatch {
   scholarships: MatchedScholarship[];
 }
 
+/** A goal the family named that their details rule out. Said plainly, never dropped in silence. */
+export interface BlockedGoal { name: Tri; why: "stream" | "marks" | "age"; streams: Stream[]; min_percent: number | null }
+
 export interface CounselorResponse {
+  /** True when too little is known. No paths come with it, only questions. */
+  ask: boolean;
+  /** True when nothing about the child is known, so the paths are only general. */
+  general: boolean;
+  /** Fixed sentences the family must hear first, such as a goal their subjects do not allow. */
+  notes: Tri[];
   profile: StudentProfile;
   /** "crisis" comes with no paths at all: only people and helplines. */
   care: "none" | "low" | "crisis";

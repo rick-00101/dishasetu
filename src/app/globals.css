@@ -185,4 +185,9 @@
     animation: none !important;
   }
   [data-print-card] { break-inside: avoid; }
+  /* The counsellor page has to fit on one sheet. */
+  [data-print-compact] { font-size: 0.8125rem; line-height: 1.5; }
+  [data-print-compact] * { font-size: inherit !important; line-height: inherit !important; }
+  [data-print-compact] h2 { font-size: 1.125rem !important; }
+  [data-print-compact] section, [data-print-compact] h3, [data-print-compact] p { margin-top: 0.5rem; padding-top: 0.35rem; }
 }

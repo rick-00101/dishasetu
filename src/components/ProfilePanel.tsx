@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { BUCKET_LABEL, CATEGORY_LABEL, STATE_LABEL, STREAM_LABEL } from "@/lib/copy";
 import { UI } from "@/lib/i18n";
-import { BUCKETS, CATEGORIES, STATES, STREAMS, type StudentProfile, type UiLang } from "@/lib/types";
+import { INTAKE, LIKES, MATTERS } from "@/lib/intake";
+import { BUCKETS, CATEGORIES, LIKE_KEYS, MATTER_KEYS, STATES, STREAMS, type StudentProfile, type UiLang } from "@/lib/types";
 
 /** Mount with a `key` that changes with the profile, so edits start from the latest one. */
 export function ProfilePanel({ profile, ui, busy, onApply }: {
@@ -25,6 +26,23 @@ export function ProfilePanel({ profile, ui, busy, onApply }: {
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     </label>
+  );
+
+  const chips = <T extends string>(legend: string, all: readonly T[], value: T[], label: (v: T) => string, change: (v: T[]) => void) => (
+    <fieldset className="mt-3.5">
+      <legend className="text-[0.9375rem] text-ink-2">{legend}</legend>
+      <div className="mt-1 flex flex-wrap gap-2">
+        {all.map((v) => {
+          const on = value.includes(v);
+          return (
+            <button key={v} type="button" aria-pressed={on} onClick={() => change(on ? value.filter((x) => x !== v) : [...value, v])}
+              className={`press min-h-11 rounded-control border px-3 py-1 text-left leading-normal ${on ? "border-brand bg-brand-soft font-semibold" : "border-line bg-subtle hover:border-line-strong"}`}>
+              {label(v)}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 
   return (
@@ -54,21 +72,11 @@ export function ProfilePanel({ profile, ui, busy, onApply }: {
         {select("category", UI.f_category[ui], CATEGORIES.map((c) => [c, CATEGORY_LABEL[c]]))}
         {select("gender", UI.f_gender[ui], [["female", UI.girl[ui]], ["male", UI.boy[ui]]])}
       </div>
-      <fieldset className="mt-3.5">
-        <legend className="text-[0.9375rem] text-ink-2">{UI.f_interest[ui]}</legend>
-        <div className="mt-1 flex flex-wrap gap-2">
-          {BUCKETS.map((b) => {
-            const on = p.interests.includes(b);
-            return (
-              <button key={b} type="button" aria-pressed={on}
-                onClick={() => set("interests", on ? p.interests.filter((x) => x !== b) : [...p.interests, b])}
-                className={`press min-h-11 rounded-control border px-3 leading-normal ${on ? "border-brand bg-brand-soft font-semibold" : "border-line bg-subtle hover:border-line-strong"}`}>
-                {BUCKET_LABEL[b][ui]}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
+      {/* Tapped answers and fields named in speech are both kept; the everyday list is the one shown unless only fields are known. */}
+      {p.interests.length > 0 && p.likes.length === 0
+        ? chips(UI.f_interest[ui], BUCKETS, p.interests, (b) => BUCKET_LABEL[b][ui], (v) => set("interests", v))
+        : chips(INTAKE.f_likes[ui], LIKE_KEYS, p.likes, (k) => LIKES[k].label[ui], (v) => set("likes", v))}
+      {chips(INTAKE.f_matters[ui], MATTER_KEYS, p.matters, (k) => MATTERS[k][ui], (v) => set("matters", v))}
       <label className="mt-2 flex min-h-11 items-center gap-2.5">
         <input type="checkbox" name="low_budget" checked={p.low_budget} onChange={(e) => set("low_budget", e.target.checked)} className="size-5" />
         {UI.f_budget[ui]}

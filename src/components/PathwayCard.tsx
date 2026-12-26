@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, TriangleAlert, UserCheck, Wallet,
+  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, RefreshCw, TriangleAlert, UserCheck, Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { fill, formatDate } from "@/lib/client";
@@ -159,7 +159,8 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
           </div>}
         </Question>
         {p.reality && <Question icon={TriangleAlert} title={UI.reality[ui]}><RichText text={p.reality[ui]} /></Question>}
-        <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /></Question>
+        <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /><span className="block text-[0.9375rem] text-ink-2">{UI.general_note[ui]}</span></Question>
+        <Question icon={RefreshCw} title={UI.varies[ui]}><RichText text={fill(UI.varies_body[ui], { y: p.academic_year })} /></Question>
         <Question icon={BookOpen} title={QUESTIONS.coaching[ui]}><RichText text={COACHING[p.coaching][ui]} /></Question>
         <Question icon={GraduationCap} title={UI.where[ui]}>
           <span translate="no">{p.institutes.map((i) => `${i.name} (${i.place})`).join(", ")}</span>

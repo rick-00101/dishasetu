@@ -16,6 +16,9 @@ Voice-first education guide for rural and semi-urban Indian families. Next.js Ap
 - A fee that belongs to one campus needs `fee_only_at`, so it is always told with the place.
 - **Every record needs an official source**, a `verified_on` date and an `academic_year`. If a figure cannot be confirmed on an official site, leave it out and point to the portal. No cutoffs, salaries or private coaching.
 - A scholarship with a rule we cannot test (board percentile, age, approved course list) must have `needs_check: true`.
+- **Ask before advising.** `src/lib/intake.ts` decides what is missing; until then the counsel route returns `ask: true` and no paths. What a child enjoys (`LIKES`) is tapped, never filled in by a model. Do not pad results with paths unrelated to it, and never let file order choose the first path.
+- Things a family must hear (a goal their subjects rule out, a class not passed) go in `notes`, in fixed words, on screen and aloud.
+- The counsellor page (`src/lib/handoff.ts`) is built on the phone without a model and lists what was not said as missing.
 - Every pathway has a `tier` (`ambitious` or `steady`) and an `entry_rule`. Use `age: "none"` or `"limit"` only when an official page says so; otherwise `"unknown"`. `max_gap` is the most years allowed between passing school and the next intake.
 - `pass_year` changes the advice. Someone who left school years ago must never be shown school-leaver paths or merit-list scholarships.
 - Facts read from a family's document are labelled as unverified and never get the "checked" badge.
@@ -45,3 +48,43 @@ Check the `sarvam-docs` MCP server or the installed skills before changing any o
 - Devanagari needs line-height around 1.8, left-aligned, about 60-68 characters wide. No all-caps labels.
 - Spoken Hindi is always written in Devanagari, even when the page is in Hinglish.
 - Motion under 250 ms and off under `prefers-reduced-motion`. One level of card nesting at most.
+
+## Current work (saved 26 December 2026)
+
+Remove this section once the work is submitted. Submission is due within 3 days of 26 December; the exact time is not known, so ask.
+
+**State**
+
+- Last commit on GitHub `main` is `b5878dd`. Everything under "Built today" is **uncommitted** in the working tree. The user has not yet approved committing or pushing it, so ask first.
+- 83/83 tests, typecheck, lint, production build and browser suites passed.
+
+**Built today**
+
+- Asking before advising: `src/lib/intake.ts`, `IntakeCard.tsx`, `ask`/`general`/`notes` in the counsel route.
+- Ranking by what the child enjoys and what matters to the family, with unrelated paths removed: `matcher.ts`.
+- NCS help and the one-page counsellor sheet: `CounsellorHelp.tsx`, `src/lib/handoff.ts`.
+- Replies naming another path's scholarship or institute are rejected; the badge covers only fees and rules; cards say what changes every year.
+- Counsel limit raised from 15 to 30 a minute per IP, because judges may share one Wi-Fi.
+
+**Next, in order**
+
+1. Ask to commit and push.
+2. Go live: the user logs in to a host such as Vercel and adds `SARVAM_API_KEY` there.
+3. Test the microphone on a real phone.
+4. Polish: small screens, slow internet, clumsy Hindi in model replies, how often the template answer appears.
+5. Update the README screenshots, then the demo video and the form.
+
+**Known gaps**
+
+- No sports path, though students may mention sports. The user dropped it with the discovery flow, life pictures and JIPMAT; do not build these unless asked.
+- Exact scholarship and exam form names were requested but not added.
+- Translations and the crisis screen have not been read by a native speaker or a counsellor.
+- The care check misses some messages, and the offline word list is much weaker than the online check.
+
+**Decisions**
+
+- Human help goes through NCS (1514), not Samvaad call transfer, which works only on phone calls with someone answering.
+- Never say NCS is free at every stage: its FAQs mention a counselling fee. Its registration and job services are free.
+- Cutoffs are described as changing every year, with the official link and no number.
+
+Older plan and official facts found for the dropped parts: `~/.claude/plans/pasted-content-id-a5ec-dishas-temporal-stearns-of-73275347-1f26-4baf-b982-b2d69acc7913.md`. Browser test scripts are in `/tmp/claude-1000/s/763155845338/scratchpad/pw/` and may be gone after a restart; `run.sh <suite>` runs them against a fake Sarvam API. Run at most two suites together, or they hit the rate limit.

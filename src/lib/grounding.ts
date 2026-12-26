@@ -54,6 +54,13 @@ export function feesWithoutPlace(output: string, records: { cost: string; fee_on
   });
 }
 
+/** Schemes and institutes named in the reply that belong to some other path. */
+export function foreignNames(output: string, own: string, known: string[]): string[] {
+  const flat = (x: string) => x.toLowerCase().replace(/\s+/g, " ");
+  const said = flat(output);
+  return [...new Set(known)].filter((n) => n.length > 5 && said.includes(flat(n)) && !flat(own).includes(flat(n)));
+}
+
 /** True when at least one of the official odds figures is actually said. */
 export function statesOdds(output: string, reality: string): boolean {
   const said = numbersIn(output);
@@ -82,6 +89,7 @@ export function cleanForSpeech(text: string): string {
     .replace(/https?:\/\/\S+/g, "")
     // Lower case only: "B.Com" is a degree, not a web address.
     .replace(/\b(?:[a-z0-9-]+\.)+(?:gov|nic|ac|edu|org|com|in)\b(?:\/\S*)?/g, "")
+    .replace(/\s*\(\s*\)/g, "")
     .replace(/^\s*(?:[-•*]|#{1,6}|\d+[.)])\s+/gm, "")
     .replace(/[*_`#>|~]/g, "")
     .replace(/\s+/g, " ")

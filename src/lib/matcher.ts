@@ -1,6 +1,7 @@
+import { likedPaths } from "./intake.ts";
 import { TIERS } from "./types.ts";
 import type {
-  CycleStatus, MatchedScholarship, MatchReason, PathwayMatch, PathwayRecord, ScholarshipRecord, StudentProfile,
+  BlockedGoal, CycleStatus, MatchedScholarship, MatchReason, PathwayMatch, PathwayRecord, ScholarshipRecord, StudentProfile,
 } from "./types.ts";
 
 /** Pure functions: the data and today's date come in as arguments. */
@@ -147,11 +148,24 @@ export function namedGoals(question: string): string[] {
   return out.filter((id) => !no.includes(id));
 }
 
+/** Named goals that the subjects, marks or age rule out, with the reason. */
+export function blockedGoals(s: StudentProfile, pathways: PathwayRecord[], goals: string[], today: string): BlockedGoal[] {
+  return pathways.filter((p) => goals.includes(p.id)).flatMap((p): BlockedGoal[] => {
+    const min = minimumMarks(p, s);
+    const why = !streamFits(p, s) ? "stream" : !entryAllowed(p, s, today) ? "age"
+      : s.class_level === "12" && min !== null && s.percent !== null && s.percent < min ? "marks" : null;
+    return why ? [{ name: p.name, why, streams: p.streams, min_percent: min }] : [];
+  });
+}
+
 export function matchPathways(
   s: StudentProfile, pathways: PathwayRecord[], scholarships: ScholarshipRecord[], today: string, goals: string[] = [],
 ): PathwayMatch[] {
   const scored: PathwayMatch[] = [];
   const returning = isReturning(s, today);
+  const liked = likedPaths(s.likes);
+  /** Nothing about the child is known, so no field deserves to lead. */
+  const blind = liked.size === 0 && s.interests.length === 0 && goals.length === 0;
 
   for (const p of pathways) {
     const isTen = s.class_level === "10";
@@ -162,7 +176,7 @@ export function matchPathways(
     if (!entryAllowed(p, s, today)) continue;
     if (p.for_class_10_only && s.class_level === "12") continue;
     // Being a creator is never our idea: only for a child who has shown the interest.
-    if (p.id === "creator-side" && !goals.includes(p.id) && !s.interests.includes("modern")) continue;
+    if (p.id === "creator-side" && !goals.includes(p.id) && !s.interests.includes("modern") && !liked.has(p.id)) continue;
 
     const min = minimumMarks(p, s);
     // Only Class 12 marks can rule out a Class 12 entry requirement.
@@ -172,8 +186,10 @@ export function matchPathways(
     let score = 0;
     const direct = s.interests.includes(p.bucket);
     if (direct || p.also.some((b) => s.interests.includes(b))) { score += direct ? 5 : 4; reasons.push("interest"); }
+    const fit = liked.get(p.id);
+    if (fit) { score += fit; reasons.push("liked"); }
     // With no interest named, the stream is the best hint: medical leans to health, commerce to business.
-    if (s.interests.length === 0 && ((s.stream === "pcb" && p.bucket === "health") || (s.stream === "commerce" && p.bucket === "business"))) score += 4;
+    if (blind && ((s.stream === "pcb" && p.bucket === "health") || (s.stream === "commerce" && p.bucket === "business"))) score += 4;
     if (s.stream !== null && p.streams.length > 0) { score += 2; reasons.push("stream"); }
     // Unknown stream after Class 12: do not lead with something they may not be allowed to take.
     if (s.stream === null && s.class_level !== "10" && p.streams.length > 0 && !s.interests.includes(p.bucket)) score -= 3;
@@ -183,7 +199,9 @@ export function matchPathways(
     }
     if (s.class_level === "12" && min !== null && s.percent !== null) { score += 1; reasons.push("marks"); }
     // Exams with long odds: worth raising with strong marks, not worth leading with on weak ones.
-    if (p.long_odds_exam && s.percent !== null) score += s.percent >= 75 ? 2 : s.percent < 60 ? -3 : 0;
+    // Without a known interest or stream, high marks alone are no reason to suggest them.
+    if (p.long_odds_exam && blind) score -= s.stream === null ? 4 : 0;
+    else if (p.long_odds_exam && s.percent !== null) score += s.percent >= 75 ? 2 : s.percent < 60 ? -3 : 0;
     if (goals.includes(p.id)) { score += 12; if (!reasons.includes("interest")) reasons.push("interest"); }
     if (p.fee_level === "free" || p.fee_level === "low") {
       score += s.low_budget ? 3 : 1;
@@ -192,8 +210,13 @@ export function matchPathways(
       score -= 3;
     }
     if (s.state && s.state !== "other" && p.institutes.some((i) => i.state === s.state)) {
-      score += 1; reasons.push("near_home");
+      score += s.matters.includes("near_home") ? 4 : 1; reasons.push("near_home");
     }
+    if (s.matters.includes("near_home") && p.distance) score += 4;
+    if (s.matters.includes("earn_soon")) {
+      if (p.money.years <= 2) { score += 3; reasons.push("short"); } else if (p.money.years >= 4) score -= 2;
+    }
+    if (s.matters.includes("big_goal") && p.money.years >= 4) score += 2;
     if (isTen && p.entry_level === "after_10") {
       // Learning a trade or a diploma means starting now, not after Class 12.
       const practical = s.interests.includes("skill") || s.interests.includes("design_tech");
@@ -234,10 +257,19 @@ export function matchPathways(
     // An adult gets paths known to accept them, if there is a real choice of those.
     const confirmed = pool.filter((m) => !m.check_age || goals.includes(m.pathway.id));
     if (confirmed.length >= 2) pool = confirmed;
+    if (liked.size > 0) {
+      // Once we know what they enjoy, unrelated paths are noise. One stays as a wider look;
+      // an ambitious list with nothing suitable stays empty instead of being padded.
+      const suits = (m: PathwayMatch) => m.reasons.includes("liked") || m.reasons.includes("interest");
+      const fits = pool.filter(suits);
+      const spare = tier === "steady" ? Math.max(1, 3 - fits.length) : fits.length === 1 ? 1 : 0;
+      pool = [...fits, ...pool.filter((m) => !suits(m)).slice(0, spare)];
+    }
     for (const m of pool) {
       const bucket = m.pathway.bucket;
       const n = perBucket.get(bucket) ?? 0;
-      if (n >= (s.interests.includes(bucket) ? MAX_IF_INTERESTED : MAX_PER_BUCKET)) continue;
+      const wanted = s.interests.includes(bucket) || liked.has(m.pathway.id);
+      if (n >= (blind && s.stream === null ? 1 : wanted ? MAX_IF_INTERESTED : MAX_PER_BUCKET)) continue;
       const provider = m.pathway.institutes[0].name;
       const same = perProvider.get(provider) ?? 0;
       if (same >= MAX_PER_PROVIDER) continue;
