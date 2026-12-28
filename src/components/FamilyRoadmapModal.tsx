@@ -63,7 +63,8 @@ export function FamilyRoadmapModal({ matches, ui, onClose, returnTo }: {
   const card = buildCard(chosen, (t) => (lang === "hi-IN" ? t.hi : lang === "en-IN" ? t.en : (words[t.en] ?? t.en)));
   const partial = lang !== "hi-IN" && lang !== "en-IN" && cardSentences(chosen).some((s) => kept.has(s));
   const rtl = isRtl(card.intro);
-  const ready = chosen.length > 0 && !loading && !error;
+  // Show already-saved/partial translations even when some lines hit a temporary error.
+  const ready = chosen.length > 0 && !loading && (error === null || Object.keys(words).length > 0 || lang === "hi-IN" || lang === "en-IN");
   const text = cardText(card);
 
   async function copy() {

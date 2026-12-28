@@ -42,7 +42,7 @@
     "max_loan": null,
     "rate": null,
     "interest_help": "three",
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "id": "pm-vidyalaxmi",
     "name": {
       "hl": "PM-Vidyalaxmi loan",
@@ -50,14 +50,14 @@
       "en": "PM-Vidyalaxmi loan"
     },
     "offer": {
-      "hl": "Bina girvi aur bina guarantor ka loan, 15 saal mein chukana. Aay ₹8 lakh tak ho to ₹10 lakh tak ke loan par 3% byaaj sahayata.",
-      "hi": "बिना गिरवी और बिना गारंटर का लोन, 15 साल में चुकाना। आय ₹8 लाख तक हो तो ₹10 लाख तक के लोन पर 3% ब्याज सहायता।",
-      "en": "A loan with no collateral and no guarantor, repaid over 15 years. With income up to ₹8 lakh, there is a 3% interest subsidy on loans up to ₹10 lakh."
+      "hl": "Bina girvi aur bina guarantor ka loan, 15 saal mein chukana (₹7.5 lakh tak 75% sarkari guarantee). Aay ₹8 lakh tak ho to saal ke 1 lakh naye chhatron ko ₹10 lakh tak ke loan par 3% byaaj sahayata.",
+      "hi": "बिना गिरवी और बिना गारंटर का लोन, 15 साल में चुकाना (₹7.5 लाख तक 75% सरकारी गारंटी)। आय ₹8 लाख तक हो तो साल के 1 लाख नए छात्रों को ₹10 लाख तक के लोन पर 3% ब्याज सहायता।",
+      "en": "A loan with no collateral and no guarantor, repaid over 15 years (75% government credit guarantee up to ₹7.5 lakh). With income up to ₹8 lakh, up to 1 lakh fresh students a year get a 3% interest subsidy on loans up to ₹10 lakh."
     },
     "condition": {
-      "hl": "Sirf soochi ke 1,425 sansthanon mein, merit se admission par. Management quota par nahi.",
-      "hi": "सिर्फ़ सूची के 1,425 संस्थानों में, मेरिट से दाख़िले पर। मैनेजमेंट कोटे पर नहीं।",
-      "en": "Only at the 1,425 listed institutions, with admission on merit. Not for management quota."
+      "hl": "Sirf soochi ke 1,400 se zyada sansthanon mein, merit se admission par. Management quota ya kisi aur sarkari scholarship ke saath nahi.",
+      "hi": "सिर्फ़ सूची के 1,400 से ज़्यादा संस्थानों में, मेरिट से दाख़िले पर। मैनेजमेंट कोटे या किसी और सरकारी छात्रवृत्ति के साथ नहीं।",
+      "en": "Only at the over 1,400 listed institutions, with admission on merit. Not for management quota, and not with another government scholarship or interest subsidy."
     },
     "portal": {
       "label": "pmvidyalaxmi.co.in",
@@ -180,9 +180,9 @@
     "max_income_lakh": null,
     "max_age": 25,
     "max_loan": 400000,
-    "rate": null,
+    "rate": 0,
     "interest_help": null,
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "id": "br-credit-card",
     "name": {
       "hl": "Bihar Student Credit Card",
@@ -190,14 +190,14 @@
       "en": "Bihar Student Credit Card"
     },
     "offer": {
-      "hl": "₹4 lakh tak ka loan rajya sarkar se.",
-      "hi": "₹4 लाख तक का लोन राज्य सरकार से।",
-      "en": "A loan of up to ₹4 lakh from the state."
+      "hl": "₹4 lakh tak ka 0% byaaj wala loan rajya sarkar se. Course ke 1 saal baad (ya naukri lagne par) kist shuru: ₹2 lakh tak 84 mahine, usse upar 120 mahine.",
+      "hi": "₹4 लाख तक का 0% ब्याज वाला लोन राज्य सरकार से। कोर्स के 1 साल बाद (या नौकरी लगने पर) किस्त शुरू: ₹2 लाख तक 84 महीने, उससे ऊपर 120 महीने।",
+      "en": "A 0% interest loan of up to ₹4 lakh from the state. Repayment starts 1 year after the course (or on getting a job): up to 84 months for loans up to ₹2 lakh, and 120 months above that."
     },
     "condition": {
-      "hl": "Bihar ke niwasi, umar 25 saal tak. Naya byaaj niyam portal par dekhein.",
-      "hi": "बिहार के निवासी, उम्र 25 साल तक। नया ब्याज नियम पोर्टल पर देखें।",
-      "en": "Bihar residents up to age 25. Check the portal for the new interest rule."
+      "hl": "Bihar ke niwasi, umar 25 saal tak. Sabhi vargon ke liye 0% byaaj; mool dhan wapas karna hoga.",
+      "hi": "बिहार के निवासी, उम्र 25 साल तक। सभी वर्गों के लिए 0% ब्याज; मूलधन वापस करना होगा।",
+      "en": "Bihar residents up to age 25. 0% interest across all categories; the principal must be repaid."
     },
     "portal": {
       "label": "7nishchay-yuvaupmission.bihar.gov.in",
@@ -206,6 +206,6 @@
     "source_urls": [
       "https://bvm.bihar.gov.in/submission/nc/nishchay-1-aarthik-hal-yuvao-ko-bal/"
     ],
-    "academic_year": "Current scheme page"
+    "academic_year": "2026 rules"
   }
 ]

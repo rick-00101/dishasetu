@@ -68,6 +68,10 @@ test("one campus's fee must be told with its place", () => {
   assert.deepEqual(feesWithoutPlace("ITI की फ़ीस 1,800 रुपये है", iti), ["Ludhiana"]);
   assert.deepEqual(feesWithoutPlace("NSTI लुधियाना में फ़ीस 1800 रुपये है", iti), []);
   assert.deepEqual(feesWithoutPlace("ITI की फ़ीस वहाँ पता करें", iti), []);
+  // Income slabs like "₹1 lakh" / "₹5 lakh" must never falsely match "1 in 10" or "5 year".
+  const iit = [{ cost: "IIT Bombay charges ₹1,00,000 a semester. Fully waived under ₹1 lakh, two-thirds up to ₹5 lakh.", fee_only_at: ["Bombay", "बॉम्बे"] }];
+  assert.deepEqual(feesWithoutPlace("About 1 in 10 got an IIT seat in 2025.", iit), []);
+  assert.deepEqual(feesWithoutPlace("IIT charges ₹1,00,000 a semester.", iit), ["Bombay"]);
 });
 
 test("spoken Hindi must be Devanagari, and outcomes are not promised", () => {

@@ -67,6 +67,22 @@ test("no figure is promised without an official number, and no coaching brand is
   assert.doesNotMatch(all, /allen|aakash|byju|physics wallah|fiitjee|resonance/i);
 });
 
+test("no merit-list or capped scholarship claims likely fit without check", () => {
+  for (const s of scholarships) {
+    if (!s.rules.needs_check) {
+      assert.doesNotMatch(s.condition.en, /merit list|top \d+|percentile|\bslot|\bawards nationwide|cannot be combined|not with another/i, s.id);
+    }
+  }
+});
+
+test("loan rates match record metadata when stated", () => {
+  for (const l of loans) {
+    if (l.rate !== null) {
+      assert.ok(l.offer.en.includes(`${l.rate}%`), `${l.id}: expected ${l.rate}% in offer.en`);
+    }
+  }
+});
+
 test("22 scheduled languages plus English, 11 with speech", () => {
   assert.equal(LANGUAGES.length, 23);
   for (const l of LANGUAGES) assert.equal(l.speaker !== null, (SPEECH_CODES as readonly string[]).includes(l.code), l.code);

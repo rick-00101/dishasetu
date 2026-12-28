@@ -69,10 +69,19 @@ export function DocumentScanner({ ui, busy, onRead }: {
       if (stale()) return;
       setStep("read");
       const deadline = Date.now() + GIVE_UP_MS;
+      let misses = 0;
       while (Date.now() < deadline) {
         await wait(POLL_MS);
         if (stale()) return;
-        const s = await api<Status>(`/api/sarvam/scan?job=${job}`);
+        let s: Status;
+        try {
+          s = await api<Status>(`/api/sarvam/scan?job=${job}`, undefined, 20_000);
+          misses = 0;
+        } catch (err) {
+          const k = errorKey(err);
+          if ((k === "offline" || k === "timeout") && misses < 2) { misses++; continue; }
+          throw err;
+        }
         if (stale()) return;
         if (s.state === "done") {
           setStep("match");

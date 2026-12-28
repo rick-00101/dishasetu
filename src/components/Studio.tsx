@@ -1,11 +1,11 @@
 "use client";
 
 import * as Tabs from "@radix-ui/react-tabs";
-import { Camera, Mic, ScrollText } from "lucide-react";
+import { Camera, Compass, Mic, Play, ScrollText, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { errorKey, HTML_LANG, postJson, setTab, setUiLang, useTab, useUiLang, type Tab } from "@/lib/client";
 import { UI, type ErrorKey } from "@/lib/i18n";
-import type { Preset } from "@/lib/presets";
+import { PRESETS, type Preset } from "@/lib/presets";
 import type { CounselorResponse, DocFacts, StudentProfile, UiLang } from "@/lib/types";
 import { INTAKE } from "@/lib/intake";
 import { isReturning, namedGoals, todayInIndia, yearsAgo } from "@/lib/matcher";
@@ -17,6 +17,7 @@ import { CounsellorHelp } from "./CounsellorHelp";
 import { DocSummary, DocumentScanner } from "./DocumentScanner";
 import { ErrorBanner } from "./ErrorBanner";
 import { FamilyRoadmapModal } from "./FamilyRoadmapModal";
+import { HERO_DEMO_LABEL, HeroComposer } from "./HeroComposer";
 import { IntakeCard } from "./IntakeCard";
 import { PathwaySkeleton } from "./PathwayCard";
 import { PathwayLevels, ReturningNotice } from "./PathwayLevels";
@@ -40,6 +41,7 @@ export function Studio() {
   const [ask, setAsk] = useState<Ask | null>(null);
   const [answer, setAnswer] = useState<CounselorResponse | null>(null);
   const [busy, setBusy] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<ErrorKey | null>(null);
   const [roadmap, setRoadmap] = useState(false);
   const [crisis, setCrisis] = useState<CareCheck["about"] | null>(null);
@@ -52,11 +54,11 @@ export function Studio() {
 
   useEffect(() => { document.documentElement.lang = HTML_LANG[ui]; }, [ui]);
 
-  async function counsel(next: Ask, lang: UiLang, reveal = true) {
+  async function counsel(next: Ask, lang: UiLang, reveal = true, keepCurrent = false) {
     request.current?.abort();
     // Checked on the phone first, so it works offline and nothing is sent anywhere.
     const care = checkCare(next.question);
-    if (care.care === "crisis") { setBusy(false); setError(null); setAnswer(null); setAsk(null); setCrisis(care.about); return; }
+    if (care.care === "crisis") { setBusy(false); setRefreshing(false); setError(null); setAnswer(null); setAsk(null); setCrisis(care.about); return; }
     setCrisis(null);
     const ctl = new AbortController();
     request.current = ctl;
@@ -65,8 +67,9 @@ export function Studio() {
     tapped.current = null;
     const key = JSON.stringify([next, lang]);
     const known = answers.current.get(key);
-    if (known) { setAnswer(known); setBusy(false); return; }
-    setBusy(true);
+    if (known) { setAnswer(known); setBusy(false); setRefreshing(false); return; }
+    if (keepCurrent && answer) setRefreshing(true);
+    else setBusy(true);
     if (reveal && (matchMedia("(max-width: 1023px)").matches || (results.current?.getBoundingClientRect().top ?? 0) < 0)) {
       const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
       requestAnimationFrame(() => results.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }));
@@ -82,16 +85,20 @@ export function Studio() {
       setAsk(read);
       answers.current.set(JSON.stringify([read, lang]), res);
     } catch (e) {
-      if (!ctl.signal.aborted) { setError(errorKey(e)); setAnswer(null); }
+      if (!ctl.signal.aborted) { setError(errorKey(e)); if (!keepCurrent) setAnswer(null); }
     } finally {
-      if (request.current === ctl) setBusy(false);
+      if (request.current === ctl) { setBusy(false); setRefreshing(false); }
     }
   }
 
   function changeLang(l: UiLang) {
     setUiLang(l);
-    // The question cards hold all three languages already.
-    if (ask && !answer?.ask) void counsel(ask, l, false);
+    // Keep existing verified cards visible while refreshing only the explanation text.
+    if (ask && !answer?.ask) void counsel(ask, l, false, true);
+  }
+  function goHome() {
+    request.current?.abort();
+    setBusy(false); setRefreshing(false); setError(null); setAnswer(null); setAsk(null); setCrisis(null); setTab("ask");
   }
   function pickPreset(p: Preset) {
     setQuestion(p.question[ui]);
@@ -116,48 +123,100 @@ export function Studio() {
       onApply={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile, asked: true }, ui)} />
   );
 
+  const isHomeHero = crisis === null && tab === "ask" && !answer && !busy && !error;
+
+  const pillNav = (floating: boolean) => (
+    <div className={`mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:flex-nowrap ${floating ? "" : "min-h-14 px-3 py-2 sm:h-14 sm:px-6 sm:py-0"}`}>
+      <button type="button" onClick={goHome} translate="no"
+        className="press order-1 flex min-h-10 shrink-0 items-center gap-2 rounded-full pr-1 text-left font-display text-[1.1875rem] leading-none font-semibold text-[#171717] sm:min-h-11 sm:text-[1.3125rem]">
+        <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#171717] text-white sm:size-9">
+          <Compass aria-hidden strokeWidth={2} className="size-4.5" />
+        </span>
+        <span>DishaSetu</span>
+      </button>
+
+      <Tabs.List
+        aria-label="DishaSetu"
+        className={`order-3 mx-auto flex w-full max-w-[18rem] items-center justify-center gap-0.5 rounded-full p-1 sm:order-2 sm:mx-0 sm:w-auto sm:max-w-none ${floating ? "border border-white/75 bg-white/75 shadow-[0_6px_20px_-10px_rgba(28,25,23,0.18)] backdrop-blur-md" : "border border-line bg-subtle/80"}`}
+      >
+        {([["ask", Mic, UI.tab_ask, UI.tab_ask_short], ["scan", Camera, UI.tab_scan, UI.tab_scan_short]] as const).map(([v, Icon, long, short]) => (
+          <Tabs.Trigger key={v} value={v} aria-label={long[ui]}
+            className="press flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[0.9375rem] leading-none font-medium text-ink-2 hover:text-ink data-[state=active]:bg-white data-[state=active]:font-semibold data-[state=active]:text-ink data-[state=active]:shadow-[0_1px_4px_rgba(28,25,23,0.1)] sm:flex-initial sm:px-3.5">
+            <Icon aria-hidden strokeWidth={1.85} className="hidden size-4 sm:block" />
+            <span className="md:hidden">{short[ui]}</span><span className="hidden md:inline">{long[ui]}</span>
+          </Tabs.Trigger>
+        ))}
+        {crisis === null && (
+          <a href="#help-section" className="press hidden min-h-9 items-center gap-1.5 rounded-full px-3 py-1 text-[0.9375rem] leading-none font-medium text-ink-2 hover:text-ink lg:flex">
+            <Users aria-hidden strokeWidth={1.85} className="size-4" />
+            <span>{ui === "hi" ? "काउंसलर" : "Counsellor"}</span>
+          </a>
+        )}
+      </Tabs.List>
+
+      <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3">
+        {floating && (
+          <button type="button" onClick={() => pickPreset(PRESETS[0])}
+            className="press hidden min-h-10 items-center gap-1.5 rounded-full bg-[#171717] px-3.5 text-[0.9375rem] font-semibold text-white hover:bg-[#322e2b] md:inline-flex">
+            <Play aria-hidden strokeWidth={2} className="size-3.5 fill-current" />
+            <span>{HERO_DEMO_LABEL[ui]}</span>
+          </button>
+        )}
+        <select aria-label={UI.language[ui]} name="ui_language" value={ui} onChange={(e) => changeLang(e.target.value as UiLang)} translate="no"
+          className={`press min-h-10 rounded-full px-2.5 text-[0.9375rem] font-medium ${floating ? "border border-white/80 bg-white/85 shadow-[0_6px_18px_-10px_rgba(28,25,23,0.16)] backdrop-blur-md" : "border border-line-strong bg-surface"}`}>
+          {LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+      </div>
+    </div>
+  );
+
   return (
     <Tabs.Root value={tab} onValueChange={(v) => setTab(v as Tab)} className="min-h-dvh">
       <a href="#results" className="sr-only z-30 rounded-control bg-surface px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{UI.skip[ui]}</a>
-      <header className="sticky top-0 z-20 border-b border-line bg-canvas pt-[env(safe-area-inset-top)]">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-          <span translate="no" className="font-display text-xl leading-none sm:text-[1.3125rem] font-semibold text-brand">DishaSetu</span>
-          <Tabs.List className="flex h-full" aria-label="DishaSetu">
-            {([["ask", Mic, UI.tab_ask, UI.tab_ask_short], ["scan", Camera, UI.tab_scan, UI.tab_scan_short]] as const).map(([v, Icon, long, short]) => (
-              <Tabs.Trigger key={v} value={v} aria-label={long[ui]}
-                className="press flex h-full items-center gap-1.5 border-b-[3px] border-transparent px-2 leading-none font-medium text-ink-2 hover:text-ink data-[state=active]:border-brand data-[state=active]:font-semibold data-[state=active]:text-ink sm:px-4">
-                <Icon aria-hidden strokeWidth={1.75} className="hidden size-4.5 sm:block" />
-                <span className="md:hidden">{short[ui]}</span><span className="hidden md:inline">{long[ui]}</span>
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-          <select aria-label={UI.language[ui]} name="ui_language" value={ui} onChange={(e) => changeLang(e.target.value as UiLang)} translate="no"
-            className="press min-h-11 rounded-control border border-line-strong bg-surface px-1.5 text-[0.9375rem]">
-            {LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </div>
-      </header>
+      {!isHomeHero && (
+        <header className="sticky top-0 z-20 border-b border-line bg-canvas/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+          {pillNav(false)}
+        </header>
+      )}
 
       {crisis && <main className="px-3 py-6 sm:px-6 sm:py-10"><CareScreen about={crisis} ui={ui} onLater={() => { setCrisis(null); setQuestion(""); }} /></main>}
-      <main hidden={crisis !== null} className="mx-auto grid max-w-7xl gap-6 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-8">
+      {isHomeHero && (
+        <>
+          <HeroComposer
+            ui={ui}
+            question={question}
+            onQuestion={setQuestion}
+            busy={busy}
+            onPreset={pickPreset}
+            onAsk={speak}
+            onScanTab={() => setTab("scan")}
+            header={pillNav(true)}
+          />
+          <div id="help-section" className="mx-auto max-w-4xl px-4 pb-10 sm:px-6">
+            <CounsellorHelp ui={ui} family={null} />
+          </div>
+        </>
+      )}
+      <main hidden={crisis !== null || isHomeHero} className="mx-auto grid max-w-7xl gap-6 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-8">
         <div className="space-y-5">
           <Tabs.Content value="ask" forceMount className="data-[state=inactive]:hidden">
-            <VoiceBar ui={ui} question={question} onQuestion={setQuestion} busy={busy} onPreset={pickPreset}
+            <VoiceBar ui={ui} question={question} onQuestion={setQuestion} busy={busy || refreshing} onPreset={pickPreset}
               onAsk={speak} />
           </Tabs.Content>
           <Tabs.Content value="scan" forceMount className="data-[state=inactive]:hidden">
-            <DocumentScanner ui={ui} busy={busy} onRead={(doc, profile) => counsel({ question: "", profile, doc, asked: false }, ui)} />
+            <DocumentScanner ui={ui} busy={busy || refreshing} onRead={(doc, profile) => counsel({ question: "", profile, doc, asked: false }, ui)} />
           </Tabs.Content>
           {/* On phones the answer comes first, so this sits below the results there. */}
           <div className="hidden lg:block">{panel}</div>
         </div>
 
-        <section id="results" ref={results} tabIndex={-1} aria-labelledby="results-title" aria-busy={busy} className="min-w-0 scroll-mt-18 outline-none">
+        <section id="results" ref={results} tabIndex={-1} aria-labelledby="results-title" aria-busy={busy || refreshing} className="min-w-0 scroll-mt-18 outline-none">
           <h2 id="results-title" className="sr-only">{UI.results[ui]}</h2>
           <p role="status" className="sr-only">
-            {busy ? UI.finding[ui] : answer ? `${UI.results[ui]}: ${answer.matches.map((m) => m.pathway.name[ui]).join(", ")}` : ""}
+            {busy || refreshing ? UI.finding[ui] : answer ? `${UI.results[ui]}: ${answer.matches.map((m) => m.pathway.name[ui]).join(", ")}` : ""}
           </p>
           {error && <ErrorBanner error={error} ui={ui} onRetry={() => ask && counsel(ask, ui)} />}
+          {refreshing && <p aria-hidden className="mb-3 rounded-control bg-warm-soft px-3 py-1.5 text-[0.9375rem] font-medium text-warm">{UI.finding[ui]}</p>}
 
           {busy ? (
             <div className="space-y-5">
@@ -173,7 +232,7 @@ export function Studio() {
               <IntakeCard key={JSON.stringify([ask?.question, answer.profile])} start={answer.profile} goal={namedGoals(ask?.question ?? "").length > 0} ui={ui}
                 opening={opening(answer, ask?.question ?? "")} onChange={(p) => { tapped.current = p; }}
                 onDone={(profile) => counsel({ question: ask?.question ?? "", doc: ask?.doc ?? null, profile, asked: true }, ui)} />
-              <CounsellorHelp ui={ui} family={null} />
+              <div id="help-section"><CounsellorHelp ui={ui} family={null} /></div>
             </div>
           ) : answer ? (
             <div className="space-y-5">
@@ -205,14 +264,14 @@ export function Studio() {
                 )}
               </section>
               {answer.matches.length > 0 && <PathwayLevels key={JSON.stringify(answer.profile)} answer={answer} ui={ui} />}
-              <CounsellorHelp ui={ui} family={{ profile: answer.profile, doc: ask?.doc ?? null, matches: answer.matches, words: ask?.question ?? "" }} />
+              <div id="help-section"><CounsellorHelp ui={ui} family={{ profile: answer.profile, doc: ask?.doc ?? null, matches: answer.matches, words: ask?.question ?? "" }} /></div>
               <div className="lg:hidden">{panel}</div>
             </div>
           ) : !error && (
             <div className="py-2 lg:py-16">
               <p className="font-display text-2xl leading-[1.5]">{UI.empty_title[ui]}</p>
               <p className="mt-1 max-w-[60ch] text-ink-2">{UI.empty_body[ui]}</p>
-              <div className="mt-6"><CounsellorHelp ui={ui} family={null} /></div>
+              <div id="help-section" className="mt-6"><CounsellorHelp ui={ui} family={null} /></div>
             </div>
           )}
         </section>

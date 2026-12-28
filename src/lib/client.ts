@@ -9,13 +9,19 @@ export class ApiError extends Error {
 }
 export const errorKey = (e: unknown): ErrorKey => (e instanceof ApiError ? e.key : "failed");
 
-export async function api<T>(url: string, init?: RequestInit): Promise<T> {
+export async function api<T>(url: string, init?: RequestInit, timeoutMs = 45_000): Promise<T> {
+  const timer = new AbortController();
+  const id = setTimeout(() => timer.abort(), timeoutMs);
+  const signal = init?.signal ? AbortSignal.any([init.signal, timer.signal]) : timer.signal;
   let res: Response;
   try {
-    res = await fetch(url, init);
+    res = await fetch(url, { ...init, signal });
   } catch (e) {
-    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    if (init?.signal?.aborted) throw e;
+    if (timer.signal.aborted) throw new ApiError("timeout");
     throw new ApiError("offline");
+  } finally {
+    clearTimeout(id);
   }
   const data = (await res.json().catch(() => null)) as (T & { error?: string }) | null;
   if (!res.ok || !data) {
