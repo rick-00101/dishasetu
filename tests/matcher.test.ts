@@ -93,7 +93,15 @@ test("income above the limit removes a scholarship, unknown income asks to check
       .flatMap((m) => m.scholarships).find((s) => s.scholarship.id === "pragati-diploma");
   assert.equal(find(9), undefined);
   assert.equal(find(null)?.fit, "check");
-  assert.equal(find(2)?.fit, "likely");
+  // AICTE Pragati has 5,000 state-wise merit slots, so it must never claim "likely".
+  assert.equal(find(2)?.fit, "check");
+
+  const iitm = (income: number | null) =>
+    run({ class_level: "12", stream: "pcm", percent: 75, interests: ["design_tech"], annual_income_lakh: income })
+      .flatMap((m) => m.scholarships).find((s) => s.scholarship.id === "iitm-fee-support");
+  assert.equal(iitm(6), undefined);
+  assert.equal(iitm(null)?.fit, "check");
+  assert.equal(iitm(2)?.fit, "likely");
 });
 
 test("a merit-list scholarship is never called a likely fit", () => {

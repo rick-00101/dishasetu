@@ -54,9 +54,9 @@
       "en": "₹12,000 a year for the first 3 years of a degree, then ₹20,000 a year for postgraduate study."
     },
     "condition": {
-      "hl": "12vi mein apne board ke top 20 percentile mein hon aur parivar ki aay ₹4.5 lakh tak ho. Diploma par nahi milti.",
-      "hi": "12वीं में अपने बोर्ड के शीर्ष 20 पर्सेंटाइल में हों और परिवार की आय ₹4.5 लाख तक हो। डिप्लोमा पर नहीं मिलती।",
-      "en": "Be above the 80th percentile of your board in Class 12, with family income up to ₹4.5 lakh. Not for diplomas."
+      "hl": "12vi mein apne board ke top 20 percentile mein hon aur parivar ki aay ₹4.5 lakh tak ho. 50% seat betiyon ke liye hain. Regular degree ke liye (diploma par nahi); Aadhaar-linked DBT bank khata zaroori.",
+      "hi": "12वीं में अपने बोर्ड के शीर्ष 20 पर्सेंटाइल में हों और परिवार की आय ₹4.5 लाख तक हो। 50% सीट बेटियों के लिए हैं। नियमित डिग्री के लिए (डिप्लोमा पर नहीं); आधार से जुड़ा DBT बैंक खाता ज़रूरी।",
+      "en": "Be in the top 20 percentile of your Class 12 board, with family income up to ₹4.5 lakh. 50% of awards are reserved for girls. Regular degree only (not diplomas); an Aadhaar-seeded DBT bank account is required."
     },
     "apply_by": "2026-12-31",
     "needs_otr": true,
@@ -68,7 +68,7 @@
       "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_DOHE_CSSS.pdf",
       "https://scholarships.gov.in/student-announcements"
     ],
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "academic_year": "2026-27",
     "kind": "grant",
     "per_year": 12000,
@@ -142,19 +142,19 @@
         "polytechnic-diploma"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false,
+      "needs_check": true,
       "max_gap": null,
       "max_age": null
     },
     "benefit": {
-      "hl": "Betiyon ko ₹50,000 saalana.",
-      "hi": "बेटियों को ₹50,000 सालाना।",
-      "en": "₹50,000 a year for girls."
+      "hl": "Betiyon ko ₹50,000 saalana (pehla saal admission par 3 saal tak; lateral entry se 2 saal tak).",
+      "hi": "बेटियों को ₹50,000 सालाना (पहले साल दाख़िले पर 3 साल तक; लेटरल एंट्री पर 2 साल तक)।",
+      "en": "₹50,000 a year for girls (up to 3 years from first year, or 2 years via second-year lateral entry)."
     },
     "condition": {
-      "hl": "AICTE se manya college mein pehle saal ka admission aur parivar ki aay ₹8 lakh tak. Ek parivar ki do betiyon tak.",
-      "hi": "AICTE से मान्य कॉलेज में पहले साल का दाख़िला और परिवार की आय ₹8 लाख तक। एक परिवार की दो बेटियों तक।",
-      "en": "First-year admission at an AICTE-approved college, with family income up to ₹8 lakh. Up to two girls per family."
+      "hl": "AICTE se manya college mein pehle saal (ya lateral entry se doosre saal) ka admission aur aay ₹8 lakh tak. Ek parivar ki do betiyon tak. Poore desh mein 5,000 diploma slot (rajya-war merit). Kisi aur sarkari scholarship ke saath nahi milti.",
+      "hi": "AICTE से मान्य कॉलेज में पहले साल (या लेटरल एंट्री से दूसरे साल) का दाख़िला और आय ₹8 लाख तक। एक परिवार की दो बेटियों तक। पूरे देश में 5,000 डिप्लोमा स्लॉट (राज्यवार मेरिट)। किसी और सरकारी छात्रवृत्ति के साथ नहीं मिलती।",
+      "en": "First-year admission (or second-year lateral entry) at an AICTE-approved college, income up to ₹8 lakh, up to two girls per family. 5,000 diploma awards nationwide via state-wise merit. Cannot be combined with another government scholarship."
     },
     "apply_by": "2026-12-31",
     "needs_otr": true,
@@ -166,7 +166,7 @@
       "https://www.aicte.gov.in/sites/default/files/stdc/Pragati/AICTE%20Pragati%20Scheme%20Guidelines_Degree.pdf",
       "https://scholarships.gov.in/public/All-Scholarships"
     ],
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "academic_year": "2026-27",
     "kind": "grant",
     "per_year": 50000,
@@ -244,19 +244,19 @@
         "niser-msc"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false,
+      "needs_check": true,
       "max_gap": null,
       "max_age": null
     },
     "benefit": {
-      "hl": "₹60,000 saalana, aur garmi ki internship ke liye ₹20,000 saalana.",
-      "hi": "₹60,000 सालाना, और गर्मी की इंटर्नशिप के लिए ₹20,000 सालाना।",
-      "en": "₹60,000 a year, plus ₹20,000 a year for summer internships."
+      "hl": "₹60,000 saalana (₹5,000 mahina), aur garmi ki internship ke liye ₹20,000 saalana. CEBS mein ₹6,000 kitabon ke liye bhi.",
+      "hi": "₹60,000 सालाना (₹5,000 महीना), और गर्मी की इंटर्नशिप के लिए ₹20,000 सालाना। CEBS में ₹6,000 किताबों के लिए भी।",
+      "en": "₹60,000 a year (₹5,000 a month), plus ₹20,000 a year for summer internships. CEBS also gives ₹6,000 a year for books."
     },
     "condition": {
-      "hl": "NISER ya CEBS mein admission ke baad.",
-      "hi": "NISER या CEBS में दाख़िले के बाद।",
-      "en": "After admission to NISER or CEBS."
+      "hl": "NISER ya CEBS mein admission ke baad, agar INSPIRE jaisi doosri scholarship na le rahe hon. Renew karne ke liye saare vishay pass aur kam se kam 6.0 CGPA chahiye.",
+      "hi": "NISER या CEBS में दाख़िले के बाद, अगर INSPIRE जैसी दूसरी छात्रवृत्ति न ले रहे हों। जारी रखने के लिए सभी विषय पास और कम से कम 6.0 CGPA ज़रूरी है।",
+      "en": "After admission to NISER or CEBS, if not receiving another major award like INSPIRE. Renewal needs passing all subjects and at least 6.0 CGPA."
     },
     "apply_by": null,
     "needs_otr": false,
@@ -267,7 +267,7 @@
     "source_urls": [
       "https://www.nestexam.in/"
     ],
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "academic_year": "2026-27",
     "kind": "grant",
     "per_year": 60000,
@@ -862,19 +862,19 @@
         "rie-bed"
       ],
       "exclude_pathway_ids": [],
-      "needs_check": false,
+      "needs_check": true,
       "max_gap": null,
       "max_age": null
     },
     "benefit": {
-      "hl": "₹500 mahina, saal mein ₹5,000 tak. Zyada se zyada 5 saal.",
-      "hi": "₹500 महीना, साल में ₹5,000 तक। ज़्यादा से ज़्यादा 5 साल।",
-      "en": "₹500 a month, up to ₹5,000 a year, for at most 5 years."
+      "hl": "₹500 mahina (saal mein ₹5,000 tak), zyada se zyada 5 saal. 40% ya zyada divyangta par ₹1,000 mahina (₹10,000 saalana).",
+      "hi": "₹500 महीना (साल में ₹5,000 तक), ज़्यादा से ज़्यादा 5 साल। 40% या अधिक दिव्यांगता पर ₹1,000 महीना (₹10,000 सालाना)।",
+      "en": "₹500 a month (up to ₹5,000 a year) for at most 5 years. With 40% or more disability, ₹1,000 a month (up to ₹10,000 a year)."
     },
     "condition": {
-      "hl": "Rajasthan ke niwasi, Rajasthan ke college mein regular padhai aur aay ₹2.5 lakh tak.",
-      "hi": "राजस्थान के निवासी, राजस्थान के कॉलेज में नियमित पढ़ाई और आय ₹2.5 लाख तक।",
-      "en": "Rajasthan residents studying full time at a college in Rajasthan, with income up to ₹2.5 lakh."
+      "hl": "Rajasthan ke niwasi, RBSE 12vi mein kam se kam 60% aur top 1 lakh merit list mein hon. Rajasthan ke college mein regular padhai aur aay ₹2.5 lakh tak. Koi aur sarkari scholarship na mil rahi ho.",
+      "hi": "राजस्थान के निवासी, RBSE 12वीं में कम से कम 60% और शीर्ष 1 लाख मेरिट सूची में हों। राजस्थान के कॉलेज में नियमित पढ़ाई और आय ₹2.5 लाख तक। कोई और सरकारी छात्रवृत्ति न मिल रही हो।",
+      "en": "Rajasthan residents who passed RBSE Class 12 with at least 60% and are in the top 1 lakh merit list, studying full time in Rajasthan with income up to ₹2.5 lakh. Not with another government scholarship."
     },
     "apply_by": null,
     "needs_otr": false,
@@ -884,9 +884,10 @@
     },
     "source_urls": [
       "https://hte.rajasthan.gov.in/80563",
-      "https://hte.rajasthan.gov.in/online-scholarship"
+      "https://hte.rajasthan.gov.in/online-scholarship",
+      "https://scholarship.rajasthan.gov.in/"
     ],
-    "verified_on": "2026-12-25",
+    "verified_on": "2026-12-26",
     "academic_year": "Current scheme page",
     "kind": "grant",
     "per_year": 5000,
@@ -921,14 +922,14 @@
       "max_age": 25
     },
     "benefit": {
-      "hl": "₹4 lakh tak ka padhai loan. Yeh loan hai, wapas karna hoga.",
-      "hi": "₹4 लाख तक का पढ़ाई लोन। यह लोन है, वापस करना होगा।",
-      "en": "An education loan of up to ₹4 lakh. It is a loan and must be repaid."
+      "hl": "₹4 lakh tak ka 0% byaaj wala padhai loan. Yeh loan hai, mool dhan wapas karna hoga.",
+      "hi": "₹4 लाख तक का 0% ब्याज वाला पढ़ाई लोन। यह लोन है, मूलधन वापस करना होगा।",
+      "en": "An interest-free (0%) education loan of up to ₹4 lakh. It is a loan and the principal must be repaid."
     },
     "condition": {
-      "hl": "Bihar ke niwasi, umar 25 saal tak. Byaaj dar badli hai, aavedan se pehle portal par dekhein.",
-      "hi": "बिहार के निवासी, उम्र 25 साल तक। ब्याज दर बदली है, आवेदन से पहले पोर्टल पर देखें।",
-      "en": "Bihar residents up to age 25. The interest rate has changed, so check the portal before applying."
+      "hl": "Bihar ke niwasi, umar 25 saal tak. Sabhi vargon ke liye 0% byaaj lagoo hua hai; portal par niyam aur course soochi dekhein.",
+      "hi": "बिहार के निवासी, उम्र 25 साल तक। सभी वर्गों के लिए 0% ब्याज लागू हुआ है; पोर्टल पर नियम और कोर्स सूची देखें।",
+      "en": "Bihar residents up to age 25. Interest is now 0% across all categories; check the portal for current rules and covered courses."
     },
     "apply_by": null,
     "needs_otr": false,
@@ -939,8 +940,8 @@
     "source_urls": [
       "https://bvm.bihar.gov.in/submission/nc/nishchay-1-aarthik-hal-yuvao-ko-bal/"
     ],
-    "verified_on": "2026-12-25",
-    "academic_year": "Current scheme page",
+    "verified_on": "2026-12-26",
+    "academic_year": "2026 rules",
     "kind": "loan",
     "per_year": null,
     "for_years": null

@@ -48,8 +48,8 @@ function inWords(p: MoneyPlan, l: UiLang): string[] {
   ];
 }
 
-export function MoneyPlanModal({ match, others, profile, ui, onClose }: {
-  match: PathwayMatch; others: PathwayMatch[]; profile: StudentProfile; ui: UiLang; onClose: () => void;
+export function MoneyPlanModal({ match, others, profile, ui, onClose, returnTo }: {
+  match: PathwayMatch; others: PathwayMatch[]; profile: StudentProfile; ui: UiLang; onClose: () => void; returnTo?: React.RefObject<HTMLButtonElement | null>;
 }) {
   const p = match.pathway;
   const today = todayInIndia();
@@ -98,7 +98,7 @@ export function MoneyPlanModal({ match, others, profile, ui, onClose }: {
     <Dialog.Root open onOpenChange={(o) => { if (!o) onClose(); }}>
       <Dialog.Portal>
         <Dialog.Overlay className="scrim fixed inset-0 z-40 bg-ink/45" />
-        <Dialog.Content className="sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[94dvh] flex-col rounded-t-card bg-surface shadow-card sm:inset-x-4 sm:top-[4dvh] sm:bottom-auto sm:mx-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-card">
+        <Dialog.Content onCloseAutoFocus={(e) => { if (returnTo?.current) { e.preventDefault(); returnTo.current.focus(); } }} className="sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[94dvh] flex-col rounded-t-card bg-surface shadow-card sm:inset-x-4 sm:top-[4dvh] sm:bottom-auto sm:mx-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-card">
           <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
             <div>
               <Dialog.Title className="text-xl leading-[1.5] font-medium">{MONEY.title[ui]}</Dialog.Title>
@@ -187,14 +187,14 @@ export function MoneyPlanModal({ match, others, profile, ui, onClose }: {
                 <h3 id="m-loan" className={heading}>{MONEY.loan_h[ui]}</h3>
                 <div className="mt-2 grid gap-4 sm:grid-cols-2">
                   <label className="block"><span className="block leading-[1.6]">{MONEY.rate[ui]}</span>
-                    <input name="rate" type="number" inputMode="decimal" min={0} max={40} step="any" value={rate} onChange={(e) => setRate(e.target.value)} className="field mt-1 font-mono tabular-nums" />
+                    <input name="rate" type="number" inputMode="decimal" min={0} max={40} step="any" autoComplete="off" value={rate} onChange={(e) => setRate(e.target.value)} className="field mt-1 font-mono tabular-nums" />
                     <span className="block text-[0.9375rem] leading-[1.6] text-ink-2">{MONEY.rate_hint[ui]}</span></label>
                   <label className="block"><span className="block leading-[1.6]">{MONEY.repay[ui]}</span>
-                    <input name="repay" type="number" inputMode="numeric" min={1} max={15} value={repay} onChange={(e) => setRepay(e.target.value)} className="field mt-1 font-mono tabular-nums" /></label>
+                    <input name="repay" type="number" inputMode="numeric" min={1} max={15} autoComplete="off" value={repay} onChange={(e) => setRepay(e.target.value)} className="field mt-1 font-mono tabular-nums" /></label>
                 </div>
                 <dl className="mt-4 divide-y divide-line rounded-panel bg-subtle px-3.5 py-1">
                   {([[MONEY.emi, plan.emi], [MONEY.emi_help, plan.emiWithHelp], [MONEY.repaid, plan.totalRepaid]] as const).map(([label, n], i) => (
-                    <div key={i} className="flex items-baseline justify-between gap-4 py-2"><dt>{label[ui]}</dt><dd className={`num ${i === 0 ? "text-xl font-semibold" : ""}`}>{rupees(n)}</dd></div>
+                    <div key={i} className="flex items-baseline justify-between gap-4 py-2"><dt className="min-w-0">{label[ui]}</dt><dd className={`num shrink-0 ${i === 0 ? "text-xl font-semibold" : ""}`}>{rupees(n)}</dd></div>
                   ))}
                 </dl>
                 <p className="mt-2 max-w-[62ch] text-ink-2">{MONEY.emi_note[ui]}</p>

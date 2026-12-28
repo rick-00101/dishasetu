@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
-  BadgeCheck, Briefcase, CalendarClock, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, RefreshCw, TriangleAlert, UserCheck, Wallet,
+  BadgeCheck, Briefcase, CalendarClock, ClipboardList, ExternalLink, FlaskConical, GraduationCap, HeartPulse, IndianRupee, ListChecks, PencilRuler, Scale, ShieldCheck, Sprout, Wrench, BookOpen, Calculator, ChevronDown, MonitorPlay, RefreshCw, TriangleAlert, UserCheck, Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { fill, formatDate } from "@/lib/client";
 import { BUCKET_LABEL, COACHING, QUESTIONS, REASON_LABEL } from "@/lib/copy";
+import { backupPairing, closingSoonAlerts, documentsFor, GUIDANCE, hasLoanSubsidyTrap, isOlderCycle } from "@/lib/guidance";
 import { UI } from "@/lib/i18n";
 import { cardScript, speechLang } from "@/lib/script";
-import { todayInIndia } from "@/lib/matcher";
+import { isReturning, todayInIndia } from "@/lib/matcher";
 import type { Bucket, MatchedScholarship, PathwayMatch, StudentProfile, UiLang } from "@/lib/types";
 import { MONEY } from "@/lib/moneyCopy";
 import { AudioPlayer } from "./AudioPlayer";
@@ -109,11 +110,17 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
   match: PathwayMatch; ui: UiLang; profile: StudentProfile; others: PathwayMatch[]; startOpen: boolean;
 }) {
   const [money, setMoney] = useState(false);
+  const moneyButton = useRef<HTMLButtonElement>(null);
   const stateKnown = profile.state !== null;
   const [open, setOpen] = useState(startOpen);
   const p = m.pathway;
   const BucketIcon = BUCKET_ICON[p.bucket];
   const today = todayInIndia();
+  const closing = closingSoonAlerts(m, today);
+  const older = isOlderCycle(p.academic_year);
+  const trap = hasLoanSubsidyTrap(m);
+  const docs = documentsFor(m, profile, isReturning(profile, today));
+  const backup = backupPairing(m, others);
   return (
     <article aria-labelledby={`p-${p.id}`} className="card p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem]">
@@ -123,6 +130,16 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
         {m.later && <span className="font-medium text-warm">{UI.later[ui]}</span>}
         <CycleTag m={m} ui={ui} />
       </div>
+      {closing.length > 0 && (
+        <p className="mt-2 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-control bg-warm-soft px-2.5 py-1 text-[0.9375rem] font-semibold text-warm">
+          <CalendarClock aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />
+          <span className="min-w-0">
+            {closing[0].daysLeft === 0
+              ? fill(GUIDANCE.closing_today[ui], { l: closing[0].label[ui] })
+              : fill(GUIDANCE.closing_soon[ui], { l: closing[0].label[ui], d: closing[0].daysLeft })}
+          </span>
+        </p>
+      )}
       <h3 id={`p-${p.id}`} className="mt-1 text-[1.4375rem] leading-[1.45] font-medium"><RichText text={p.name[ui]} /></h3>
       {m.reasons.length > 0 && <p className="text-[0.9375rem] text-ink-2">{m.reasons.map((r, i) => (i ? REASON_LABEL[r][ui].replace(/^[A-Z]/, (c) => c.toLowerCase()) : REASON_LABEL[r][ui])).join(", ")}</p>}
       <Ladder m={m} ui={ui} />
@@ -131,7 +148,7 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
           {open ? UI.less[ui] : UI.more[ui]}<span className="sr-only">: {p.name[ui]}</span>
           <ChevronDown aria-hidden strokeWidth={1.75} className={`size-5 transition-transform duration-200 ease-out ${open ? "rotate-180" : ""}`} />
         </button>
-        <button type="button" onClick={() => setMoney(true)} className="press btn btn-quiet">
+        <button ref={moneyButton} type="button" onClick={() => setMoney(true)} className="press btn btn-quiet">
           <Wallet aria-hidden strokeWidth={1.75} className="size-5" />{MONEY.open[ui]}<span className="sr-only">: {p.name[ui]}</span>
         </button>
         <AudioPlayer key={`${p.id}-${ui}`} text={cardScript(m, ui)} lang={speechLang(ui)} ui={ui} label={p.name[ui]} transcript="when_used" />
@@ -143,6 +160,11 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
         <Question icon={ListChecks} title={QUESTIONS.todo[ui]}><RichText text={p.todo[ui]} /></Question>
         <Question icon={IndianRupee} title={QUESTIONS.cost[ui]}>
           <RichText text={p.cost[ui]} />
+          {older && (
+            <p className="mt-2 rounded-panel bg-warm-soft/75 px-3 py-2 text-[0.9375rem] leading-[1.7] text-ink">
+              <RichText text={fill(GUIDANCE.older_cycle[ui], { y: p.academic_year })} />
+            </p>
+          )}
           {(m.scholarships.length > 0 || p.fee_level !== "free") && <div className="mt-2.5 -ml-9 rounded-panel bg-subtle px-3.5 py-3 sm:ml-0">
             {m.scholarships.length > 0
               ? <>
@@ -155,13 +177,27 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
                   )}
                 </>
               : <p className="text-ink-2">{UI.s_none[ui]}</p>}
+            {trap && <p className="mt-2.5 border-t border-line pt-2 text-[0.9375rem] leading-[1.7] text-warm">{GUIDANCE.subsidy_trap[ui]}</p>}
             {!stateKnown && <p className="mt-2 text-[0.9375rem] text-ink-2">{UI.s_state_hint[ui]}</p>}
           </div>}
         </Question>
         {p.reality && <Question icon={TriangleAlert} title={UI.reality[ui]}><RichText text={p.reality[ui]} /></Question>}
         <Question icon={Briefcase} title={QUESTIONS.future[ui]}><RichText text={p.future[ui]} /><span className="block text-[0.9375rem] text-ink-2">{UI.general_note[ui]}</span></Question>
+        <Question icon={ClipboardList} title={GUIDANCE.docs_h[ui]}>
+          <ul className="list-disc space-y-1 pl-5 text-[0.96rem] leading-[1.7]">
+            {docs.map((d) => <li key={d.en}><RichText text={d[ui]} /></li>)}
+          </ul>
+        </Question>
+        {backup && (
+          <Question icon={ShieldCheck} title={GUIDANCE.backup_h[ui]}>
+            <RichText text={fill(GUIDANCE.backup_note[ui], { n: backup.pathway.name[ui], e: backup.pathway.exam.code })} />
+          </Question>
+        )}
         <Question icon={RefreshCw} title={UI.varies[ui]}><RichText text={fill(UI.varies_body[ui], { y: p.academic_year })} /></Question>
-        <Question icon={BookOpen} title={QUESTIONS.coaching[ui]}><RichText text={COACHING[p.coaching][ui]} /></Question>
+        <Question icon={BookOpen} title={QUESTIONS.coaching[ui]}>
+          <RichText text={COACHING[p.coaching][ui]} />
+          <span className="mt-1 block text-[0.9375rem] text-ink-2">{GUIDANCE.avoid_trap[ui]}</span>
+        </Question>
         <Question icon={GraduationCap} title={UI.where[ui]}>
           <span translate="no">{p.institutes.map((i) => `${i.name} (${i.place})`).join(", ")}</span>
         </Question>
@@ -187,7 +223,7 @@ export function PathwayCard({ match: m, ui, profile, others, startOpen }: {
         </a>
       </div>
       </div>
-      {money && <MoneyPlanModal match={m} others={others} profile={profile} ui={ui} onClose={() => setMoney(false)} />}
+      {money && <MoneyPlanModal match={m} others={others} profile={profile} ui={ui} onClose={() => setMoney(false)} returnTo={moneyButton} />}
     </article>
   );
 }

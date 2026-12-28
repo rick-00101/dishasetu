@@ -66,7 +66,8 @@ export function VoiceBar({ ui, question, onQuestion, onAsk, onPreset, busy }: {
     };
     rec.onstop = () => {
       cleanup.current();
-      void transcribe(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
+      const type = rec.mimeType || mimeType || "audio/webm";
+      void transcribe(new Blob(chunks, { type }));
     };
     recorder.current = rec;
     rec.start(1000);
@@ -159,20 +160,27 @@ function clock(onTick: (seconds: number) => void): () => void {
 /** Drives the level bars straight on the DOM, so speaking does not re-render the page. */
 function meter(stream: MediaStream, bars: React.RefObject<HTMLDivElement | null>): () => void {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  const ctx = new AudioContext();
-  const analyser = ctx.createAnalyser();
-  analyser.fftSize = 256;
-  ctx.createMediaStreamSource(stream).connect(analyser);
-  const levels = new Uint8Array(analyser.frequencyBinCount);
-  let frame = 0;
-  const draw = () => {
-    analyser.getByteFrequencyData(levels);
-    Array.from(bars.current?.children ?? []).forEach((bar, i) => {
-      const level = levels[2 + i * 3] / 255;
-      (bar as HTMLElement).style.transform = `scaleY(${Math.max(0.12, level)})`;
-    });
-    frame = requestAnimationFrame(draw);
-  };
-  draw();
-  return () => { cancelAnimationFrame(frame); void ctx.close(); };
+  const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return () => {};
+  let ctx: AudioContext;
+  try {
+    ctx = new AudioCtx();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    const levels = new Uint8Array(analyser.frequencyBinCount);
+    let frame = 0;
+    const draw = () => {
+      analyser.getByteFrequencyData(levels);
+      Array.from(bars.current?.children ?? []).forEach((bar, i) => {
+        const level = levels[2 + i * 3] / 255;
+        (bar as HTMLElement).style.transform = `scaleY(${Math.max(0.12, level)})`;
+      });
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => { cancelAnimationFrame(frame); void ctx.close(); };
+  } catch {
+    return () => {};
+  }
 }

@@ -49,7 +49,10 @@ export function feesWithoutPlace(output: string, records: { cost: string; fee_on
   const said = numbersIn(output);
   return records.flatMap((r) => {
     if (r.fee_only_at.length === 0 || r.fee_only_at.some((place) => output.toLowerCase().includes(place.toLowerCase()))) return [];
-    const fees = (normaliseDigits(r.cost).match(/₹\s?\d+/g) ?? []).map((f) => f.replace(/\D/g, ""));
+    // Skip income-waiver slabs like "₹1 lakh" / "₹5 lakh" so they never falsely match "1 in 10".
+    const fees = (normaliseDigits(r.cost).match(/₹\s?\d+(?:\.\d+)?(?!\s*(?:lakh|crore|लाख|करोड़))/gi) ?? [])
+      .map((f) => String(Number(f.replace(/[^\d.]/g, ""))))
+      .filter((f) => Number(f) >= 100);
     return fees.some((f) => said.has(f)) ? [r.fee_only_at[0]] : [];
   });
 }
