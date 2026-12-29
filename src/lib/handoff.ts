@@ -123,7 +123,7 @@ export function handoffText(h: Handoff, words: string, ui: UiLang): string {
     "", "*Paths matched*", ...h.paths.map((p, i) => `${i + 1}. ${p.name} (${p.exam}), ${p.portal}, data for ${p.source_year}`),
     ...(h.schemes.length ? ["", "*Schemes to check*", ...h.schemes.map((s) => `- ${s.name}: ${s.note}, ${s.portal}`)] : []),
     "", `*${HANDOFF.ask[ui]}*`, ...h.questions.map((q, i) => `${i + 1}. ${q[ui]}${ui === "en" ? "" : ` (${q.en})`}`),
-    "", "Prepared with DishaSetu. Details are as told by the family and not verified. Please confirm fees, dates and eligibility on the official portals.",
+    "", "Prepared with AageKya. Details are as told by the family and not verified. Please confirm fees, dates and eligibility on the official portals.",
   ];
   return lines.join("\n");
 }

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fail, failFrom, sarvam } from "@/lib/sarvam";
-import { guard } from "@/lib/guard";
+import { checkContentLength, guard } from "@/lib/guard";
 import { profileFromDoc, toDocFacts } from "@/lib/document";
 import { isSampleId, SAMPLES } from "@/lib/samples";
 
@@ -46,8 +46,10 @@ async function sampleFile(id: keyof typeof SAMPLES) {
 
 /** Starts a job. Body: `file`, or `sample` for one of the bundled documents. */
 export async function POST(req: Request) {
-  const blocked = guard(req, "scan", 6);
+  const blocked = guard(req);
   if (blocked) return blocked;
+  const tooLarge = checkContentLength(req, MAX_BYTES + 256 * 1024);
+  if (tooLarge) return tooLarge;
 
   let form: FormData;
   try {
@@ -99,7 +101,7 @@ export async function GET(req: Request) {
     });
   }
 
-  const blocked = guard(req, "scan-status", 60);
+  const blocked = guard(req);
   if (blocked) return blocked;
   const job = params.get("job");
   if (!job || !JOB_ID.test(job)) return fail("bad_request", 400);

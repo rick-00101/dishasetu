@@ -1,4 +1,4 @@
-# DishaSetu
+# AageKya
 
 Voice-first education guide for rural and semi-urban Indian families. Next.js App Router, TypeScript, Tailwind v4. No database, no login.
 

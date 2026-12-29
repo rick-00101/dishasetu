@@ -58,7 +58,7 @@ export function cardSentences(matches: PathwayMatch[]): string[] {
 export function cardText(c: RoadmapCard): string {
   const body = c.sections.map((s, i) =>
     [`*${i + 1}. ${s.title}*`, ...s.rows.map((r) => `${r.q}\n${r.a}`), `${s.exam} | ${s.portal}`].join("\n"));
-  return [`*${c.heading}*`, c.intro, ...body, c.note, "DishaSetu"].join("\n\n");
+  return [`*${c.heading}*`, c.intro, ...body, c.note, "AageKya"].join("\n\n");
 }
 
 /** Short enough for one audio clip: what to do and what it costs. */

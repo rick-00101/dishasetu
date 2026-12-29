@@ -92,7 +92,7 @@ export function MoneyPlanModal({ match, others, profile, ui, onClose, returnTo }
   );
   const heading = "text-xl leading-[1.5] font-medium";
   const speech = speechLang(ui) === "en-IN" ? "en" : "hi";
-  const share = [`*${MONEY.title[ui]}: ${p.name[ui]}*`, ...inWords(plan, ui), ...(needsLoan ? [`${MONEY.papers_h[ui]}: ${MONEY.papers[ui]}`] : []), p.portal.url, "DishaSetu"].join("\n\n");
+  const share = [`*${MONEY.title[ui]}: ${p.name[ui]}*`, ...inWords(plan, ui), ...(needsLoan ? [`${MONEY.papers_h[ui]}: ${MONEY.papers[ui]}`] : []), p.portal.url, "AageKya"].join("\n\n");
 
   return (
     <Dialog.Root open onOpenChange={(o) => { if (!o) onClose(); }}>

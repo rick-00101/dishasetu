@@ -132,11 +132,11 @@ export function Studio() {
         <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#171717] text-white sm:size-9">
           <Compass aria-hidden strokeWidth={2} className="size-4.5" />
         </span>
-        <span>DishaSetu</span>
+        <span>AageKya</span>
       </button>
 
       <Tabs.List
-        aria-label="DishaSetu"
+        aria-label="AageKya"
         className={`order-3 mx-auto flex w-full max-w-[18rem] items-center justify-center gap-0.5 rounded-full p-1 sm:order-2 sm:mx-0 sm:w-auto sm:max-w-none ${floating ? "border border-white/75 bg-white/75 shadow-[0_6px_20px_-10px_rgba(28,25,23,0.18)] backdrop-blur-md" : "border border-line bg-subtle/80"}`}
       >
         {([["ask", Mic, UI.tab_ask, UI.tab_ask_short], ["scan", Camera, UI.tab_scan, UI.tab_scan_short]] as const).map(([v, Icon, long, short]) => (
