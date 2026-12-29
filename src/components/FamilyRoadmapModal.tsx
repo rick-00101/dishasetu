@@ -136,7 +136,7 @@ export function FamilyRoadmapModal({ matches, ui, onClose, returnTo }: {
                   </section>
                 ))}
                 <p className="mt-5 max-w-[64ch] border-t border-line pt-3">{card.note}</p>
-                <p dir="ltr" className="text-ink-2">DishaSetu</p>
+                <p dir="ltr" className="text-ink-2">AageKya</p>
               </article>
             )}
           </div>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { fail, failFrom, sarvam } from "@/lib/sarvam";
-import { guard } from "@/lib/guard";
+import { checkContentLength, guard } from "@/lib/guard";
 import { normaliseDigits } from "@/lib/grounding";
 import { LANGUAGE_CODES } from "@/lib/languages";
 
@@ -20,8 +20,10 @@ function figuresKept(source: string, translated: string): boolean {
 }
 
 export async function POST(req: Request) {
-  const blocked = guard(req, "translate", 10);
+  const blocked = guard(req);
   if (blocked) return blocked;
+  const tooLarge = checkContentLength(req, 64_000);
+  if (tooLarge) return tooLarge;
 
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail("bad_request", 400);

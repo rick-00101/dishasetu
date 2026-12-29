@@ -75,9 +75,9 @@ export const CARE = {
   emergency: t("Abhi khatra hai: 112", "अभी ख़तरा है: 112", "In danger right now: 112"),
   child: t("18 saal se kam umar: 1098", "18 साल से कम उम्र: 1098", "Under 18: 1098"),
   honest: t(
-    "DishaSetu ek app hai, insaan nahi. Is waqt aapko ek insaan ki awaaz chahiye. Padhai aur career ki baat baad mein ho jaayegi, woh kahin nahi ja rahi.",
-    "DishaSetu एक ऐप है, इंसान नहीं। इस वक़्त आपको एक इंसान की आवाज़ चाहिए। पढ़ाई और करियर की बात बाद में हो जाएगी, वह कहीं नहीं जा रही।",
-    "DishaSetu is an app, not a person. Right now you deserve a human voice. Studies and careers can wait; they are not going anywhere."),
+    "AageKya ek app hai, insaan nahi. Is waqt aapko ek insaan ki awaaz chahiye. Padhai aur career ki baat baad mein ho jaayegi, woh kahin nahi ja rahi.",
+    "AageKya एक ऐप है, इंसान नहीं। इस वक़्त आपको एक इंसान की आवाज़ चाहिए। पढ़ाई और करियर की बात बाद में हो जाएगी, वह कहीं नहीं जा रही।",
+    "AageKya is an app, not a person. Right now you deserve a human voice. Studies and careers can wait; they are not going anywhere."),
   later: t("Main theek hoon, padhai ki baat karein", "मैं ठीक हूँ, पढ़ाई की बात करें", "I am safe, let us talk about studies"),
   low: t(
     "Mann bahut bhaari lage to kisi apne se baat kijiye. 14416 par bhi muft mein, din-raat baat kar sakte hain.",

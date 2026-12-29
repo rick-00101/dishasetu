@@ -35,7 +35,7 @@ export const postJson = <T,>(url: string, body: unknown, signal?: AbortSignal) =
   api<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
 
 /* Language lives in localStorage and the tab in the URL, so both survive a reload. */
-const EVENT = "dishasetu:view";
+const EVENT = "aagekya:view";
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
   window.addEventListener("popstate", cb);

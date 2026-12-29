@@ -293,7 +293,7 @@ export function HeroComposer({ ui, question, onQuestion, onAsk, onPreset, onScan
         </div>
       </section>
 
-      {/* Calm, trustworthy paper-canvas strip explaining why DishaSetu beats a generic chatbot */}
+      {/* Calm, trustworthy paper-canvas strip explaining why AageKya beats a generic chatbot */}
       <section id="how-it-works" aria-labelledby="why-title" className="mx-auto max-w-5xl px-4 pt-12 pb-8 sm:px-6">
         <h2 id="why-title" className="text-center font-display text-[1.75rem] leading-[1.4] font-medium sm:text-[2rem]">
           {HERO.why_title[ui]}

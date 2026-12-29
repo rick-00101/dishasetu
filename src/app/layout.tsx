@@ -8,7 +8,7 @@ const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DishaSetu: 10वीं और 12वीं के बाद के रास्ते",
+  title: "AageKya: 10वीं और 12वीं के बाद के रास्ते",
   description:
     "बोलकर पूछें या मार्कशीट दिखाएँ। सरकारी कॉलेज, परीक्षा, ख़र्च और छात्रवृत्ति की जाँची हुई जानकारी अपनी भाषा में सुनें।",
 };

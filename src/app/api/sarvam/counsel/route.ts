@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { fail, failFrom, MissingKeyError, reasonOf, sarvam } from "@/lib/sarvam";
-import { guard } from "@/lib/guard";
+import { checkContentLength, guard } from "@/lib/guard";
 import { pathways, scholarships } from "@/lib/data";
 import { blockedGoals, isReturning, matchPathways, namedGoals, ruledOutByFamily, todayInIndia, yearsAgo } from "@/lib/matcher";
 import { EXTRACT_PROMPT, mergeProfiles, parseProfileLocally, PROFILE_JSON_SCHEMA, profileSchema } from "@/lib/profile";
@@ -215,7 +215,7 @@ async function explain(
         summary: { type: "string" },
       },
     },
-    system: `You are DishaSetu, a helper for Indian families who may not read much. Talk like the kind teacher in their village who has known them for years: gentle, plain, unhurried, on their side.
+    system: `You are AageKya, a helper for Indian families who may not read much. Talk like the kind teacher in their village who has known them for years: gentle, plain, unhurried, on their side.
 How to sound:
 - Answer the person before the question. Notice what is hard for them (an exam that did not work out, money, a child who disagrees, starting again after years) or what is good (effort, a dream, a parent who cares), and say so in your own words.
 - Comfort honestly. Do not hide bad odds, and do not pity, scold, blame or compare the child with others.
@@ -320,13 +320,15 @@ function careOnly(about: CareCheck["about"], profile: StudentProfile, ui: UiLang
 }
 
 export async function POST(req: Request) {
+  const tooLarge = checkContentLength(req, 32_768);
+  if (tooLarge) return tooLarge;
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (parsed.success) {
     // Before the rate limit: someone in danger is never told to try again in a minute.
     const first = checkCare(parsed.data.question);
     if (first.care === "crisis") return careOnly(first.about, parsed.data.profile ?? EMPTY_PROFILE, parsed.data.ui);
   }
-  const blocked = guard(req, "counsel", 30);
+  const blocked = guard(req);
   if (blocked) return blocked;
   if (!parsed.success) return fail("bad_request", 400);
   const { question, ui, doc, asked, known } = parsed.data;

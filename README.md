@@ -1,8 +1,8 @@
-# DishaSetu
+# AageKya
 
 **A voice-first guide to what comes after Class 10 and 12, for rural and semi-urban Indian families.**
 
-Many families hear only two options: medical or non-medical. DishaSetu (दिशासेतु, "bridge of direction") lets a parent ask in their own words, or show a marksheet or an English college brochure, and hear which low-cost government paths are open.
+Many families hear only two options: medical or non-medical. AageKya (आगे क्या, "what next?") lets a parent ask in their own words, or show a marksheet or an English college brochure, and hear which low-cost government paths are open.
 
 Built for the Sarvam AI Year-End Hackathon, Open Initiative track.
 

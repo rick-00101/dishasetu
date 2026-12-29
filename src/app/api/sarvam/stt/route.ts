@@ -1,5 +1,5 @@
 import { fail, failFrom, sarvam } from "@/lib/sarvam";
-import { guard } from "@/lib/guard";
+import { checkContentLength, guard } from "@/lib/guard";
 
 export const maxDuration = 30;
 
@@ -16,8 +16,10 @@ const KEYTERMS = [
 ];
 
 export async function POST(req: Request) {
-  const blocked = guard(req, "stt", 12);
+  const blocked = guard(req);
   if (blocked) return blocked;
+  const tooLarge = checkContentLength(req, MAX_BYTES + 256 * 1024);
+  if (tooLarge) return tooLarge;
 
   let file: FormDataEntryValue | null;
   try {

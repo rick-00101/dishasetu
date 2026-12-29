@@ -1,26 +1,32 @@
 import "server-only";
 import { fail } from "./sarvam";
 
-const WINDOW_MS = 60_000;
-const hits = new Map<string, number[]>();
+/** Rejects oversized request bodies early based on Content-Length before parsing. */
+export function checkContentLength(req: Request, maxBytes: number): Response | null {
+  const raw = req.headers.get("content-length");
+  if (!raw) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return fail("bad_request", 400);
+  return n > maxBytes ? fail("too_large", 413) : null;
+}
 
 /**
- * Best-effort protection for the API credits. State is per server instance, so
- * this slows casual abuse; it is not a hard quota.
+ * Blocks cross-site browser requests. Per-minute rate limiting is removed;
+ * configure Vercel Firewall / WAF rules at the edge if global throttling is needed.
  */
-export function guard(req: Request, route: string, perMinute: number): Response | null {
+export function guard(req: Request): Response | null {
   const site = req.headers.get("sec-fetch-site");
   if (site && site !== "same-origin" && site !== "none") return fail("bad_request", 403);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  const key = `${route}:${ip}`;
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= perMinute) return fail("busy", 429);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) {
-    for (const [k, v] of hits) if (now - v[v.length - 1] > WINDOW_MS) hits.delete(k);
+  const origin = req.headers.get("origin");
+  if (origin) {
+    const host = (req.headers.get("x-forwarded-host")?.split(",")[0].trim() || req.headers.get("host") || "").toLowerCase();
+    try {
+      const originHost = new URL(origin).host.toLowerCase();
+      if (!host || originHost !== host) return fail("bad_request", 403);
+    } catch {
+      return fail("bad_request", 403);
+    }
   }
   return null;
 }

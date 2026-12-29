@@ -93,7 +93,7 @@ function HandoffSheet({ ui, family, onClose, returnTo }: {
                   {h.questions.map((q) => <li key={q.en}>{q[ui]}{ui !== "en" && <span lang="en" className="block text-[0.9375rem] text-ink-2">{q.en}</span>}</li>)}
                 </ol>
               </section>
-              <p lang="en" className={`text-[0.9375rem] text-ink-2 ${row}`}>Prepared with DishaSetu. Details are as told by the family and not verified. Please confirm fees, dates and eligibility on the official portals.</p>
+              <p lang="en" className={`text-[0.9375rem] text-ink-2 ${row}`}>Prepared with AageKya. Details are as told by the family and not verified. Please confirm fees, dates and eligibility on the official portals.</p>
             </article>
           </div>
           <footer data-print-hide className="grid grid-cols-2 gap-2 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:px-6">
